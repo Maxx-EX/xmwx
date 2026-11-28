@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星芒无限 · Aster（星芒）— 从零长出的 ARM64 原创系统</title>
+<meta name="description" content="星芒无限，星光无止境。Aster（星芒）是一个从零构建的 ARM64 原创操作系统：自研引导器、自研校验、Rust + C 内核、能跑 APK、规划转译 EXE。不基于任何现有内核。">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z' fill='%235b99ff'/%3E%3C/svg%3E">
+<style>
+/* ============ 基础 ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05070d;
+  --ink:#e9edf5;
+  --ink2:#9aa6b8;
+  --dim:#5d6a7d;
+  --line:rgba(140,170,255,.14);
+  --acc:#5b99ff;
+  --acc2:#8ad6ff;
+  --gold:#ffcf7a;
+  --ok:#46c46a;
+  --glow:rgba(91,153,255,.42);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:rgba(91,153,255,.32)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ============ 星空底 ============ */
+#sky{position:fixed;inset:0;z-index:0;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(91,153,255,.13),transparent 60%),
+             radial-gradient(ellipse at 80% 100%,rgba(138,214,255,.07),transparent 55%),
+             radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.72) 100%)}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+
+/* ============ 入场遮罩 ============ */
+#gate{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 45%,#0a1020,#03050a 65%);transition:opacity .9s ease,visibility .9s}
+#gate.out{opacity:0;visibility:hidden}
+.gate-star{width:132px;height:132px;animation:spin 24s linear infinite;filter:drop-shadow(0 0 34px rgba(91,153,255,.7))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gate-name{margin-top:26px;font-size:15px;letter-spacing:.42em;color:var(--ink2);padding-left:.42em}
+.gate-btn{margin-top:34px;padding:13px 34px;border:1px solid rgba(140,170,255,.4);border-radius:999px;
+  background:rgba(91,153,255,.08);color:var(--ink);font-size:13.5px;letter-spacing:.22em;cursor:pointer;
+  backdrop-filter:blur(8px);transition:.3s;padding-left:calc(34px + .22em)}
+.gate-btn:hover{background:rgba(91,153,255,.18);border-color:var(--acc);box-shadow:0 0 34px rgba(91,153,255,.4)}
+.gate-note{margin-top:18px;font-size:11.5px;color:var(--dim);letter-spacing:.08em}
+
+/* ============ 导航 ============ */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:14px clamp(16px,4vw,54px);
+  background:rgba(5,7,13,.62);backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid rgba(140,170,255,.1)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{width:22px;height:22px;filter:drop-shadow(0 0 10px var(--glow))}
+.brand span{font-size:14px;letter-spacing:.16em;font-weight:600}
+.brand em{font-style:normal;font-size:11px;color:var(--dim);letter-spacing:.1em}
+.navlinks{display:flex;gap:26px;font-size:12.5px;color:var(--ink2)}
+.navlinks a{position:relative;transition:.25s;white-space:nowrap}
+.navlinks a:hover{color:var(--acc2)}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--acc);transition:.3s}
+.navlinks a:hover::after{width:100%}
+.navver{font-size:11px;letter-spacing:.1em;color:var(--acc2);border:1px solid rgba(91,153,255,.3);
+  padding:5px 11px;border-radius:999px;white-space:nowrap;background:rgba(91,153,255,.06)}
+
+/* ============ 布局 ============ */
+main{position:relative;z-index:3}
+section{padding:clamp(64px,11vh,132px) clamp(18px,5vw,72px);max-width:1180px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.28em;color:var(--acc);
+  text-transform:uppercase;margin-bottom:20px}
+.eyebrow i{display:block;width:34px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+h2{font-size:clamp(26px,4.2vw,42px);font-weight:700;line-height:1.24;letter-spacing:-.01em;margin-bottom:16px}
+h2 b{color:var(--acc2);font-weight:700}
+.lede{font-size:14.5px;line-height:1.95;color:var(--ink2);max-width:60ch}
+
+/* ============ Hero ============ */
+.hero{min-height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center;
+  padding-top:clamp(40px,8vh,90px);padding-bottom:clamp(40px,8vh,90px);position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.16em;
+  color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:7px 15px;margin-bottom:34px;
+  background:rgba(255,255,255,.02);width:max-content}
+.hero-badge u{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);text-decoration:none}
+h1{font-size:clamp(46px,11.5vw,148px);line-height:.94;font-weight:800;letter-spacing:-.035em;margin-bottom:8px}
+h1 span{display:block}
+h1 .g{background:linear-gradient(102deg,#ffffff 8%,#bcd8ff 38%,#5b99ff 62%,#8ad6ff 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 44px rgba(91,153,255,.35))}
+.hero-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;margin-top:22px}
+.hero-motto{font-size:clamp(18px,2.6vw,26px);letter-spacing:.3em;color:var(--gold);padding-left:.3em}
+.hero-en{font-size:11.5px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+.hero-line{margin-top:30px;font-size:14.5px;line-height:2;color:var(--ink2);max-width:62ch}
+.hero-line b{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-size:13px;
+  letter-spacing:.06em;transition:.28s;border:1px solid transparent}
+.btn-p{background:linear-gradient(135deg,rgba(91,153,255,.95),rgba(70,120,220,.9));color:#fff;
+  box-shadow:0 10px 34px rgba(91,153,255,.32)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(91,153,255,.46)}
+.btn-g{border-color:var(--line);color:var(--ink2);background:rgba(255,255,255,.02)}
+.btn-g:hover{border-color:rgba(140,170,255,.45);color:var(--ink);background:rgba(91,153,255,.08)}
+.scroll-hint{margin-top:clamp(38px,7vh,72px);display:flex;align-items:center;gap:12px;color:var(--dim);font-size:11px;letter-spacing:.24em}
+.scroll-hint u{display:block;width:1px;height:40px;background:linear-gradient(180deg,var(--acc),transparent);text-decoration:none;animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ============ 数字条 ============ */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:clamp(48px,9vh,88px)}
+.stat{background:rgba(9,12,20,.72);padding:22px 22px 20px;transition:.35s}
+.stat:hover{background:rgba(91,153,255,.08)}
+.stat b{display:block;font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff,#9dc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;font-size:11px;letter-spacing:.16em;color:var(--dim)}
+.stat em{display:block;margin-top:6px;font-style:normal;font-size:11.5px;color:var(--ink2);line-height:1.6}
+
+/* ============ 能力卡 ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px;margin-top:44px}
+.card{position:relative;padding:26px 24px 24px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(160deg,rgba(18,24,38,.72),rgba(8,11,18,.5));overflow:hidden;
+  transition:transform .35s,border-color .35s,box-shadow .35s}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:16px;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(91,153,255,.55),transparent 45%,transparent 60%,rgba(138,214,255,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;opacity:0;transition:.4s}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 54px rgba(0,0,0,.55)}
+.card:hover::before{opacity:1}
+.card .no{font-size:10.5px;letter-spacing:.24em;color:var(--acc);opacity:.8}
+.card h3{margin:14px 0 10px;font-size:16.5px;font-weight:600;letter-spacing:.01em}
+.card p{font-size:12.8px;line-height:1.9;color:var(--ink2)}
+.card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.card .tags i{font-style:normal;font-size:10.5px;letter-spacing:.08em;color:var(--ink2);
+  border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:rgba(255,255,255,.02)}
+
+/* ============ 理念 ============ */
+.idea{margin-top:44px;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.idea-row{background:rgba(9,12,20,.7);padding:clamp(24px,4vw,40px);display:grid;gap:18px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);align-items:start}
+.idea-row h4{font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.idea-row h4 u{display:block;margin-top:10px;font-size:11px;letter-spacing:.2em;color:var(--dim);text-decoration:none}
+.idea-row p{font-size:13.2px;line-height:2;color:var(--ink2)}
+
+/* ============ 时间线 ============ */
+.tl{margin-top:46px;position:relative;padding-left:clamp(18px,4vw,40px)}
+.tl::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,rgba(91,153,255,.7),rgba(91,153,255,.12) 50%,transparent)}
+.tl-item{position:relative;padding:0 0 34px 26px}
+.tl-item::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:1px solid rgba(91,153,255,.6);transition:.3s}
+.tl-item:hover::before{background:var(--acc);box-shadow:0 0 16px var(--glow)}
+.tl-item b{font-size:12px;letter-spacing:.16em;color:var(--acc2);font-weight:600}
+.tl-item h5{margin:9px 0 7px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.tl-item p{font-size:12.8px;line-height:1.9;color:var(--ink2);max-width:66ch}
+
+/* ============ 下载 ============ */
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:16px;margin-top:42px}
+.dl-item{display:block;padding:24px 22px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(12,16,26,.6);transition:.32s}
+.dl-item:hover{border-color:rgba(91,153,255,.5);background:rgba(91,153,255,.07);transform:translateY(-2px)}
+.dl-item b{display:block;font-size:14px;letter-spacing:.04em}
+.dl-item span{display:block;margin-top:9px;font-size:11.5px;color:var(--ink2);line-height:1.8}
+.dl-item u{margin-top:13px;display:inline-block;font-size:11px;letter-spacing:.14em;color:var(--acc2);text-decoration:none}
+
+/* ============ 页脚 ============ */
+footer{position:relative;z-index:3;border-top:1px solid rgba(140,170,255,.1);
+  padding:clamp(36px,6vh,60px) clamp(18px,5vw,72px) 46px;background:rgba(3,5,9,.72)}
+.foot{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+.foot-brand{display:flex;align-items:center;gap:11px}
+.foot-brand svg{width:20px;height:20px}
+.foot-brand span{font-size:12.5px;letter-spacing:.16em;color:var(--ink2)}
+.foot-links{display:flex;flex-wrap:wrap;gap:20px;font-size:11.5px;color:var(--dim)}
+.foot-links a:hover{color:var(--acc2)}
+.foot-note{max-width:1180px;margin:26px auto 0;font-size:11px;line-height:1.9;color:#414a5a}
+
+/* ============ 动画 ============ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* 预览模式（?skip=1&flat=1）：所有区块直接显形，便于整页截图 */
+html.preview .rv{opacity:1!important;transform:none!important}
+html.preview .hero{min-height:auto;padding-top:70px;padding-bottom:70px}
+
+/* ============ 响应式 ============ */
+@media (max-width:860px){
+  .navlinks{display:none}
+  .idea-row{grid-template-columns:minmax(0,1fr)}
+  .hero-sub{gap:10px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  nav{padding:12px 16px;gap:10px}
+  .navver{font-size:10px;padding:4px 8px}
+  .brand em{display:none}
+  .stat{padding:18px 16px}
+  .card{padding:22px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  #sky{display:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .gate-star{animation:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<!-- ============ 入场 ============ -->
+<div id="gate">
+  <svg class="gate-star" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 0 L60.5 38 L100 50 L60.5 62 L50 100 L39.5 62 L0 50 L39.5 38 Z" fill="none" stroke="#8ad6ff" stroke-width="1.1" opacity=".85"/>
+    <path d="M50 14 L57 42 L86 50 L57 58 L50 86 L43 58 L14 50 L43 42 Z" fill="rgba(91,153,255,.16)" stroke="#5b99ff" stroke-width=".8"/>
+  </svg>
+  <span class="gate-name">星 芒 无 限</span>
+  <button class="gate-btn" id="enter">进 入 星 芒</button>
+  <span class="gate-note">站内音乐随页面开始，没有暂停键</span>
+</div>
+
+<!-- ============ 导航 ============ -->
+<nav>
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 L60.5 38 L100 50 L60.5 62 L50 100 L39.5 62 L0 50 L39.5 38 Z" fill="url(#bg1)"/><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ad6ff"/><stop offset="1" stop-color="#5b99ff"/></linearGradient></defs></svg>
+    <span>星芒无限</span>
+    <em>ASTER</em>
+  </div>
+  <div class="navlinks">
+    <a href="#about">它是什么</a>
+    <a href="#stack">七层骨架</a>
+    <a href="#idea">理念</a>
+    <a href="#now">此刻</a>
+    <a href="#get">获取</a>
+  </div>
+  <div class="navver">v0.9 · ARM64</div>
+</nav>
+
+<main>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="hero-badge"><u></u><span>从零开始 · 不基于任何现有内核</span></div>
+  <h1><span>星芒</span><span class="g">无限</span></h1>
+  <div class="hero-sub">
+    <span class="hero-motto">星 光 无 止 境</span>
+    <span class="hero-en">Starlight Has No End</span>
+  </div>
+  <p class="hero-line">
+    <b>Aster（星芒）</b> 是一台从裸板长出来的 ARM64 原创系统。没有 Linux、没有 Zircon、没有 BSD 的一行代码——
+    引导器是自己的，校验是自己的，内核是自己的，文件系统、图形栈、网络协议栈也都是自己写的。
+    它现在能开机、能开四个窗口、能上网、能装包、能跑自制的 APK；下一步是让 EXE 在这里转译运行。
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-p" href="#about">看它是什么 <span>→</span></a>
+    <a class="btn btn-g" href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">源码仓库</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>0.9</b><span>VERSION</span><em>46 项测试全绿</em></div>
+    <div class="stat"><b>0 KB</b><span>BORROWED CODE</span><em>不借用任何内核</em></div>
+    <div class="stat"><b>80</b><span>PACKAGES</span><em>10 类软件索引</em></div>
+    <div class="stat"><b>0 ms</b><span>IDLE FRAME</span><em>静止画面零拷贝</em></div>
+  </div>
+
+  <div class="scroll-hint"><u></u><span>向下看，它是怎么长出来的</span></div>
+</section>
+
+<!-- ============ 它是什么 ============ -->
+<section id="about">
+  <div class="eyebrow rv"><i></i><span>What It Is</span></div>
+  <h2 class="rv">不是发行版，<b>是一整套从零写出来的东西</b></h2>
+  <p class="lede rv">
+    市面上大多数“新系统”是在别人的内核上加一层壳。Aster 反过来：从第一条指令开始自己写。
+    引导器负责把机器点亮，自研校验系统负责证明每一段代码的来历，内核负责把 CPU、内存、设备管起来，
+    图形栈、网络栈、包管理、应用运行层一层层往上摞——每一层都能说清它是怎么工作的。
+  </p>
+  <p class="lede rv" style="margin-top:18px">
+    它跑在两处：QEMU 的 ARM64 虚拟机上（每天都在跑，有截图和测试为证），以及树莓派 3B / 4B 的真板上。
+    全线命令行，一个终端能说清整个系统的状态。
+  </p>
+
+  <div class="stats rv" style="margin-top:44px">
+    <div class="stat"><b>2 级</b><span>BOOT</span><em>引导器 + 内核，各自独立映像</em></div>
+    <div class="stat"><b>3 道</b><span>VERIFY</span><em>AVP 三级校验 + 原创 EX3 签名</em></div>
+    <div class="stat"><b>4 窗</b><span>UI</span><em>终端 / 系统 / 网络 / 网页</em></div>
+    <div class="stat"><b>2 ms</b><span>COMPOSITE</span><em>三窗离屏合成 + 只贴脏矩形</em></div>
+  </div>
+</section>
+
+<!-- ============ 七层 ============ -->
+<section id="stack">
+  <div class="eyebrow rv"><i></i><span>The Stack</span></div>
+  <h2 class="rv">七层骨架，<b>每一层都自己写</b></h2>
+  <p class="lede rv">从点亮第一行代码，到让人在窗口里敲命令、开网页、装软件。</p>
+
+  <div class="grid">
+    <div class="card rv"><div class="no">01 / BOOT</div><h3>自研引导器</h3>
+      <p>C 加 AArch64 汇编写成，负责建立最初的执行环境、装载内核、把硬件交给下一棒。不依赖 U-Boot 之外的任何现成引导框架，Aster 的引导链是自己的。</p>
+      <div class="tags"><i>Aster Boot</i><i>C + ASM</i><i>双级启动</i></div></div>
+
+    <div class="card rv"><div class="no">02 / VERIFY</div><h3>原创校验系统</h3>
+      <p>自研 SHA-256 与 HMAC，三级 AVP 校验流程，加上原创的 EX3 签名格式。每次启动都能回答“这段代码是谁签的、有没有被动过”。</p>
+      <div class="tags"><i>AVP</i><i>EX3</i><i>SHA-256 / HMAC</i></div></div>
+
+    <div class="card rv"><div class="no">03 / KERNEL</div><h3>Rust 主体 + C 内核</h3>
+      <p>三级页表 MMU、EL0 隔离、SVC 系统调用、GICv2 抢占调度、每任务独立地址空间、W^X、FP/NEON 上下文。内存安全的部分用 Rust，硬件接口用 C。</p>
+      <div class="tags"><i>no_std</i><i>EL0/EL1</i><i>W^X</i></div></div>
+
+    <div class="card rv"><div class="no">04 / GRAPHICS</div><h3>自己画的界面</h3>
+      <p>virtio-gpu 2D、四窗口 Z 序与焦点、三键（最小化 / 最大化 / 关闭）、软键盘、双缓冲加离屏合成，静止画面零拷贝，打字只贴两行脏矩形。</p>
+      <div class="tags"><i>2D 合成</i><i>ZORD</i><i>0 ms 静止帧</i></div></div>
+
+    <div class="card rv"><div class="no">05 / NETWORK</div><h3>手写的 TCP/IP</h3>
+      <p>virtio-net 驱动起家，ARP / IP / UDP / TCP / HTTP 全部自研。手写 BOOTP 客户端拿 DHCP 租约，自带 A 记录 DNS，能直接把公网页面渲染进窗口。</p>
+      <div class="tags"><i>DHCP 1 ms</i><i>DNS</i><i>真公网页面</i></div></div>
+
+    <div class="card rv"><div class="no">06 / STORAGE</div><h3>AsterFS 与权限</h3>
+      <p>原创磁盘格式 ADSK + AsterFS：inode、目录项、块分配、8 槽缓存，单文件 40 KiB。用户与组、读写执行位、setuid/setgid/sticky 全部落地。</p>
+      <div class="tags"><i>ADSK</i><i>多用户</i><i>0o7777</i></div></div>
+
+    <div class="card rv"><div class="no">07 / APPS</div><h3>跑 APK，规划转译 EXE</h3>
+      <p>自研 zip 容器与 DEFLATE 解压、DEX 解析、最小解释器、对象与静态字段、继承与异常、Activity 生命周期、自研 Canvas 桥接。EXE 转译是下一段路。</p>
+      <div class="tags"><i>DEX</i><i>Activity</i><i>EXE 规划中</i></div></div>
+
+    <div class="card rv"><div class="no">EXTRA</div><h3>底层与刷写</h3>
+      <p>底层 Recovery 模式、原创 AFP 串口刷写协议、SD 卡镜像、设备锁（解锁码由 EX3 尾段派生）、AUP 在线更新。坏了的机器还能救回来。</p>
+      <div class="tags"><i>Recovery</i><i>AFP</i><i>Device Lock</i></div></div>
+  </div>
+</section>
+
+<!-- ============ 理念 ============ -->
+<section id="idea">
+  <div class="eyebrow rv"><i></i><span>Why</span></div>
+  <h2 class="rv">星光无止境，<b>说的不是野心，是方法</b></h2>
+  <p class="lede rv">一台机器的所有层都被人写过一遍，才有可能真的懂它。Aster 的存在理由，就是把“懂”变成可运行的东西。</p>
+
+  <div class="idea rv">
+    <div class="idea-row">
+      <h4>不借别人的地基<u>NO BORROWED FOUNDATION</u></h4>
+      <p>把 Linux 的内核拿掉、把别人的驱动拿掉，剩下什么？剩下的是必须自己想清楚的问题：页表怎么拆、中断怎么回、调度怎么抢、包怎么发。Aster 选择把这些问题的答案亲手写出来，而不是继承一份自己没读过的代码。</p>
+    </div>
+    <div class="idea-row">
+      <h4>每一层都能解释<u>EVERY LAYER EXPLAINABLE</u></h4>
+      <p>这个系统里没有“黑盒”。为什么这一帧是 0 ms，因为静止时零拷贝；为什么 DHCP 是 1 ms，因为状态机就在自己手里；为什么 23x 的字节序是低 B 高 C，因为对着官方格式表逐位核过。可解释，才有资格叫原创。</p>
+    </div>
+    <div class="idea-row">
+      <h4>无限不是形容词<u>INFINITY IS A DIRECTION</u></h4>
+      <p>星芒无限不是一句口号，是这条路线没有终点：从开机到窗口，从窗口到网络，从网络到应用，从 APK 到 EXE，再到一块真正的树莓派亮起画面。每一次迭代只往前推一格，但它一直在往前。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 此刻 ============ -->
+<section id="now">
+  <div class="eyebrow rv"><i></i><span>Where We Are</span></div>
+  <h2 class="rv">此刻的星芒：<b>v0.9</b></h2>
+  <p class="lede rv">下面是这条路上已经落地的节点，全部有代码、有测试、有截图。</p>
+
+  <div class="tl rv">
+    <div class="tl-item"><b>STEP 01 · BOOT & VERIFY</b><h5>点亮与证明</h5>
+      <p>自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</p></div>
+    <div class="tl-item"><b>STEP 02 · KERNEL</b><h5>把硬件管起来</h5>
+      <p>三级页表、EL0 隔离、SVC、GICv2 抢占调度、每任务地址空间、FP/NEON、W^X；virtio 显卡、键盘、鼠标、磁盘全部接上。</p></div>
+    <div class="tl-item"><b>STEP 03 · FILES & USERS</b><h5>像一个系统了</h5>
+      <p>AsterFS 落地，VFS 与文件描述符，用户表与组，读写执行位、setuid/setgid/sticky，passwd 落盘、开机加载。</p></div>
+    <div class="tl-item"><b>STEP 04 · UI</b><h5>四个窗口，一把键盘</h5>
+      <p>virtio-gpu 真跑通、四窗口 Z 序、三键闭环、软键盘、双缓冲；离屏合成把三窗从 18 ms 压到 2 ms，脏矩形把静止帧压到 0 ms。</p></div>
+    <div class="tl-item"><b>STEP 05 · NETWORK</b><h5>真的连上了</h5>
+      <p>手写 BOOTP 拿到 10.0.2.15、网关与 DNS，1–2 ms；A 记录查询 4 ms；公网页面直接渲染进浏览器窗口，36 行、可滚动、链接可点。</p></div>
+    <div class="tl-item"><b>STEP 06 · APPS & PACKAGES</b><h5>能装东西，能跑程序</h5>
+      <p>DEFLATE、DEX 解析与解释器、Activity 生命周期、自研 Canvas；80 个包 10 类索引，`pkg install` 能从网络把包体真的拉下来。</p></div>
+    <div class="tl-item"><b>STEP 07 · WIRELESS（进行中）</b><h5>下一格：无线</h5>
+      <p>SDHCI 控制器探测、SDIO CMD5、后端判定与扫描接口已经立起来；QEMU 上没有 802.11 硬件，它如实报“没有控制器、0 个 AP”，不编造。</p></div>
+    <div class="tl-item"><b>NEXT · EXE</b><h5>再下一格：转译</h5>
+      <p>PE 头解析、最小 x86 指令子集、到 XCE 原生格式的映射。这是路线图上还没开工的那一段。</p></div>
+  </div>
+</section>
+
+<!-- ============ 获取 ============ -->
+<section id="get">
+  <div class="eyebrow rv"><i></i><span>Get It</span></div>
+  <h2 class="rv">拿走它，<b>在自己的机器上开机</b></h2>
+  <p class="lede rv">三种打包：手机上用 Termux 跑、云端直接跑、以及完整源码。全部开源。</p>
+
+  <div class="dl">
+    <a class="dl-item rv" href="https://aka.doubaocdn.com/s/LpxNMMJqZ4" target="_blank" rel="noopener">
+      <b>Termux 版</b><span>单文件引导映像 + 启动命令，装个 QEMU 就能在手机上点亮。</span><u>下载 · 314 KB</u></a>
+    <a class="dl-item rv" href="https://aka.doubaocdn.com/s/9IKUk98Vaz" target="_blank" rel="noopener">
+      <b>云端版</b><span>引导器 + 内核映像 + 说明，适合在云主机或桌面 QEMU 上跑。</span><u>下载 · 616 KB</u></a>
+    <a class="dl-item rv" href="https://aka.doubaocdn.com/s/v3W2qqEkVd" target="_blank" rel="noopener">
+      <b>完整源码</b><span>引导器、内核、工具链脚本、文档与测试，一个压缩包。</span><u>下载 · 715 KB</u></a>
+    <a class="dl-item rv" href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">
+      <b>GitHub 仓库</b><span>提交历史、架构文档 §1–§65、迭代路线图，全部公开。</span><u>前往 · Maxx-EX/aster-os</u></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="foot-brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 L60.5 38 L100 50 L60.5 62 L50 100 L39.5 62 L0 50 L39.5 38 Z" fill="none" stroke="#5b99ff" stroke-width="1.4"/></svg>
+      <span>星芒无限 · Aster</span>
+    </div>
+    <div class="foot-links">
+      <a href="#about">它是什么</a><a href="#stack">七层骨架</a><a href="#idea">理念</a>
+      <a href="#now">此刻</a><a href="#get">获取</a>
+      <a href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <p class="foot-note">Aster（星芒）· v0.9 · ARM64 · 开源 · 不基于任何现有内核。星芒无限，星光无止境。</p>
+</footer>
+
+<audio id="bgm" src="https://pdf3.webgetstore.com/747ab9b8d28066536689a042b5d7865c/6b0ab941/2026/11/28/faff6b771405bd6a34cc4ae4de84ed2a.mp3?fn=In%20The%20Shadow%20Of%20The%20Sun.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+/* ============ 星空 ============ */
+(function(){
+  var c = document.getElementById('sky'), x = c.getContext('2d');
+  var W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+  var stars=[], shoot=null, mx=0, my=0, tx=0, ty=0;
+  function resize(){
+    W=window.innerWidth; H=window.innerHeight;
+    c.width=W*DPR; c.height=H*DPR; c.style.width=W+'px'; c.style.height=H+'px';
+    x.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.min(260, Math.round(W*H/9000));
+    stars=[];
+    for(var i=0;i<n;i++){
+      stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random(),
+        r:.3+Math.random()*1.5, p:Math.random()*Math.PI*2, s:.4+Math.random()*1.2});
+    }
+  }
+  function draw(t){
+    x.clearRect(0,0,W,H);
+    tx=(mx-W/2)/W; ty=(my-H/2)/H;
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i];
+      var px=s.x - tx*s.z*34, py=s.y - ty*s.z*34;
+      var tw=.45+.55*Math.abs(Math.sin(t*0.0007*s.s+s.p));
+      x.beginPath();
+      x.fillStyle='rgba('+(150+s.z*80|0)+','+(190+s.z*50|0)+',255,'+(0.1+0.5*tw*s.z)+')';
+      x.arc(px,py,s.r,0,6.283); x.fill();
+      if(s.z>.86){
+        x.beginPath(); x.fillStyle='rgba(180,220,255,'+(0.12*tw)+')';
+        x.arc(px,py,s.r*3.6,0,6.283); x.fill();
+      }
+    }
+    if(!shoot && Math.random()<0.0028){
+      shoot={x:Math.random()*W*.7, y:Math.random()*H*.4, vx:2.4+Math.random()*1.8, vy:1.2+Math.random()*1.1, life:1};
+    }
+    if(shoot){
+      x.strokeStyle='rgba(190,225,255,'+(shoot.life*.55)+')'; x.lineWidth=1.4;
+      x.beginPath(); x.moveTo(shoot.x,shoot.y);
+      x.lineTo(shoot.x-shoot.vx*26, shoot.y-shoot.vy*26); x.stroke();
+      shoot.x+=shoot.vx*3; shoot.y+=shoot.vy*3; shoot.life-=0.011;
+      if(shoot.life<=0||shoot.x>W+60||shoot.y>H+60) shoot=null;
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+  resize(); requestAnimationFrame(draw);
+})();
+
+/* ============ 入场 + 音乐（没有暂停键） ============ */
+(function(){
+  var bgm=document.getElementById('bgm');
+  var gate=document.getElementById('gate'), btn=document.getElementById('enter');
+  var armed=false;
+  /* ?skip=1 直接进站（预览/截图用） */
+  if(location.search.indexOf('skip=1')>=0){
+    if(location.search.indexOf('flat=1')>=0) document.documentElement.classList.add('preview');
+    gate.style.display='none';
+    setTimeout(function(){ try{ bgm.volume=0.62; bgm.play(); armed=true; }catch(e){} }, 60);
+  }
+
+  function kick(){
+    armed=true;
+    bgm.volume=0.62;
+    var p=bgm.play();
+    if(p&&p.catch) p.catch(function(){});
+  }
+  /* 任何可能的暂停都立刻拉回播放 */
+  bgm.addEventListener('pause', function(){ if(armed) setTimeout(function(){ var q=bgm.play(); if(q&&q.catch)q.catch(function(){}); }, 0); });
+  bgm.addEventListener('ended', function(){ if(armed){ bgm.currentTime=0; var q=bgm.play(); if(q&&q.catch)q.catch(function(){}); } });
+  setInterval(function(){ if(armed && bgm.paused){ var q=bgm.play(); if(q&&q.catch)q.catch(function(){}); } }, 900);
+  document.addEventListener('visibilitychange', function(){ if(armed && !document.hidden && bgm.paused){ var q=bgm.play(); if(q&&q.catch)q.catch(function(){}); } });
+  /* 拿掉一切可能出现的控件/右键暂停入口 */
+  bgm.controls=false;
+  bgm.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  btn.addEventListener('click', function(){
+    kick();
+    gate.classList.add('out');
+    setTimeout(function(){ gate.style.display='none'; }, 950);
+  });
+  /* 兜底：用户直接点了页面别处也开音乐 */
+  document.addEventListener('pointerdown', function once(){
+    if(!armed){ kick(); }
+    document.removeEventListener('pointerdown', once);
+  }, {once:true});
+})();
+
+/* ============ 滚动入场动画 ============ */
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e,i){ e.style.transitionDelay=(Math.min(i,6)*40)+'ms'; io.observe(e); });
+})();
+
+/* ============ 卡片跟手光 ============ */
+(function(){
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var r=card.getBoundingClientRect();
+      card.style.background='radial-gradient(420px circle at '+(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px, rgba(91,153,255,.16), rgba(12,16,26,.55) 62%)';
+    });
+    card.addEventListener('mouseleave', function(){ card.style.background=''; });
+  });
+})();
+</script>
+</body>
+</html>

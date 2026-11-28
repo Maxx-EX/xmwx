@@ -41,8 +41,8 @@ background:radial-gradient(circle at 50% 42%,transparent 30%,rgba(0,0,0,.62) 88%
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
 .cursor-glow{position:fixed;width:520px;height:520px;left:0;top:0;z-index:2;pointer-events:none;
 border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;
-background:radial-gradient(circle,rgba(91,153,255,.16),rgba(91,153,255,.05) 42%,transparent 68%)}
-@media (hover:hover){.cursor-glow{opacity:1}}
+background:radial-gradient(circle,rgba(91,153,255,.13),rgba(91,153,255,.04) 40%,transparent 66%);will-change:transform}
+@media (hover:hover) and (min-width:900px){.cursor-glow{opacity:1}}
 
 /* 入场 */
 #gate{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -134,6 +134,37 @@ h1.en-title{font-size:clamp(36px,9vw,124px);letter-spacing:-.045em;line-height:1
 .scroll-hint{margin-top:clamp(18px,3vh,30px);display:flex;align-items:center;gap:12px;color:var(--dim);font-size:10px;letter-spacing:.24em}
 .scroll-hint u{display:block;width:1px;height:38px;background:linear-gradient(180deg,var(--acc),transparent);text-decoration:none;animation:drop 2.6s ease-in-out infinite}
 @keyframes drop{0%,100%{opacity:.3;transform:scaleY(.55)}50%{opacity:1;transform:scaleY(1)}}
+
+/* 流星（纯 CSS 合成层动画，零主线程开销） */
+.meteors{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.mw{position:absolute;left:-20%;top:var(--t);width:100%;height:0;transform:rotate(var(--a));transform-origin:0 0}
+.mw i{position:absolute;top:-1px;left:0;height:1.6px;width:var(--l);border-radius:2px;
+ background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(178,212,255,.12) 35%,rgba(200,228,255,.62) 82%,#fff 100%);
+ filter:drop-shadow(0 0 6px rgba(150,196,255,.55));
+ animation:streak var(--d) linear var(--dl) infinite;opacity:0;will-change:transform,opacity}
+.mw i::after{content:'';position:absolute;right:-2px;top:-1.4px;width:3px;height:3px;border-radius:50%;
+ background:#fff;box-shadow:0 0 8px 3px rgba(200,228,255,.75)}
+@keyframes streak{
+ 0%{transform:translate3d(-34vw,0,0);opacity:0}
+ 3%{opacity:.9}
+ 26%{opacity:.9}
+ 36%{transform:translate3d(116vw,0,0);opacity:0}
+ 100%{transform:translate3d(116vw,0,0);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){.mw i{animation:none;opacity:0}}
+
+/* 支持行 / 音乐按钮 */
+.support-line{margin-top:clamp(20px,3.4vh,32px);font-size:11.5px;letter-spacing:.1em;color:#6f7f93}
+.support-line b{color:#b9cbe3;font-weight:500}
+.support-line i{font-style:normal;margin:0 8px;color:#3d4a5c}
+.music-chip{position:fixed;right:clamp(14px,3vw,26px);bottom:clamp(14px,3vh,26px);z-index:500;
+display:none;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:11.5px;letter-spacing:.08em;
+color:#e6f0ff;background:rgba(12,20,34,.8);border:1px solid rgba(91,153,255,.4);backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.3s}
+.music-chip:hover{background:rgba(91,153,255,.2);border-color:var(--acc);transform:translateY(-2px)}
+.music-chip svg{width:13px;height:13px;fill:#9fc4ff}
+.music-chip.show{display:flex}
+.music-chip.playing{display:none}
 
 /* 数字 */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:clamp(36px,7vh,72px)}
@@ -297,6 +328,14 @@ nav .gh{display:none}
 </head>
 <body>
 <canvas id="sky"></canvas>
+  <div class="meteors" aria-hidden="true">
+    <div class="mw" style="--t:5%;--d:6.6s;--dl:.4s;--l:280px;--a:25deg"><i></i></div>
+    <div class="mw" style="--t:2%;--d:9.2s;--dl:2.8s;--l:210px;--a:19deg"><i></i></div>
+    <div class="mw" style="--t:11%;--d:7.6s;--dl:5.4s;--l:340px;--a:30deg"><i></i></div>
+    <div class="mw" style="--t:0%;--d:11s;--dl:8.2s;--l:190px;--a:15deg"><i></i></div>
+    <div class="mw" style="--t:8%;--d:8.4s;--dl:10.6s;--l:250px;--a:23deg"><i></i></div>
+    <div class="mw" style="--t:13%;--d:10s;--dl:13.4s;--l:300px;--a:28deg"><i></i></div>
+  </div>
 <div class="aurora"></div>
 <div class="vignette"></div>
 <div class="grain"></div>
@@ -366,8 +405,9 @@ nav .gh{display:none}
     <a class="btn btn-g" href="#get" data-i18n="hero.cta2">下载</a>
     <a class="btn btn-g" href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener" data-i18n="hero.cta3">源码仓库</a>
   </div>
-  <div class="hero-by rv"><span data-i18n="hero.by">由 无定工作室 支持 · 一个人写的一整套系统</span></div>
+  <div class="hero-by rv"><span data-i18n="hero.by">由 无定工作室 支持 · 从零写到能开机的一整套系统</span></div>
   <div class="scroll-hint rv"><u></u><span data-i18n="hero.scroll">向下看，它是怎么长出来的</span></div>
+  <button class="music-chip" id="musicChip" aria-label="播放背景音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="music.play">播放背景音乐</span></button>
   <div class="stats rv">
     <div class="stat"><b data-count="0.9" data-dec="1">0.9</b><span data-i18n="stat.ver.l">VERSION</span><em data-i18n="stat.ver.d">46 项测试全绿</em></div>
     <div class="stat"><b data-count="80">80</b><span data-i18n="stat.pkg.l">PACKAGES</span><em data-i18n="stat.pkg.d">10 类软件索引</em></div>
@@ -394,15 +434,15 @@ nav .gh{display:none}
   <h2 class="rv" data-i18n-html="shots.h2">它不是概念图，<b>是跑起来的画面</b></h2>
   <p class="lede rv" data-i18n="shots.p">全部来自真实的 QEMU ARM64 会话，没有合成、没有渲染假图。点开可以放大看。</p>
   <div class="gallery">
-    <figure class="shot rv" data-full="assets/shots/web12.jpg"><img decoding="async" width="1024" height="768" src="assets/shots/web12.jpg" alt="公网页面渲染"><figcaption><b data-i18n="shots.web12.t">真公网页面</b><i data-i18n="shots.web12.d">NeverSSL · 36 行 · 可滚动</i></figcaption></figure>
-    <figure class="shot rv" data-full="assets/shots/perfE.jpg"><img decoding="async" width="1024" height="768" src="assets/shots/perfE.jpg" alt="三窗打字"><figcaption><b data-i18n="shots.perfE.t">多窗打字 0 ms</b><i data-i18n="shots.perfE.d">只贴两行脏矩形</i></figcaption></figure>
-    <figure class="shot rv" data-full="assets/shots/perfI.jpg"><img decoding="async" width="1024" height="768" src="assets/shots/perfI.jpg" alt="四窗桌面"><figcaption><b data-i18n="shots.perfI.t">四窗桌面</b><i data-i18n="shots.perfI.d">Z 序 · 焦点 · dock</i></figcaption></figure>
-    <figure class="shot rv" data-lazy="1" data-full="assets/shots/net7.jpg"><img loading="lazy" decoding="async" width="1024" height="768" src="assets/shots/net7.jpg" alt="DHCP 与 DNS"><figcaption><b data-i18n="shots.net7.t">DHCP + DNS</b><i data-i18n="shots.net7.d">1–2 ms 拿地址 · 4 ms 解析</i></figcaption></figure>
-    <figure class="shot rv" data-lazy="1" data-full="assets/shots/pkg3.jpg"><img loading="lazy" decoding="async" width="1024" height="768" src="assets/shots/pkg3.jpg" alt="远程装包"><figcaption><b data-i18n="shots.pkg3.t">远程装包</b><i data-i18n="shots.pkg3.d">从 HTTP 拉包体写盘</i></figcaption></figure>
-    <figure class="shot rv" data-lazy="1" data-full="assets/shots/fetch3.jpg"><img loading="lazy" decoding="async" width="1024" height="768" src="assets/shots/fetch3.jpg" alt="真下载"><figcaption><b data-i18n="shots.fetch3.t">真下载落盘</b><i data-i18n="shots.fetch3.d">4499 字节 · 45 ms</i></figcaption></figure>
-    <figure class="shot rv" data-lazy="1" data-full="assets/shots/su4.jpg"><img loading="lazy" decoding="async" width="1024" height="768" src="assets/shots/su4.jpg" alt="权限位"><figcaption><b data-i18n="shots.su4.t">setuid / sticky</b><i data-i18n="shots.su4.d">-rwsr-xr-t 真生效</i></figcaption></figure>
-    <figure class="shot rv" data-lazy="1" data-full="assets/shots/wifi4.jpg"><img loading="lazy" decoding="async" width="1024" height="768" src="assets/shots/wifi4.jpg" alt="无线骨架"><figcaption><b data-i18n="shots.wifi4.t">无线骨架</b><i data-i18n="shots.wifi4.d">无控制器就如实报</i></figcaption></figure>
-    <figure class="shot rv" data-lazy="1" data-full="assets/shots/img1.jpg"><img loading="lazy" decoding="async" width="1024" height="768" src="assets/shots/img1.jpg" alt="图片解码"><figcaption><b data-i18n="shots.img1.t">自研图片解码</b><i data-i18n="shots.img1.d">PNG / BMP → 帧缓冲</i></figcaption></figure>
+    <figure class="shot rv" data-full="assets/shots/web12.webp"><img decoding="async" width="1024" height="768" src="assets/shots/web12.webp" alt="公网页面渲染"><figcaption><b data-i18n="shots.web12.t">真公网页面</b><i data-i18n="shots.web12.d">NeverSSL · 36 行 · 可滚动</i></figcaption></figure>
+    <figure class="shot rv" data-full="assets/shots/perfE.webp"><img decoding="async" width="1024" height="768" src="assets/shots/perfE.webp" alt="三窗打字"><figcaption><b data-i18n="shots.perfE.t">多窗打字 0 ms</b><i data-i18n="shots.perfE.d">只贴两行脏矩形</i></figcaption></figure>
+    <figure class="shot rv" data-full="assets/shots/perfI.webp"><img decoding="async" width="1024" height="768" src="assets/shots/perfI.webp" alt="四窗桌面"><figcaption><b data-i18n="shots.perfI.t">四窗桌面</b><i data-i18n="shots.perfI.d">Z 序 · 焦点 · dock</i></figcaption></figure>
+    <figure class="shot rv" data-lazy="1" data-full="assets/shots/net7.webp"><img loading="lazy" decoding="async" decoding="async" width="1024" height="768" src="assets/shots/net7.webp" alt="DHCP 与 DNS"><figcaption><b data-i18n="shots.net7.t">DHCP + DNS</b><i data-i18n="shots.net7.d">1–2 ms 拿地址 · 4 ms 解析</i></figcaption></figure>
+    <figure class="shot rv" data-lazy="1" data-full="assets/shots/pkg3.webp"><img loading="lazy" decoding="async" decoding="async" width="1024" height="768" src="assets/shots/pkg3.webp" alt="远程装包"><figcaption><b data-i18n="shots.pkg3.t">远程装包</b><i data-i18n="shots.pkg3.d">从 HTTP 拉包体写盘</i></figcaption></figure>
+    <figure class="shot rv" data-lazy="1" data-full="assets/shots/fetch3.webp"><img loading="lazy" decoding="async" decoding="async" width="1024" height="768" src="assets/shots/fetch3.webp" alt="真下载"><figcaption><b data-i18n="shots.fetch3.t">真下载落盘</b><i data-i18n="shots.fetch3.d">4499 字节 · 45 ms</i></figcaption></figure>
+    <figure class="shot rv" data-lazy="1" data-full="assets/shots/su4.webp"><img loading="lazy" decoding="async" decoding="async" width="1024" height="768" src="assets/shots/su4.webp" alt="权限位"><figcaption><b data-i18n="shots.su4.t">setuid / sticky</b><i data-i18n="shots.su4.d">-rwsr-xr-t 真生效</i></figcaption></figure>
+    <figure class="shot rv" data-lazy="1" data-full="assets/shots/wifi4.webp"><img loading="lazy" decoding="async" decoding="async" width="1024" height="768" src="assets/shots/wifi4.webp" alt="无线骨架"><figcaption><b data-i18n="shots.wifi4.t">无线骨架</b><i data-i18n="shots.wifi4.d">无控制器就如实报</i></figcaption></figure>
+    <figure class="shot rv" data-lazy="1" data-full="assets/shots/img1.webp"><img loading="lazy" decoding="async" decoding="async" width="1024" height="768" src="assets/shots/img1.webp" alt="图片解码"><figcaption><b data-i18n="shots.img1.t">自研图片解码</b><i data-i18n="shots.img1.d">PNG / BMP → 帧缓冲</i></figcaption></figure>
   </div>
 </section>
 
@@ -551,103 +591,58 @@ cd aster-os
 
 <audio id="bgm" src="assets/audio/bgm96.mp3" loop preload="none" playsinline></audio>
 <script>
-/* ================= 星空 + 流星 ================= */
+/* ================= 星空（静态预渲染 + 视差），流星交给 CSS 合成层 ================= */
 (function(){
   var c=document.getElementById('sky');
   if(!c) return;
-  var x=c.getContext('2d',{alpha:true,desynchronized:true});
-  var W=0,H=0,DPR=Math.min(1.5,window.devicePixelRatio||1);
-  var stars=[],meteors=[],raf=0,running=true,last=0,fps=1000/45;
-  var mx=.5,my=.5,sx=.5,sy=.5;
+  var ctx=c.getContext('2d');
+  var DPR=Math.min(1.5,window.devicePixelRatio||1);
+  var W=0,H=0;
 
-  function resize(){
+  function paint(){
     W=innerWidth;H=innerHeight;
-    c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);
-    c.style.width=W+'px';c.style.height=H+'px';
-    x.setTransform(DPR,0,0,DPR,0,0);
-    var n=Math.min(170,Math.max(70,Math.round(W*H/16000)));
-    stars.length=0;
+    c.width=W*DPR;c.height=H*DPR;c.style.width=W+'px';c.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    /* 一层极淡的星际尘埃，用两个径向渐变代替 filter:blur */
+    var haze=ctx.createRadialGradient(W*.72,H*.18,0,W*.72,H*.18,W*.62);
+    haze.addColorStop(0,'rgba(64,96,160,.20)');haze.addColorStop(.45,'rgba(40,58,110,.08)');haze.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);
+    var haze2=ctx.createRadialGradient(W*.18,H*.72,0,W*.18,H*.72,W*.5);
+    haze2.addColorStop(0,'rgba(120,86,50,.13)');haze2.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=haze2;ctx.fillRect(0,0,W,H);
+
+    var n = W<640 ? 60 : (W<1000 ? 110 : 180);
     for(var i=0;i<n;i++){
-      stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random(),
-        r:.3+Math.random()*1.4,p:Math.random()*6.28,s:.5+Math.random()*1.3,hue:Math.random()<.15?48:220});
+      var x=Math.random()*W,y=Math.random()*H,z=.3+Math.random()*.7;
+      var r=(.4+Math.random()*1.25)*z, warm=Math.random()<.13;
+      var a=.28+Math.random()*.55;
+      var col=warm?'255,214,160':'178,212,255';
+      var gi=ctx.createRadialGradient(x,y,0,x,y,r*4.2);
+      gi.addColorStop(0,'rgba('+col+','+a+')');
+      gi.addColorStop(.3,'rgba('+col+','+(a*.3)+')');
+      gi.addColorStop(1,'rgba('+col+',0)');
+      ctx.fillStyle=gi;ctx.beginPath();ctx.arc(x,y,r*4.2,0,6.28);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,'+(a*.85)+')';
+      ctx.beginPath();ctx.arc(x,y,Math.max(.7,r*.48),0,6.28);ctx.fill();
     }
   }
-  function spawn(){
-    if(meteors.length>2) return;
-    var fromLeft=Math.random()<.75;
-    meteors.push({
-      x: fromLeft?-40:W*.4+Math.random()*W*.6,
-      y: -20-Math.random()*H*.25,
-      vx: (fromLeft?1:-1)*(2.6+Math.random()*2.2),
-      vy: 1.5+Math.random()*1.4,
-      len: 110+Math.random()*140, life:1, w:.8+Math.random()*1.1,
-      gold: Math.random()<.28, tw: Math.random()*6.28
+
+  var rz,tx=0,ty=0,raf=0;
+  addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(paint,160); },{passive:true});
+  addEventListener('mousemove',function(e){
+    if(innerWidth<900) return;
+    var nx=(e.clientX/innerWidth-.5), ny=(e.clientY/innerHeight-.5);
+    if(raf) return;
+    raf=requestAnimationFrame(function(){
+      raf=0;
+      tx+=(nx*18-tx)*.5; ty+=(ny*18-ty)*.5;
+      c.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0)';
     });
-  }
-  function draw(t){
-    if(!running){raf=0;return;}
-    raf=requestAnimationFrame(draw);
-    if(t-last<fps) return;           /* 限帧：45fps，省电也顺滑 */
-    last=t;
-    x.clearRect(0,0,W,H);
-    sx+=(mx-sx)*.05; sy+=(my-sy)*.05;
-    var px=(sx-.5)*26, py=(sy-.5)*26;
-
-    for(var i=0;i<stars.length;i++){
-      var s=stars[i], X=s.x-px*s.z, Y=s.y-py*s.z;
-      var tw=.35+.65*Math.abs(Math.sin(t*.0008*s.s+s.p));
-      var a=.07+.5*tw*s.z;
-      x.fillStyle=s.hue===48?'rgba(255,222,168,'+a+')':'rgba(176,212,255,'+a+')';
-      x.beginPath();x.arc(X,Y,s.r,0,6.28);x.fill();
-      if(s.z>.9){
-        x.fillStyle=s.hue===48?'rgba(255,208,140,'+(.1*tw)+')':'rgba(190,226,255,'+(.1*tw)+')';
-        x.beginPath();x.arc(X,Y,s.r*4,0,6.28);x.fill();
-      }
-    }
-    if(Math.random()<.006) spawn();
-
-    for(var m=meteors.length-1;m>=0;m--){
-      var mt=meteors[m];
-      var hx=mt.x, hy=mt.y;
-      var tx=hx-mt.vx*mt.len*.05, ty=hy-mt.vy*mt.len*.05;
-      var col=mt.gold?'255,214,150':'205,232,255';
-      /* 头部光晕 */
-      var rg=x.createRadialGradient(hx,hy,0,hx,hy,mt.w*9);
-      rg.addColorStop(0,'rgba(255,255,255,'+(.9*mt.life)+')');
-      rg.addColorStop(.35,'rgba('+col+','+(.45*mt.life)+')');
-      rg.addColorStop(1,'rgba('+col+',0)');
-      x.fillStyle=rg;x.beginPath();x.arc(hx,hy,mt.w*9,0,6.28);x.fill();
-      /* 主尾迹 */
-      var g=x.createLinearGradient(hx,hy,tx,ty);
-      g.addColorStop(0,'rgba('+col+','+(.95*mt.life)+')');
-      g.addColorStop(.28,'rgba('+col+','+(.4*mt.life)+')');
-      g.addColorStop(1,'rgba('+col+',0)');
-      x.strokeStyle=g;x.lineWidth=mt.w;x.lineCap='round';
-      x.beginPath();x.moveTo(hx,hy);x.lineTo(tx,ty);x.stroke();
-      /* 外层散光 */
-      x.strokeStyle='rgba('+col+','+(.14*mt.life)+')';x.lineWidth=mt.w*3.2;
-      x.beginPath();x.moveTo(hx,hy);x.lineTo(tx*.985,ty*.985);x.stroke();
-      /* 头部亮点 */
-      x.fillStyle='rgba(255,255,255,'+(.85*mt.life)+')';
-      x.beginPath();x.arc(hx,hy,mt.w*1.5,0,6.28);x.fill();
-
-      mt.x+=mt.vx*3.2;mt.y+=mt.vy*3.2;mt.life-=.0135;
-      if(mt.life<=0||mt.x>W+260||mt.y>H+260) meteors.splice(m,1);
-    }
-  }
-  addEventListener('resize',function(){resize();},{passive:true});
-  addEventListener('mousemove',function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight;},{passive:true});
-  addEventListener('touchmove',function(e){
-    if(e.touches[0]){mx=e.touches[0].clientX/innerWidth;my=e.touches[0].clientY/innerHeight;}
   },{passive:true});
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){running=false;if(raf){cancelAnimationFrame(raf);raf=0;}}
-    else if(!running){running=true;last=0;raf=requestAnimationFrame(draw);}
-  });
-  resize();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-    stars.forEach(function(s){x.fillStyle='rgba(190,215,245,.45)';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();});
-  }else{raf=requestAnimationFrame(draw);}
+
+  paint();
+  c.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';
 })();
 
 /* ================= 光标光晕 ================= */
@@ -668,43 +663,57 @@ cd aster-os
   },{passive:true});
 })();
 
-/* ================= 入场 + 音乐（没有暂停键） ================= */
+/* ================= 入场 + 音乐（无暂停，但可以手动开始） ================= */
 (function(){
   var bgm=document.getElementById('bgm');
-  var gate=document.getElementById('gate'), btn=document.getElementById('enter'), armed=false;
+  var gate=document.getElementById('gate'), btn=document.getElementById('enter');
+  var chip=document.getElementById('musicChip');
+  var armed=false, needUser=false;
+
+  function showChip(){ if(chip) chip.classList.add('show'); }
+  function hideChip(){ if(chip) chip.classList.remove('show'); }
+
+  function attempt(){
+    var p=bgm.play();
+    if(p&&p.then){
+      p.then(function(){ needUser=false; hideChip(); })
+       .catch(function(){ needUser=true; if(armed) showChip(); });
+    }else{ hideChip(); }
+  }
+
+  function startMusic(){
+    armed=true; needUser=false; bgm.volume=.6;
+    try{ if(bgm.readyState===0) bgm.load(); }catch(e){}
+    attempt();
+  }
 
   if(location.search.indexOf('skip=1')>=0){
     gate.style.display='none';
     if(location.search.indexOf('flat=1')>=0) document.documentElement.classList.add('preview');
     var m=location.search.match(/y=(\d+)/);
     if(m) setTimeout(function(){ document.documentElement.style.scrollBehavior='auto'; scrollTo(0,+m[1]); },400);
-    armed=true;
-    setTimeout(function(){try{bgm.load();bgm.volume=.6;bgm.play().catch(function(){});}catch(e){}},80);
+    setTimeout(function(){ startMusic(); },90);
   }
-  function kick(){
-    armed=true;bgm.volume=.6;
-    try{bgm.load();}catch(e){}
-    var p=bgm.play();if(p&&p.catch)p.catch(function(){});
-  }
+
+  bgm.addEventListener('playing',hideChip);
+  bgm.addEventListener('ended',function(){ if(armed){ bgm.currentTime=0; attempt(); } });
   bgm.addEventListener('pause',function(){
-    if(armed) setTimeout(function(){var p=bgm.play();if(p&&p.catch)p.catch(function(){});},0);
+    if(armed && !needUser) setTimeout(attempt,0);
   });
-  bgm.addEventListener('ended',function(){
-    if(armed){bgm.currentTime=0;var p=bgm.play();if(p&&p.catch)p.catch(function(){});}
-  });
-  setInterval(function(){
-    if(armed&&bgm.paused){var p=bgm.play();if(p&&p.catch)p.catch(function(){});}
-  },800);
+  /* 只在“没人拦”的情况下守护播放，被浏览器拦了就等用户点 */
+  setInterval(function(){ if(armed && !needUser && bgm.paused) attempt(); },900);
   document.addEventListener('visibilitychange',function(){
-    if(armed&&!document.hidden&&bgm.paused){var p=bgm.play();if(p&&p.catch)p.catch(function(){});}
+    if(armed && !needUser && !document.hidden && bgm.paused) attempt();
   });
   bgm.controls=false;
   bgm.addEventListener('contextmenu',function(e){e.preventDefault();});
+
+  if(chip) chip.addEventListener('click',function(e){ e.stopPropagation(); startMusic(); });
+
   btn.addEventListener('click',function(){
-    kick();gate.classList.add('out');
-    setTimeout(function(){gate.style.display='none';},1000);
+    startMusic(); gate.classList.add('out');
+    setTimeout(function(){ gate.style.display='none'; },1000);
   });
-  document.addEventListener('pointerdown',function(){if(!armed)kick();},{once:true});
 })();
 
 /* ================= 滚动入场 / 数字 ================= */
@@ -825,7 +834,7 @@ cd aster-os
 (function(){
   var EN={
     'gate.note':'Music starts with the page · there is no pause button','gate.by':'Supported by Wuding Studio',
-    'hero.by':'Supported by Wuding Studio · one person, one whole system',
+    'hero.by':'Supported by Wuding Studio · one whole system, built from zero',
     'gate.title':'ASTER INFINITE','gate.sub':'星 芒 无 限',
     'nav.about':'What it is','nav.shots':'Gallery','nav.stack':'Seven layers',
     'nav.idea':'Why','nav.now':'Now','nav.get':'Get it','nav.contact':'Contact',
@@ -835,6 +844,8 @@ cd aster-os
     'hero.line':'<b>Aster</b> is an ARM64 system grown from bare metal. No Linux, no Zircon, no BSD — the bootloader is ours, the verifier is ours, the kernel is ours, and so are the filesystem, the graphics stack and the network stack. It boots, opens four windows, reaches the open web, installs packages and runs home-made APKs. Next: translating EXE here.',
     'hero.cta1':'See what it looks like','hero.cta2':'Download','hero.cta3':'Source repo',
     'hero.scroll':'Scroll down to see how it grew',
+    'hero.support':'Supported by','hero.supportName':'Wuding Studio','hero.support2':'','hero.support3':'built from zero to boot',
+    'music.play':'Play background music',
     'stat.ver.l':'VERSION','stat.ver.d':'46 tests, all green',
     'stat.pkg.l':'PACKAGES','stat.pkg.d':'10 categories, indexed',
     'stat.line.l':'LINES WRITTEN','stat.line.d':'All original, traceable',

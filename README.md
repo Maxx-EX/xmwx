@@ -33,3 +33,12 @@ python3 -m http.server 8011
 ## 部署
 
 GitHub Pages（`main` 分支根目录）。自定义域名写在 `CNAME`，DNS 把域名 CNAME 到 `maxx-ex.github.io`。
+
+## 性能与动效（2.2）
+
+- 星空改为**一次性离屏绘制**（resize 才重绘），页面滚动/静止时不再跑 canvas 帧；视差靠 `translate3d` 交给合成层。
+- 流星改为**纯 CSS 关键帧**（6 条不同时长/角度/延迟），拖尾为渐变 + 头部光点 + `drop-shadow`，零主线程开销。
+- 去掉 `filter: blur()` 的大面积极光与全屏 `mix-blend-mode: grain`（首屏最大两个开销项）。
+- 截图墙 9 张由 JPG 转 **WebP**（477 KB → 245 KB）。
+- 移动端不加光标光晕；`prefers-reduced-motion` 下关闭流星。
+- 音乐改为"自动尝试 + 被拦则浮出播放按钮"：不提供暂停键，但用户可主动点开。

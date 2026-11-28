@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>星芒无限 · Aster — 从零长出的 ARM64 原创系统</title>
+<link rel="canonical" href="https://xmwx.cc.cd/">
+<meta name="theme-color" content="#0a1220">
+<meta property="og:url" content="https://xmwx.cc.cd/">
+<meta property="og:site_name" content="Aster 星芒">
+<meta property="og:image" content="https://xmwx.cc.cd/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xmwx.cc.cd/assets/og.jpg">
 <meta name="description" content="星芒无限，星光无止境。Aster（星芒）是从零构建的 ARM64 原创操作系统：自研引导器、原创校验、Rust + C 内核、能跑 APK、规划转译 EXE。无定工作室出品。">
 <meta name="theme-color" content="#05070d">
 <meta property="og:title" content="星芒无限 · Aster">
@@ -152,6 +161,10 @@ h1.en-title{font-size:clamp(36px,9vw,124px);letter-spacing:-.045em;line-height:1
  100%{transform:translate3d(116vw,0,0);opacity:0}
 }
 @media (prefers-reduced-motion: reduce){.mw i{animation:none;opacity:0}}
+
+/* 顶部进度 */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:400;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,rgba(91,153,255,.6),#8fc2ff);box-shadow:0 0 10px rgba(91,153,255,.55)}
 
 /* 支持行 / 音乐按钮 */
 .support-line{margin-top:clamp(20px,3.4vh,32px);font-size:11.5px;letter-spacing:.1em;color:#6f7f93}
@@ -339,6 +352,7 @@ nav .gh{display:none}
 <div class="aurora"></div>
 <div class="vignette"></div>
 <div class="grain"></div>
+<div class="prog" id="prog"></div>
 <div class="cursor-glow" id="cglow"></div>
 <div id="progress"></div>
 
@@ -643,6 +657,19 @@ cd aster-os
 
   paint();
   c.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';
+})();
+
+/* ================= 顶部进度 ================= */
+(function(){
+  var el=document.getElementById('prog'); if(!el) return;
+  var q=false;
+  function upd(){
+    q=false;
+    var max=document.documentElement.scrollHeight-innerHeight;
+    el.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0).toFixed(3)+')';
+  }
+  addEventListener('scroll',function(){ if(!q){ q=true; requestAnimationFrame(upd); } },{passive:true});
+  upd();
 })();
 
 /* ================= 光标光晕 ================= */

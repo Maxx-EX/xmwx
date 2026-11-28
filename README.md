@@ -42,3 +42,10 @@ GitHub Pages（`main` 分支根目录）。自定义域名写在 `CNAME`，DNS �
 - 截图墙 9 张由 JPG 转 **WebP**（477 KB → 245 KB）。
 - 移动端不加光标光晕；`prefers-reduced-motion` 下关闭流星。
 - 音乐改为"自动尝试 + 被拦则浮出播放按钮"：不提供暂停键，但用户可主动点开。
+
+## 上线状态（2026-11-28）
+
+- 域名：`xmwx.cc.cd`（本站）→ GitHub Pages，**HTTPS 证书已签发并强制 https**（有效期至 2027-02-26）。
+- 已加：`assets/og.jpg` 分享卡（1200×630）、`robots.txt`、`sitemap.xml`、`404.html`、顶部滚动进度条。
+- 体积：首屏 HTML 23.9 KB（gzip），首屏 0 张图片请求；截图合计 132 KB；音乐 2.1 MB 且 `preload="none"`，点击才加载。
+- 中国内地访问 GitHub Pages 会有波动（TTFB 1.2–3.2 s 不等），属线路问题，页面本身已无冗余。

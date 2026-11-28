@@ -1,33 +1,35 @@
 # 星芒无限 · Aster
 
-**星光无止境。**  
+**星光无止境。** 这是 Aster（星芒）的官网：一个从零构建的 ARM64 原创操作系统。不基于任何现有内核。由 **无定工作室** 开发与维护。
 
-这是 Aster（星芒）的项目官网——一个从零构建的 ARM64 原创操作系统。不基于任何现有内核：引导器、校验系统、内核、文件系统、图形栈、网络协议栈全部自研。
+- 线上：`xmwx.cc.cd` / `xmwx.xyz.ci`（GitHub Pages，CNAME 见 `CNAME`）
+- 主项目：[Maxx-EX/aster-os](https://github.com/Maxx-EX/aster-os)
+- 联系：programmingscience@foxmail.com
 
-## 现状
+## 站点内容
 
-- 版本 **v0.9** · ARM64 · 开源
-- `make test` 46 项全绿
-- 四窗口 UI、离屏合成、静止帧 0 ms
-- 手写 TCP/IP + DHCP + DNS，公网页面可渲染进窗口
-- AsterFS、多用户与权限、80 包索引、能跑自制 APK
-- 正在做：SDHCI/SDIO 无线骨架；规划：EXE 转译
-
-## 文件
-
-- `index.html` — 官网单页（自包含，无构建步骤，无外部依赖）
-- `CNAME` — 自定义域名
+- 单文件 `index.html`（内联 CSS / JS，无构建步骤）
+- 中英双语，右上角切换，记住偏好（`?lang=en` 可直接进英文）
+- 动态星空 + 流星 + 极光背景（Canvas，尊重 `prefers-reduced-motion`）
+- 真实截图墙（9 张，点击放大、左右切换）
+- 端选择下载：手机 Termux / 电脑云端 / 完整源码（指向本仓库 Release v0.9）
+- 固定背景音乐，循环播放，无暂停控件（入场点击后开始）
+- 电脑 / 平板 / 手机三档响应式
 
 ## 本地预览
 
-直接打开 `index.html`，或：
+```
+python3 -m http.server 8011
+# http://127.0.0.1:8011/index.html
+```
 
-```
-python3 -m http.server 8000
-```
+调试参数：`?skip=1` 跳过入场，`?skip=1&flat=1` 静态展开（截图用），`?lang=en` 英文。
+
+## 素材
+
+- `assets/shots/*.jpg` — 来自真实 QEMU 会话的项目截图
+- `assets/audio/bgm96.mp3` — 背景音乐（站内自托管）
 
 ## 部署
 
-GitHub Pages，`main` 分支根目录。自定义域名写在 `CNAME` 里，DNS 把该域名 CNAME 到 `maxx-ex.github.io`。
-
-主项目：[Maxx-EX/aster-os](https://github.com/Maxx-EX/aster-os)
+GitHub Pages（`main` 分支根目录）。自定义域名写在 `CNAME`，DNS 把域名 CNAME 到 `maxx-ex.github.io`。

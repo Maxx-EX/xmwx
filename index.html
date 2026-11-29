@@ -389,7 +389,7 @@ nav .gh{display:none}
       <a href="#get" data-i18n="nav.get">获取</a>
     </div>
     <div class="nav-right">
-      <span class="ver">v0.9 · ARM64</span>
+      <span class="ver">v0.9.1 · ARM64</span>
       <div class="lang">
         <button id="zh" class="on">中</button>
         <button id="en">EN</button>
@@ -495,7 +495,7 @@ nav .gh{display:none}
 
 <section id="now">
   <div class="eyebrow rv"><i></i><span data-i18n="now.eyebrow">WHERE WE ARE</span></div>
-  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v0.9</b></h2>
+  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v0.9.1</b></h2>
   <p class="lede rv" data-i18n="now.p">下面是这条路上已经落地的节点，全部有代码、有测试、有截图。</p>
   <div class="tl">
     <div class="tl-item rv"><b>STEP 01 · BOOT &amp; VERIFY</b><h5 data-i18n="t1.t">点亮与证明</h5><p data-i18n="t1.d">自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</p></div>
@@ -504,7 +504,9 @@ nav .gh{display:none}
     <div class="tl-item rv"><b>STEP 04 · UI</b><h5 data-i18n="t4.t">四个窗口，一把键盘</h5><p data-i18n="t4.d">virtio-gpu 真跑通、四窗口 Z 序、三键闭环、软键盘、双缓冲；离屏合成把三窗从 18 ms 压到 2 ms，脏矩形把静止帧压到 0 ms。</p></div>
     <div class="tl-item rv"><b>STEP 05 · NETWORK</b><h5 data-i18n="t5.t">真的连上了</h5><p data-i18n="t5.d">手写 BOOTP 拿到 10.0.2.15、网关与 DNS，1–2 ms；A 记录查询 4 ms；公网页面直接渲染进浏览器窗口，36 行、可滚动、链接可点。</p></div>
     <div class="tl-item rv"><b>STEP 06 · APPS &amp; PACKAGES</b><h5 data-i18n="t6.t">能装东西，能跑程序</h5><p data-i18n="t6.d">DEFLATE、DEX 解析与解释器、Activity 生命周期、自研 Canvas；80 个包 10 类索引，pkg install 能从网络把包体真的拉下来。</p></div>
-    <div class="tl-item rv"><b>STEP 07 · WIRELESS</b><h5 data-i18n="t7.t">下一格：无线</h5><p data-i18n="t7.d">SDHCI 控制器探测、SDIO CMD5、后端判定与扫描接口已经立起来；QEMU 上没有 802.11 硬件，它如实报“没有控制器、0 个 AP”。</p></div>
+    <div class="tl-item rv"><b>STEP 07 · USERLAND</b><h5 data-i18n="t9.t">真命令，真的跑在 EL0</h5><p data-i18n="t9.d">AsterLibc 编出的 ls / cat / echo 落到盘里：readdir 按 32 字节解析目录项、open+read 循环读文件、参数经 x0/x1 从内核带进 EL0；shell 优先交给它们，跑不起来才回退内核实现。</p></div>
+    <div class="tl-item rv"><b>STEP 08 · DYNLINK</b><h5 data-i18n="t10.t">共享库与重定位</h5><p data-i18n="t10.d">库区 0x4442_5000–0x444E_0000 建 VMA，.so 按 PT_LOAD 逐页映射（代码 RO+X、数据 RW+XN）；解析 .dynamic 的 DT_RELA/DT_RELASZ 打 R_AARCH64_RELATIVE，再补 GLOB_DAT / JUMP_SLOT。实测输出 DYNLINK-OK 5 magic=11223344。</p></div>
+    <div class="tl-item rv"><b>STEP 09 · WIRELESS</b><h5 data-i18n="t7.t">下一格：无线</h5><p data-i18n="t7.d">SDHCI 控制器探测、SDIO CMD5、后端判定与扫描接口已经立起来；QEMU 上没有 802.11 硬件，它如实报“没有控制器、0 个 AP”。</p></div>
     <div class="tl-item rv"><b>NEXT · EXE</b><h5 data-i18n="t8.t">再下一格：转译</h5><p data-i18n="t8.d">PE 头解析、最小 x86 指令子集、到 XCE 原生格式的映射。这是路线图上还没开工的那一段。</p></div>
   </div>
 </section>
@@ -516,6 +518,7 @@ nav .gh{display:none}
   <div class="tabs rv">
     <button class="tab on" data-tab="phone"><svg viewBox="0 0 24 24"><path d="M7 1h10a2 2 0 012 2v18a2 2 0 01-2 2H7a2 2 0 01-2-2V3a2 2 0 012-2zm5 17.2a1 1 0 100 2 1 1 0 000-2zM7 3v16h10V3z"/></svg><span data-i18n="tab.phone">手机 · Termux</span></button>
     <button class="tab" data-tab="pc"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 011 1v12a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v10h16V6z"/></svg><span data-i18n="tab.pc">电脑 · 云端 QEMU</span></button>
+    <button class="tab" data-tab="pi"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2.2a7.8 7.8 0 110 15.6 7.8 7.8 0 010-15.6zM11 7h2v2.2h4v2h-4V16h-2v-4.8H7v-2h4z"/></svg><span data-i18n="tab.pi">树莓派 · SD 卡</span></button>
     <button class="tab" data-tab="src"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zm0 2.3L5.3 7.6v8.8L12 19.7l6.7-3.3V7.6zM9.6 9.3l4.4 2.4v2.6l-4.4-2.4z"/></svg><span data-i18n="tab.src">源码 · 完整工程</span></button>
   </div>
 
@@ -560,6 +563,24 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
     </div>
   </div>
 
+  <div class="panel" id="p-pi">
+    <div class="panel-in">
+      <div class="panel-body">
+        <h4 data-i18n="p.pi.h">拿一张 SD 卡，点亮真的树莓派</h4>
+        <p data-i18n="p.pi.d">96 MiB 完整烧卡镜像：MBR + FAT32 启动分区，VideoCore 固件、Aster 的 kernel8.img 与 config.txt 都在里面。3B / 3B+ / 4B 插卡开机，串口 115200 看输出。</p>
+        <div class="cmds"><pre>sudo dd if=aster-pi-sdcard.img of=/dev/sdX bs=4M status=progress conv=fsync
+# 串口：GPIO14→RX  GPIO15→TX  GND→GND   115200 8N1
+# 只换内核：把 kernel8.img 拷进 FAT32 启动分区根目录即可</pre></div>
+      </div>
+      <div class="panel-meta">
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>96 MiB</b></div>
+        <div class="kv"><span data-i18n="p.fmt">格式</span><b>IMG · FAT32</b></div>
+        <div class="kv"><span data-i18n="p.req">需要</span><b>Pi 3/4 · 64 位</b></div>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener" data-i18n="p.dl.pi">看仓库 · 自行打包</a>
+      </div>
+    </div>
+  </div>
+
   <div class="panel" id="p-src">
     <div class="panel-in">
       <div class="panel-body">
@@ -598,7 +619,7 @@ cd aster-os
       <a href="#about" data-i18n="nav.about">它是什么</a><a href="#shots" data-i18n="nav.shots">截图</a><a href="#stack" data-i18n="nav.stack">七层骨架</a><a href="#get" data-i18n="nav.get">获取</a><a href="mailto:programmingscience@foxmail.com">Email</a><a href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v0.9 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
+  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v0.9.1 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
 </footer>
 
 <div id="lightbox">
@@ -905,7 +926,7 @@ cd aster-os
     'i1.t':'No borrowed foundation','i1.u':'NO BORROWED FOUNDATION','i1.d':'Take away Linux’s kernel, take away someone else’s drivers — what is left? The questions you must answer yourself: how to split page tables, how to return from an interrupt, how to preempt, how to send a packet. Aster answers them by hand instead of inheriting code it never read.',
     'i2.t':'Every layer explainable','i2.u':'EVERY LAYER EXPLAINABLE','i2.d':'There are no black boxes here. Why is a frame 0 ms? Because idle is zero-copy. Why is DHCP 1 ms? Because the state machine is in our hands. Why is 23x low-B high-C? Because it was checked bit by bit against the official format table. Explainable is what earns the word original.',
     'i3.t':'Infinity is a direction','i3.u':'INFINITY IS A DIRECTION','i3.d':'“Aster Infinite” is not a slogan; it is a route with no end: boot to window, window to network, network to apps, APK to EXE, then a real Raspberry Pi lighting up. Each iteration moves one square forward — but it always moves.',
-    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v0.9</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
+    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v0.9.1</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
     't1.t':'Light up, then prove','t1.d':'The bootloader lights the machine; three-stage AVP and EX3 signatures come online; Recovery, AFP flashing and Device Lock close the loop.',
     't2.t':'Owning the hardware','t2.d':'Page tables, EL0 isolation, SVC, GICv2 preemption, per-task address space, FP/NEON, W^X; virtio display, keyboard, mouse and disk all wired in.',
     't3.t':'It feels like a system','t3.d':'AsterFS, VFS and file descriptors, users and groups, rwx bits, setuid/setgid/sticky, passwd persisted and loaded at boot.',
@@ -913,9 +934,12 @@ cd aster-os
     't5.t':'Actually connected','t5.d':'Hand-written BOOTP gets 10.0.2.15, gateway and DNS in 1–2 ms; A-record lookup in 4 ms; a public page renders into the browser window — 36 lines, scrollable, links clickable.',
     't6.t':'Install things, run programs','t6.d':'DEFLATE, DEX parsing and interpreter, Activity lifecycle, a home-made Canvas; 80 packages in 10 categories, and pkg install really pulls the body over HTTP.',
     't7.t':'Next square: wireless','t7.d':'SDHCI probing, SDIO CMD5, backend detection and a scan interface are in place; QEMU has no 802.11 hardware, so it honestly reports “no controller, 0 APs”.',
+    't9.t':'Real commands, really in EL0','t9.d':'ls / cat / echo written against AsterLibc land on disk: readdir parses 32-byte entries, open+read loops over files, arguments travel from the kernel into EL0 via x0/x1; the shell prefers them and falls back to kernel code only if they fail.',
+    't10.t':'Shared objects and relocation','t10.d':'A library VMA at 0x4442_5000–0x444E_0000, .so mapped page by page from PT_LOAD (text RO+X, data RW+XN); .dynamic is parsed for DT_RELA/DT_RELASZ and R_AARCH64_RELATIVE is applied, then GLOB_DAT / JUMP_SLOT. Measured output: DYNLINK-OK 5 magic=11223344.',
     't8.t':'The square after: translation','t8.d':'PE header parsing, a minimal x86 subset, mapping into the XCE native format. The part of the roadmap not started yet.',
     'get.eyebrow':'GET IT','get.h2':'Pick your device, <b>boot it yourself</b>','get.p':'Termux on a phone, QEMU on a computer, or the full source. All open.',
-    'tab.phone':'Phone · Termux','tab.pc':'PC · Cloud QEMU','tab.src':'Source · Full project',
+    'tab.phone':'Phone · Termux','tab.pc':'PC · Cloud QEMU','tab.pi':'Raspberry Pi · SD card','tab.src':'Source · Full project',
+    'p.pi.h':'One SD card, a real Raspberry Pi','p.pi.d':'A complete 96 MiB card image: MBR plus a FAT32 boot partition with VideoCore firmware, Aster kernel8.img and config.txt. Insert into a 3B / 3B+ / 4B and boot; watch the serial port at 115200.','p.dl.pi':'Repo · build it yourself',
     'p.phone.h':'Light up an ARM64 computer on an Android phone','p.phone.d':'Install Termux, install QEMU, drop the boot image in, one command to boot. No root, no compiling — four windows of Aster on a phone, and you can attach a virtual disk for AsterFS.',
     'p.pc.h':'A full session on a computer or cloud host','p.pc.d':'Bootloader, kernel image and notes. QEMU on Linux / macOS / Windows behaves the same; with virtio display, keyboard, mouse and NIC you get the real multi-window desktop and public web pages.',
     'p.src.h':'Take the whole pipeline','p.src.d':'Bootloader, kernel (Rust + C), toolchain scripts, docs §1–§65, tests. Cross-compiling only needs aarch64 GCC and QEMU; make image produces the image.',
@@ -926,7 +950,7 @@ cd aster-os
     'ct1.l':'STUDIO','ct1.t':'Wuding Studio','ct1.d':'Developer and maintainer of Aster. Original systems, low-level tools and interfaces.',
     'ct2.l':'EMAIL','ct2.d':'Project contact, bug reports, collaboration.','ct2.u':'Write →',
     'ct3.l':'SOURCE','ct3.d':'Commit history, architecture docs, roadmap — all public.','ct3.u':'Open repo →',
-    'foot.l1':'Aster · v0.9 · ARM64 · open source · built on no existing kernel.',
+    'foot.l1':'Aster · v0.9.1 · ARM64 · open source · built on no existing kernel.',
     'foot.l2':'Aster Infinite, starlight has no end. © 2026 Wuding Studio.'
   };
 

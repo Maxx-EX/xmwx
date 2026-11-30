@@ -49,3 +49,12 @@ GitHub Pages（`main` 分支根目录）。自定义域名写在 `CNAME`，DNS �
 - 已加：`assets/og.jpg` 分享卡（1200×630）、`robots.txt`、`sitemap.xml`、`404.html`、顶部滚动进度条。
 - 体积：首屏 HTML 23.9 KB（gzip），首屏 0 张图片请求；截图合计 132 KB；音乐 2.1 MB 且 `preload="none"`，点击才加载。
 - 中国内地访问 GitHub Pages 会有波动（TTFB 1.2–3.2 s 不等），属线路问题，页面本身已无冗余。
+
+## 开发工具
+
+```sh
+python3 tools/site.py serve      # 本地预览（自动选端口）
+python3 tools/site.py check      # 体检：引用/缺失文件/图片体积/STEP 连续性/div 配平
+python3 tools/site.py shrink --apply   # >300 KB 的 PNG 转 WebP 并改写引用
+python3 tools/site.py publish "提交说明" --token <GH_TOKEN>   # 提交+推送+等 Pages+逐项验 200
+```

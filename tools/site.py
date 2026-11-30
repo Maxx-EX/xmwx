@@ -203,10 +203,15 @@ def publish(msg: str, token: str) -> int:
         print("需要 token：--token 或环境变量 GH_TOKEN")
         return 3
     subprocess.run(["git", "-C", ROOT, "add", "-A"], check=True)
-    r = subprocess.run(["git", "-C", ROOT, "commit", "-m", msg],
+    ident = ["-c", "user.email=programmingscience@foxmail.com", "-c", "user.name=Maxx-EX"]
+    r = subprocess.run(["git", "-C", ROOT] + ident + ["commit", "-m", msg],
                        capture_output=True, text=True)
     if r.returncode != 0:
         print("（没有改动可提交，继续推送）")
+    else:
+        head = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        print(f"已提交 {head}")
     url = f"https://x-access-token:{token}@github.com/Maxx-EX/xmwx.git"
     r = subprocess.run(["git", "-C", ROOT, "push", url, "main"],
                        capture_output=True, text=True)

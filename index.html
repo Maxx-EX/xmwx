@@ -36,14 +36,15 @@ img{display:block;max-width:100%}
 
 /* 背景层 */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-.aurora{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:opacity;
+.aurora{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:opacity,transform;
 background:
 radial-gradient(46% 40% at 20% 10%,rgba(58,110,220,.26),transparent 66%),
 radial-gradient(42% 36% at 84% 6%,rgba(118,78,220,.17),transparent 64%),
 radial-gradient(52% 42% at 64% 80%,rgba(28,138,198,.14),transparent 68%);
-animation:aur 14s ease-in-out infinite alternate}
-@keyframes aur{0%{opacity:.72}50%{opacity:1}100%{opacity:.8}}
-50%{transform:translate3d(2%,2%,0) scale(1.06)}100%{transform:translate3d(-1%,3%,0) scale(1.02)}}
+animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{0%{opacity:.7;transform:translate3d(0,0,0) scale(1)}
+50%{opacity:1;transform:translate3d(1.6%,1.4%,0) scale(1.06)}
+100%{opacity:.82;transform:translate3d(-1%,2.4%,0) scale(1.03)}}
 .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;
 background:radial-gradient(circle at 50% 42%,transparent 30%,rgba(0,0,0,.62) 88%,rgba(0,0,0,.86) 100%)}
 .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.12;
@@ -74,7 +75,9 @@ background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
 /* 导航 */
 nav{position:sticky;top:0;z-index:200;background:rgba(4,6,11,.95);
 -webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
-border-bottom:1px solid rgba(140,170,255,.09)}
+border-bottom:1px solid rgba(140,170,255,.09);transition:background .4s,border-color .4s}
+nav.scrolled{background:rgba(4,6,11,.74);border-bottom-color:rgba(140,170,255,.18);
+box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .nav-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(16px,3.6vw,34px)}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .brand svg{width:21px;height:21px;filter:drop-shadow(0 0 12px var(--glow));animation:breathe 5s ease-in-out infinite}
@@ -107,13 +110,13 @@ border-bottom:1px solid rgba(140,170,255,.09)}
 
 /* 布局 */
 main{position:relative;z-index:5}
-section{padding:clamp(52px,8vh,98px) clamp(18px,5vw,46px);max-width:var(--max);margin:0 auto;position:relative;
+section{padding:clamp(52px,8vh,98px) clamp(18px,5vw,46px);max-width:var(--max);margin:0 auto;position:relative;scroll-margin-top:70px;
 content-visibility:auto;contain-intrinsic-size:auto 640px}
 .eyebrow{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.28em;color:var(--acc);text-transform:uppercase;margin-bottom:18px}
 .eyebrow i{display:block;width:32px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
 h2{font-size:clamp(25px,4vw,42px);font-weight:700;line-height:1.25;letter-spacing:-.015em;margin-bottom:14px}
 h2 b{color:var(--acc2);font-weight:700}
-.lede{font-size:14px;line-height:1.95;color:var(--ink2);max-width:64ch}
+.lede{font-size:14.5px;line-height:1.95;color:var(--ink2);max-width:64ch}
 .lede+.lede{margin-top:16px}
 
 /* Hero */
@@ -144,6 +147,22 @@ h1.en-title{font-size:clamp(36px,9vw,124px);letter-spacing:-.045em;line-height:1
 .scroll-hint{margin-top:clamp(18px,3vh,30px);display:flex;align-items:center;gap:12px;color:var(--dim);font-size:10px;letter-spacing:.24em}
 .scroll-hint u{display:block;width:1px;height:38px;background:linear-gradient(180deg,var(--acc),transparent);text-decoration:none;animation:drop 2.6s ease-in-out infinite}
 @keyframes drop{0%,100%{opacity:.3;transform:scaleY(.55)}50%{opacity:1;transform:scaleY(1)}}
+
+
+/* Hero 右侧浮窗（宽屏装饰，窄屏隐藏） */
+.hero-art{position:absolute;right:clamp(-60px,-2vw,0px);top:50%;width:min(46vw,520px);
+transform:translateY(-50%) rotate(-4.2deg);pointer-events:none;opacity:0;
+animation:artIn 1.4s cubic-bezier(.2,.7,.2,1) .5s forwards}
+@keyframes artIn{from{opacity:0;transform:translateY(-46%) rotate(-7deg) scale(.96)}to{opacity:1;transform:translateY(-50%) rotate(-4.2deg) scale(1)}}
+.hero-art img{border-radius:14px;border:1px solid rgba(140,170,255,.22);
+box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(91,153,255,.18);
+-webkit-mask-image:linear-gradient(200deg,#000 82%,rgba(0,0,0,.6) 96%,transparent);
+mask-image:linear-gradient(200deg,#000 82%,rgba(0,0,0,.6) 96%,transparent)}
+.hero-art i{position:absolute;right:20px;bottom:-14px;font-style:normal;font-size:10px;letter-spacing:.2em;
+color:#cfe0f7;background:rgba(6,10,18,.72);border:1px solid rgba(140,170,255,.28);border-radius:999px;padding:6px 12px;
+-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:1100px){.hero-art{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-art{animation:none;opacity:.9}}
 
 /* 流星（纯 CSS 合成层动画，零主线程开销） */
 .meteors{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
@@ -195,7 +214,7 @@ background:linear-gradient(135deg,rgba(91,153,255,.5),transparent 42%,transparen
 .card:hover::before{opacity:1}
 .card .no{font-size:10px;letter-spacing:.22em;color:var(--acc);opacity:.85}
 .card h3{margin:12px 0 9px;font-size:16px;font-weight:600}
-.card p{font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.card p{font-size:13px;line-height:1.9;color:var(--ink2)}
 .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .card .tags i{font-style:normal;font-size:10px;letter-spacing:.06em;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:3px 7px;background:rgba(255,255,255,.025)}
 
@@ -239,9 +258,14 @@ background:linear-gradient(135deg,rgba(91,153,255,.5),transparent 42%,transparen
 .tl-item{position:relative;padding:0 0 30px 22px}
 .tl-item::before{content:"";position:absolute;left:-4px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:1px solid rgba(91,153,255,.6);transition:.3s}
 .tl-item:hover::before{background:var(--acc);box-shadow:0 0 18px var(--glow)}
-.tl-item b{font-size:11px;letter-spacing:.16em;color:var(--acc2)}
-.tl-item h5{margin:8px 0 6px;font-size:14px;font-weight:600}
-.tl-item p{font-size:12.5px;line-height:1.9;color:var(--ink2);max-width:66ch}
+.tl-item b{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.15em;color:#bcd9ff;
+border:1px solid rgba(91,153,255,.24);background:rgba(91,153,255,.07);padding:4px 11px;border-radius:999px;line-height:1.4}
+.tl-item b::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--glow);flex-shrink:0}
+.tl-item h5{margin:12px 0 8px;font-size:15px;font-weight:600;letter-spacing:.005em;transition:color .3s}
+.tl-item:hover h5{color:#eaf2ff}
+.tl-item p{font-size:13px;line-height:1.96;color:var(--ink2);max-width:68ch}
+.tl-item img{border:1px solid var(--line);box-shadow:0 16px 44px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,border-color .5s}
+.tl-item img:hover{transform:translateY(-3px);border-color:rgba(91,153,255,.4);box-shadow:0 24px 58px rgba(0,0,0,.58)}
 
 /* 下载 */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(26px,4vh,38px)}
@@ -256,7 +280,7 @@ background:linear-gradient(135deg,rgba(91,153,255,.5),transparent 42%,transparen
 .panel-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .panel-body{padding:clamp(20px,3vw,32px)}
 .panel-body h4{font-size:15px;font-weight:600;margin-bottom:10px}
-.panel-body p{font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.panel-body p{font-size:13px;line-height:1.9;color:var(--ink2)}
 .panel-body code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:11.5px;color:#b9d8ff;background:rgba(91,153,255,.1);border:1px solid rgba(91,153,255,.18);border-radius:5px;padding:1.5px 6px;word-break:break-all}
 .panel-meta{border-left:1px solid var(--line);padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;justify-content:center;gap:12px;background:rgba(91,153,255,.035)}
 .panel-meta .kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11.5px;color:var(--dim)}
@@ -292,6 +316,7 @@ footer{position:relative;z-index:5;border-top:1px solid rgba(140,170,255,.1);pad
 html.preview .rv{opacity:1!important;transform:none!important}
 html.preview .hero{min-height:auto;padding-top:70px;padding-bottom:70px}
 html.preview *{animation-duration:.001s!important;transition:none!important}
+html.preview section{content-visibility:visible}
 
 /* 响应式 */
 @media (max-width:1024px){
@@ -389,7 +414,7 @@ nav .gh{display:none}
       <a href="#get" data-i18n="nav.get">获取</a>
     </div>
     <div class="nav-right">
-      <span class="ver">v0.9.3 · ARM64</span>
+      <span class="ver">v0.9.6 · ARM64</span>
       <div class="lang">
         <button id="zh" class="on">中</button>
         <button id="en">EN</button>
@@ -426,6 +451,8 @@ nav .gh{display:none}
   </div>
   <div class="hero-by rv"><span data-i18n="hero.by">由 无定工作室 支持 · 从零写到能开机的一整套系统</span></div>
   <div class="scroll-hint rv"><u></u><span data-i18n="hero.scroll">向下看，它是怎么长出来的</span></div>
+  <div class="hero-art" aria-hidden="true"><img src="userterm.png" alt=""><i>Aster 桌面 · 用户态终端实拍</i></div>
+
   <button class="music-chip" id="musicChip" aria-label="播放背景音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="music.play">播放背景音乐</span></button>
   <div class="stats rv">
     <div class="stat"><b data-count="0.9" data-dec="1">0.9</b><span data-i18n="stat.ver.l">VERSION</span><em data-i18n="stat.ver.d">46 项测试全绿</em></div>
@@ -495,7 +522,7 @@ nav .gh{display:none}
 
 <section id="now">
   <div class="eyebrow rv"><i></i><span data-i18n="now.eyebrow">WHERE WE ARE</span></div>
-  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v0.9.3</b></h2>
+  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v0.9.6</b></h2>
   <p class="lede rv" data-i18n="now.p">下面是这条路上已经落地的节点，全部有代码、有测试、有截图。</p>
   <div class="tl">
     <div class="tl-item rv"><b>STEP 01 · BOOT &amp; VERIFY</b><h5 data-i18n="t1.t">点亮与证明</h5><p data-i18n="t1.d">自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</p></div>
@@ -511,6 +538,7 @@ nav .gh{display:none}
     <div class="tl-item rv"><b>STEP 11 · GPU</b><h5 data-i18n="t13.t">virtio-gpu 原子帧</h5><p data-i18n="t13.d">ramfb 由 QEMU 每帧采样 guest 内存，内核画一半就被取样，画面闪；virtio-gpu 只在 TRANSFER_TO_HOST_2D → RESOURCE_FLUSH 时更新，一帧原子。1024×768、B8G8R8X8、双缓冲 @0x4800_0000，virtio-tablet 给绝对坐标、virtio-keyboard 给键盘。手机端脚本 run-termux.sh gui 直接用这套参数起 VNC。</p></div>
     <div class="tl-item rv"><b>STEP 12 · INPUT</b><h5 data-i18n="t14.t">VNC 里的鼠标与键盘</h5><p data-i18n="t14.d">QEMU 的 virtio-tablet 名字是 "QEMU Virtio Tablet"，被截成 16 字节且不含 "Mouse"，旧逻辑把它当键盘，真键盘又被当成第二个键盘 —— 两个都不工作。改成先看 EV_ABS／EV_REL 能力位、再用名字兜底，并补上 EV_ABS 绝对值（0..32767 → 1024×768）。实测 sendkey l s ret 让终端跑出 ls 的 57 项，mouse_move 后光标真的动了；poweroff 走 PSCI SYSTEM_OFF，QEMU 直接退出。</p></div>
     <div class="tl-item rv"><b>STEP 13 · EL0LINK</b><h5 data-i18n="t15.t">链接器搬进用户态</h5><p data-i18n="t15.d">内核只留三件物理事：把 .so 原文摊到 0x44452000（1063）、按槽铺页并把 PT_LOAD 拷进去（1064，代码页暂时 RW+X）、链接完把代码页收回 RO+X（1068）。ELF 解析、delta 平移、RELATIVE／GLOB_DAT／JUMP_SLOT 补丁、导出登记，全在 EL0 的 ld-aster.so 里跑；跨库符号走 1066 问内核。dyn4 实测：libm 进槽 1、libdemo 进槽 2，libdemo 里 demo_sq→mul2 的 JUMP_SLOT 由 EL0 找到 0x44430000 补上，返回 6；EL0LINK-OK reloc=0/2 sq=6 magic=556677 free=2。</p><img src="dyn4.png" alt="EL0 链接器 dyn4" style="width:100%;border-radius:12px;margin-top:14px"></div>
+    <div class="tl-item rv"><b>STEP 31 · USERLAND TERMINAL</b><h5>桌面那扇终端窗，搬出内核了</h5><p>到这一步终端才算真的"是应用"：桌面自带的终端窗默认关掉（<code>WINS[0].open=false</code>），dock 左下那格「终端」不再切窗，而是直接拉起用户态进程 <code>aterm.asp</code>——EL0 里开窗、自己维护 20×76 的行缓冲、自己画字，内核只把那一帧搬上屏，拉起前后用 <code>APPTERM_OPEN</code> 让 dock 格子亮/暗，退出再回到桌面。<br>第二个改动是"别把开机日志糊到用户脸上"：<code>term::write</code> 里加了一道行首判定，凡是以 <code>[</code> 开头的内核日志（<code>[GPU]/[GPU-PCI]/[BLK]/[KERNEL]/[BOOT]</code>）只走串口、不进屏幕缓冲，屏幕终端从提示符开始。调试期这些行仍然全在 <code>-serial</code> 里，一个不丢。<br>两个真踩到的坑：① dock 格子原来跟着"窗口是否开着"决定显不显示，窗口一退役整格就消失、点不到——改成 0 号格永远在 dock 上；② 拉起请求写在输入循环外层，等于永远等不到（内层正卡在读字符），把它挪进内层轮询才真正生效。实测：干净桌面无内核窗、无 <code>[BLK]</code> 刷屏，点 dock 立刻起 <code>aterm</code>，串口侧 1266864 字节镜像照常 <code>make test</code> 49 PASS / 0 FAIL。</p><img src="nolog.png" alt="开机即干净桌面：无内核终端窗、无内核日志" style="width:100%;border-radius:12px;margin-top:14px"><img src="userterm.png" alt="dock 拉起用户态终端 aterm：640×390，日志不上屏" style="width:100%;border-radius:12px;margin-top:10px"></div>
     <div class="tl-item rv"><b>STEP 30 · GLASS &amp; USERLAND TERM</b><h5>把玻璃做真，让终端先搬出内核</h5><p>毛玻璃以前是"假糊"：窗口每 6 像素采壁纸上 5 个点平均，透出来的是抖的。这轮换成真底：<code>WALL_BLUR</code> 把壁纸按 4×4 块平均压成 256×192 的模糊缓存（一次构建、常驻 196 KiB），<code>frosted_rect</code> 直接在这块底上做双线性采样，窗口体 alpha 从 232 降到 204——底下是雾，不是噪点。<br>壁纸也补成了星空：LCG 固定种子撒 260 颗星（少量亮星带十字星芒）＋三团大光晕，玻璃叠上去才有"雾里透光"。鼠标加了 22px 径向光晕（加色混合，冷青蓝），只 present 光标那块矩形，整屏不动。<br>终端这一步先做"能搬"：给应用框架的帧缓冲从 256 KiB 扩到 1 MiB（<code>WIN_BUF</code> 挪到 <code>0x4450_0000</code>，256 页），应用窗上限从 320×200 提到 640×390 并改为按尺寸居中；<code>aterm</code> 随之变成 20 行 × 76 列的真终端（行滚动 + 提示行，命令走真实 syscall <code>open/readdir</code>）。图二就是它在桌面上的实拍：窗是用户态画的，内核只负责把帧搬上屏。<br>还没做完的部分说清楚：桌面自带的那扇终端窗现在仍是内核画的，下一步是把 dock「终端」直接拉起 <code>aterm</code>、退役内核终端窗；命令集也只到 ls/cat/echo/help 这一档，pkg/编辑器那套要在用户态重写。<code>make test</code> 49 PASS / 0 FAIL。</p><img src="glass.png" alt="星空壁纸 + 真毛玻璃 + 鼠标光晕" style="width:100%;border-radius:12px;margin-top:14px"><img src="aterm640.png" alt="640×390 用户态终端 aterm" style="width:100%;border-radius:12px;margin-top:10px"></div>
     <div class="tl-item rv"><b>STEP 29 · VIRTIO-GPU OVER PCI</b><h5>虚拟机里黑屏，根因是显卡压根没被枚举</h5><p>现象很直接：别人的虚拟机里只有串口，没有画面。查下来不是渲染坏，是<b>找不到显卡</b>——内核过去只认 virtio-mmio（QEMU <code>virt</code> 的 <code>-device virtio-gpu-device</code>），而真实虚拟机给的是 PCI 形态的 <code>virtio-gpu-pci</code>（device id <code>0x1050</code>），枚举这一步根本没有。<br>这轮把 PCI 通路从零补上（<code>kernel/src/virtio_pci.rs</code>）：从 DTB 里读 <code>pci-host-ecam-generic</code> 的 <code>reg</code> 拿 ECAM 真实基址；扫 bus0 找 <code>vendor 0x1af4</code> 的显示设备，沿 capability 链取 common / notify / device 三段窗口；队列内存继续复用 <code>virtio.rs</code> 的 <code>Queue</code>，只是把描述符地址写进 common cfg、notify 打 notify cfg。<br>三个真坑：① QEMU 开 highmem 时 ECAM 在 <code>0x4010_0000_00</code>，超出内核 0–4 GiB 的常驻映射，第一次读配置空间就是 <code>ESR=0x96000010</code> 的同步外部中止，得先 <code>mmu::map_high_device</code> 把 16 MiB 窗口挂上；② <code>-kernel</code> 直启没有固件分配 BAR，实测 BAR 全是 0，写寄存器全落到地址 0，设备直接拒绝 <code>FEATURES_OK</code>，只好自己按 size 从 <code>0x1000_0000</code> 切窗口写进 BAR 再打开 memory decode；③ modern PCI 强制要 <code>VIRTIO_F_VERSION_1</code>（bit 32），不协商它就是上面那个"拒绝"。<br>实测日志：<code>[GPU-PCI] BAR4 <- 0x10000000 size=0x4000 64bit</code> → <code>[GPU] 走 virtio-pci 通道</code> → 1024×768 桌面正常上屏，<code>make test</code> 49 项 PASS / 0 FAIL。顺手给窗口加了 220 ms 的弹出微缩放（0.92 → 1.0，ease-out），几何变化走原有层重贴，不额外开动画通道。</p><img src="gpupci.png" alt="virtio-gpu-pci 实测：虚拟机里正常进桌面" style="width:100%;border-radius:12px;margin-top:14px"></div>
     <div class="tl-item rv"><b>STEP 28 · CERTIFICATES</b><h5>证书不再是一团字节：能读、能验、能拒</h5><p>https 的关键不在加密，在"对面到底是谁"。这轮把证书这条路打通：<code>kernel/src/der.rs</code> 读 DER（短/长长度、SEQUENCE 迭代、INTEGER 去前导零、BIT STRING 去未用位、UTCTime → Unix 秒），<code>kernel/src/x509.rs</code> 取 tbsCertificate 原文、issuer/subject、SPKI 里的 RSA <code>n/e</code>、有效期、SAN 的 dNSName、basicConstraints 的 CA 标记。<br>验签用的是这套系统自己的大整数：对 tbs 原始字节做 SHA-256，再用签发者公钥做 PKCS#1 v1.5 还原，逐字节比对。新增命令 <code>tls cert</code> 把一条真实测试链（宿主 openssl 造的 CA + aster.local 站点证书，已内嵌进镜像）解析并验证：CA→leaf 通过、SAN 匹配、有效期覆盖当前时间、CA 标记 TRUE；同时有一条负向断言——"leaf 用 leaf 自己的钥匙验自己"必须失败。<br>踩到的坑值得记一笔：<code>signatureAlgorithm</code> 是 <code>SEQUENCE{OID,params}</code>，直接拿外层 tag 去比 OID 永远不等；症状很有迷惑性——把 EM 打出来看，<code>00 01 FF…FF</code> 和 DigestInfo、哈希全都对，结论却失败。数学没错，错在读结构。<br>TLS 1.2 的 PRF（<code>P_SHA256(secret, label+seed)</code>）也一起落了，带离线向量。下一步就是真正的握手报文。</p><img src="cert.png" alt="tls cert：证书链解析与验签" style="width:100%;border-radius:12px;margin-top:14px"></div>
@@ -568,18 +596,19 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
       <div class="panel-body">
         <h4 data-i18n="p.pc.h">在电脑或云主机上跑完整会话</h4>
         <p data-i18n="p.pc.d">引导器 + 内核映像 + 说明。Linux / macOS / Windows 上的 QEMU 都一样，带上 virtio 显卡、键盘、鼠标和网卡，就能看到真实的多窗口桌面和公网页面。</p>
-        <div class="cmds"><pre>qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
+        <div class="cmds"><pre>tar xzf aster-0.9.6-elf.tar.gz && cd aster-elf
+qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
   -global virtio-mmio.force-legacy=false \
-  -device virtio-gpu-device -netdev user,id=n0 \
-  -device virtio-net-device,netdev=n0 \
-  -device virtio-keyboard-device -device virtio-mouse-device \
-  -kernel aster-boot.elf</pre></div>
+  -device virtio-gpu-pci -device virtio-keyboard-device \
+  -device virtio-mouse-device -kernel aster-boot.elf \
+  -drive if=none,file=aster-data.img,format=raw,id=d0,file.locking=off \
+  -device virtio-blk-device,drive=d0</pre></div>
       </div>
       <div class="panel-meta">
-        <div class="kv"><span data-i18n="p.size">包大小</span><b>616 KB</b></div>
-        <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · ELF + AST</b></div>
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.08 MB</b></div>
+        <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · ELF + IMG</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>QEMU 6.2+</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-cloud.zip" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.6/aster-0.9.6-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
       </div>
     </div>
   </div>
@@ -640,7 +669,7 @@ cd aster-os
       <a href="#about" data-i18n="nav.about">它是什么</a><a href="#shots" data-i18n="nav.shots">截图</a><a href="#stack" data-i18n="nav.stack">七层骨架</a><a href="#get" data-i18n="nav.get">获取</a><a href="mailto:programmingscience@foxmail.com">Email</a><a href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v0.9.3 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
+  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v0.9.6 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
 </footer>
 
 <div id="lightbox">
@@ -817,9 +846,11 @@ cd aster-os
 /* ================= 进度条 / 移动菜单 ================= */
 (function(){
   var bar=document.getElementById('progress');
+  var nav=document.querySelector('nav');
   addEventListener('scroll',function(){
     var h=document.documentElement.scrollHeight-innerHeight;
     bar.style.width=(h>0?(scrollY/h*100):0)+'%';
+    if(nav) nav.classList.toggle('scrolled',scrollY>40);
   },{passive:true});
   var b=document.getElementById('burger'),m=document.getElementById('mmenu');
   b.addEventListener('click',function(){b.classList.toggle('on');m.classList.toggle('show');});
@@ -947,7 +978,7 @@ cd aster-os
     'i1.t':'No borrowed foundation','i1.u':'NO BORROWED FOUNDATION','i1.d':'Take away Linux’s kernel, take away someone else’s drivers — what is left? The questions you must answer yourself: how to split page tables, how to return from an interrupt, how to preempt, how to send a packet. Aster answers them by hand instead of inheriting code it never read.',
     'i2.t':'Every layer explainable','i2.u':'EVERY LAYER EXPLAINABLE','i2.d':'There are no black boxes here. Why is a frame 0 ms? Because idle is zero-copy. Why is DHCP 1 ms? Because the state machine is in our hands. Why is 23x low-B high-C? Because it was checked bit by bit against the official format table. Explainable is what earns the word original.',
     'i3.t':'Infinity is a direction','i3.u':'INFINITY IS A DIRECTION','i3.d':'“Aster Infinite” is not a slogan; it is a route with no end: boot to window, window to network, network to apps, APK to EXE, then a real Raspberry Pi lighting up. Each iteration moves one square forward — but it always moves.',
-    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v0.9.3</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
+    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v0.9.6</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
     't1.t':'Light up, then prove','t1.d':'The bootloader lights the machine; three-stage AVP and EX3 signatures come online; Recovery, AFP flashing and Device Lock close the loop.',
     't2.t':'Owning the hardware','t2.d':'Page tables, EL0 isolation, SVC, GICv2 preemption, per-task address space, FP/NEON, W^X; virtio display, keyboard, mouse and disk all wired in.',
     't3.t':'It feels like a system','t3.d':'AsterFS, VFS and file descriptors, users and groups, rwx bits, setuid/setgid/sticky, passwd persisted and loaded at boot.',
@@ -976,7 +1007,7 @@ cd aster-os
     'ct1.l':'STUDIO','ct1.t':'Wuding Studio','ct1.d':'Developer and maintainer of Aster. Original systems, low-level tools and interfaces.',
     'ct2.l':'EMAIL','ct2.d':'Project contact, bug reports, collaboration.','ct2.u':'Write →',
     'ct3.l':'SOURCE','ct3.d':'Commit history, architecture docs, roadmap — all public.','ct3.u':'Open repo →',
-    'foot.l1':'Aster · v0.9.3 · ARM64 · open source · built on no existing kernel.',
+    'foot.l1':'Aster · v0.9.6 · ARM64 · open source · built on no existing kernel.',
     'foot.l2':'Aster Infinite, starlight has no end. © 2026 Wuding Studio.'
   };
 

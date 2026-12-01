@@ -424,7 +424,7 @@ nav .gh{display:none}
       <a href="#get" data-i18n="nav.get">获取</a>
     </div>
     <div class="nav-right">
-      <span class="ver">v0.9.7 · ARM64</span>
+      <span class="ver">v1.0.0 · ARM64</span>
       <div class="lang">
         <button id="zh" class="on">中</button>
         <button id="en">EN</button>
@@ -532,7 +532,7 @@ nav .gh{display:none}
 
 <section id="now">
   <div class="eyebrow rv"><i></i><span data-i18n="now.eyebrow">WHERE WE ARE</span></div>
-  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v0.9.7</b></h2>
+  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v1.0.0</b></h2>
   <p class="lede rv" data-i18n="now.p">下面是这条路上已经落地的节点，全部有代码、有测试、有截图。</p>
   <div class="tl">
     <div class="tl-item rv"><b>STEP 01 · BOOT &amp; VERIFY</b><h5 data-i18n="t1.t">点亮与证明</h5><p data-i18n="t1.d">自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</p></div>
@@ -548,6 +548,8 @@ nav .gh{display:none}
     <div class="tl-item rv"><b>STEP 11 · GPU</b><h5 data-i18n="t13.t">virtio-gpu 原子帧</h5><p data-i18n="t13.d">ramfb 由 QEMU 每帧采样 guest 内存，内核画一半就被取样，画面闪；virtio-gpu 只在 TRANSFER_TO_HOST_2D → RESOURCE_FLUSH 时更新，一帧原子。1024×768、B8G8R8X8、双缓冲 @0x4800_0000，virtio-tablet 给绝对坐标、virtio-keyboard 给键盘。手机端脚本 run-termux.sh gui 直接用这套参数起 VNC。</p></div>
     <div class="tl-item rv"><b>STEP 12 · INPUT</b><h5 data-i18n="t14.t">VNC 里的鼠标与键盘</h5><p data-i18n="t14.d">QEMU 的 virtio-tablet 名字是 "QEMU Virtio Tablet"，被截成 16 字节且不含 "Mouse"，旧逻辑把它当键盘，真键盘又被当成第二个键盘 —— 两个都不工作。改成先看 EV_ABS／EV_REL 能力位、再用名字兜底，并补上 EV_ABS 绝对值（0..32767 → 1024×768）。实测 sendkey l s ret 让终端跑出 ls 的 57 项，mouse_move 后光标真的动了；poweroff 走 PSCI SYSTEM_OFF，QEMU 直接退出。</p></div>
     <div class="tl-item rv"><b>STEP 13 · EL0LINK</b><h5 data-i18n="t15.t">链接器搬进用户态</h5><p data-i18n="t15.d">内核只留三件物理事：把 .so 原文摊到 0x44452000（1063）、按槽铺页并把 PT_LOAD 拷进去（1064，代码页暂时 RW+X）、链接完把代码页收回 RO+X（1068）。ELF 解析、delta 平移、RELATIVE／GLOB_DAT／JUMP_SLOT 补丁、导出登记，全在 EL0 的 ld-aster.so 里跑；跨库符号走 1066 问内核。dyn4 实测：libm 进槽 1、libdemo 进槽 2，libdemo 里 demo_sq→mul2 的 JUMP_SLOT 由 EL0 找到 0x44430000 补上，返回 6；EL0LINK-OK reloc=0/2 sq=6 magic=556677 free=2。</p><img src="dyn4.webp" alt="EL0 链接器 dyn4" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"></div>
+    <div class="tl-item rv"><b>STEP 34 · MULTI-LANG SDK</b><h5>SDK 不再只认 C：C++ / Rust / 汇编都出一条命令</h5><p>应用层以前只有一份 C 模板，等于把「系统能写应用」这件事锁在一种语言上。这轮把构建契约抽象出来：所有语言只要满足两条——<b>入口符号 <code>main</code></b>、<b>AArch64 指令集</b>——就能接进同一条链接链（<code>aster_user.ld</code> 固定地址 + <code>start.o</code> + <code>libasterlibc.a</code>）。<br>于是 aster-pkg 里多了一个统一入口 <code>toolchains/build.sh</code>：<code>./build.sh c|cpp|rust|asm 源文件 名字</code>，编完自动 <code>pkgtool asp</code> 打应用包。四种语言各跑一遍，产物分别 9192 / 9208 / 9272 / 9440 字节，全部塞进镜像。C++ 用 <code>extern &quot;C&quot; main</code> 保住符号并关掉异常与 RTTI（不带 libstdc++，容器与 iostream 不可用）；Rust 走 <code>aarch64-unknown-none + panic=abort + no_std</code>，syscall 直接 <code>svc #0</code>；汇编完全手写，x8 传调用号。<br>Go 明确不支持并写进文档：它要自己的运行时调度与堆管理，裸机 EL0 没有移植，硬塞进来就是「能编不能跑」——与其发个假模板，不如说清边界。</p></div>
+    <div class="tl-item rv"><b>STEP 33 · POINTER FIX</b><h5>跟着鼠标跑的鬼影，根因在 virtio 的 offset</h5><p>上一轮把光标改成「只推旧∪新矩形」，结果屏幕上冒出一个怪东西：一块几十像素的小方块跟着鼠标跑，里面是顶栏的 Aster 字样。<br>查下来是 <code>TRANSFER_TO_HOST_2D</code> 的用法错了：只填 <code>x/y/w/h</code> 而 <code>offset=0</code> 时，QEMU 把资源<b>左上角</b>那块搬过来，光标矩形里自然就是顶栏文字；再把这份「底图」存回 PATCH，就成了永久中毒——每帧都在画那块旧画面。修法两条：① 源偏移算进 <code>offset = (y*W + x)*4</code>，矩形坐标归零，flush 仍用真实位置；② 桌面整屏重画后不再把旧 PATCH 贴回去，改 <code>cursor::forget()</code> 重新采样底图。<br>顺带把开机动画残影一起清了：进桌面前重建壁纸缓存、抹净后台缓冲，重画时壁纸整块贴回（不再只补脏区）。实测连续注入移动，桌面干净、落点正确。</p></div>
     <div class="tl-item rv"><b>STEP 32 · POINTER FEEL</b><h5>鼠标不偏了，那就把"卡"也治掉</h5><p>上一轮把坐标映射掰正（绝对指针按真实 1024×768 换算、相对指针 1:1 透传），用户反馈"不偏了，但一动就卡"。根因不在画得快不快，而在<b>每一颗移动事件都整帧上屏</b>：1024×768×4 = 3 MiB 走一遍 <code>TRANSFER_TO_HOST_2D</code>，VNC/TCG 下就是一串拖影。<br>这轮先试了"只搬旧位置∪新位置那块矩形"（<code>fb::present_rect</code> 加 ramfb 行拷贝、<code>virtio_gpu::present_rect</code> 走小区域 transfer）：逻辑对，但在 QEMU 6.2 上小矩形 transfer 会和资源副本对不齐，实测 400,300 处闪出一块开机动画的旧字。<br>于是换稳的路子——<b>上屏限频</b>：光标坐标随事件即时更新，绘制照旧，只有距上一次 present ≥ 20 ms 才真上屏（≤50 fps），中间位置合成到同一帧；同时确认"只动光标不重绘桌面"（侧栏 hover 只在选中项变化时才置脏）。这样一秒内 200 颗事件也最多 50 帧，每帧都是完整一致的一屏，不再有半块残影。指针本身还挂 5px 热点准星（白心深边），箭头尖就在坐标上，一眼能确认"没偏"。<code>make test</code> 49 PASS / 0 FAIL，<code>[BUILD] boot elf: 1266864 bytes</code>。</p><img src="cursorfocus.webp" alt="限频后光标：光晕 + 热点准星，落在注入点 400,300" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"></div>
     <div class="tl-item rv"><b>STEP 31 · USERLAND TERMINAL</b><h5>桌面那扇终端窗，搬出内核了</h5><p>到这一步终端才算真的"是应用"：桌面自带的终端窗默认关掉（<code>WINS[0].open=false</code>），dock 左下那格「终端」不再切窗，而是直接拉起用户态进程 <code>aterm.asp</code>——EL0 里开窗、自己维护 20×76 的行缓冲、自己画字，内核只把那一帧搬上屏，拉起前后用 <code>APPTERM_OPEN</code> 让 dock 格子亮/暗，退出再回到桌面。<br>第二个改动是"别把开机日志糊到用户脸上"：<code>term::write</code> 里加了一道行首判定，凡是以 <code>[</code> 开头的内核日志（<code>[GPU]/[GPU-PCI]/[BLK]/[KERNEL]/[BOOT]</code>）只走串口、不进屏幕缓冲，屏幕终端从提示符开始。调试期这些行仍然全在 <code>-serial</code> 里，一个不丢。<br>两个真踩到的坑：① dock 格子原来跟着"窗口是否开着"决定显不显示，窗口一退役整格就消失、点不到——改成 0 号格永远在 dock 上；② 拉起请求写在输入循环外层，等于永远等不到（内层正卡在读字符），把它挪进内层轮询才真正生效。实测：干净桌面无内核窗、无 <code>[BLK]</code> 刷屏，点 dock 立刻起 <code>aterm</code>，串口侧 1266864 字节镜像照常 <code>make test</code> 49 PASS / 0 FAIL。</p><img src="nolog.webp" alt="开机即干净桌面：无内核终端窗、无内核日志" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"><img src="userterm.webp" alt="dock 拉起用户态终端 aterm：640×390，日志不上屏" style="width:100%;border-radius:12px;margin-top:10px" loading="lazy" decoding="async"></div>
     <div class="tl-item rv"><b>STEP 30 · GLASS &amp; USERLAND TERM</b><h5>把玻璃做真，让终端先搬出内核</h5><p>毛玻璃以前是"假糊"：窗口每 6 像素采壁纸上 5 个点平均，透出来的是抖的。这轮换成真底：<code>WALL_BLUR</code> 把壁纸按 4×4 块平均压成 256×192 的模糊缓存（一次构建、常驻 196 KiB），<code>frosted_rect</code> 直接在这块底上做双线性采样，窗口体 alpha 从 232 降到 204——底下是雾，不是噪点。<br>壁纸也补成了星空：LCG 固定种子撒 260 颗星（少量亮星带十字星芒）＋三团大光晕，玻璃叠上去才有"雾里透光"。鼠标加了 22px 径向光晕（加色混合，冷青蓝），只 present 光标那块矩形，整屏不动。<br>终端这一步先做"能搬"：给应用框架的帧缓冲从 256 KiB 扩到 1 MiB（<code>WIN_BUF</code> 挪到 <code>0x4450_0000</code>，256 页），应用窗上限从 320×200 提到 640×390 并改为按尺寸居中；<code>aterm</code> 随之变成 20 行 × 76 列的真终端（行滚动 + 提示行，命令走真实 syscall <code>open/readdir</code>）。图二就是它在桌面上的实拍：窗是用户态画的，内核只负责把帧搬上屏。<br>还没做完的部分说清楚：桌面自带的那扇终端窗现在仍是内核画的，下一步是把 dock「终端」直接拉起 <code>aterm</code>、退役内核终端窗；命令集也只到 ls/cat/echo/help 这一档，pkg/编辑器那套要在用户态重写。<code>make test</code> 49 PASS / 0 FAIL。</p><img src="glass.webp" alt="星空壁纸 + 真毛玻璃 + 鼠标光晕" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"><img src="aterm640.webp" alt="640×390 用户态终端 aterm" style="width:100%;border-radius:12px;margin-top:10px" loading="lazy" decoding="async"></div>
@@ -588,14 +590,14 @@ nav .gh{display:none}
         <h4 data-i18n="p.phone.h">在安卓手机上点亮一台 ARM64 电脑</h4>
         <p data-i18n="p.phone.d">装 Termux，装 QEMU，把引导映像拖进去，一行命令开机。不用 root，不用编译，手机就能跑四个窗口的星芒，还能挂一块虚拟磁盘玩 AsterFS。</p>
         <div class="cmds"><pre><b>pkg install qemu-system-aarch64-headless</b>
-unzip aster-0.9.7-termux.zip &amp;&amp; cd aster-elf
+unzip aster-1.0.0-termux.zip &amp;&amp; cd aster-elf
 sh termux-run.sh      # VNC 端口 5901，用任意 VNC Viewer 连 127.0.0.1:5901</pre></div>
       </div>
       <div class="panel-meta">
         <div class="kv"><span data-i18n="p.size">包大小</span><b>1.11 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · ELF</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>Termux / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.7/aster-0.9.7-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-1.0.0-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
       </div>
     </div>
   </div>
@@ -605,7 +607,7 @@ sh termux-run.sh      # VNC 端口 5901，用任意 VNC Viewer 连 127.0.0.1:590
       <div class="panel-body">
         <h4 data-i18n="p.pc.h">在电脑或云主机上跑完整会话</h4>
         <p data-i18n="p.pc.d">引导器 + 内核映像 + 说明。Linux / macOS / Windows 上的 QEMU 都一样，带上 virtio 显卡、键盘、鼠标和网卡，就能看到真实的多窗口桌面和公网页面。</p>
-        <div class="cmds"><pre>tar xzf aster-0.9.7-elf.tar.gz && cd aster-elf
+        <div class="cmds"><pre>tar xzf aster-1.0.0-elf.tar.gz && cd aster-elf
 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
   -global virtio-mmio.force-legacy=false \
   -device virtio-gpu-pci -device virtio-keyboard-device \
@@ -617,7 +619,7 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
         <div class="kv"><span data-i18n="p.size">包大小</span><b>1.08 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · ELF + IMG</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>QEMU 6.2+</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.7/aster-0.9.7-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-1.0.0-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
       </div>
     </div>
   </div>
@@ -640,6 +642,25 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
     </div>
   </div>
 
+  <div class="panel" id="p-sdk">
+    <div class="panel-in">
+      <div class="panel-body">
+        <h4>写应用：四种语言，一条命令</h4>
+        <p>C / C++ / Rust / 汇编 都能写 Aster 应用。契约只有两条：入口符号 <code>main</code>、AArch64 指令集；链接材料统一（<code>aster_user.ld</code> + <code>start.o</code> + <code>libasterlibc.a</code>），产物自动打成 <code>.asp</code> 塞进 AFS，<code>launch</code> 就能跑。</p>
+        <div class="cmds"><pre>git clone https://github.com/Maxx-EX/aster-pkg.git
+cd aster-pkg/toolchains
+<b>ASTER=../../aster-os ./build.sh rust main.rs demo</b>
+# → build/demo.asp（C++ / 汇编 同一条）</pre></div>
+      </div>
+      <div class="panel-meta">
+        <div class="kv"><span>包大小</span><b>30 KB</b></div>
+        <div class="kv"><span>格式</span><b>TAR.GZ · SDK</b></div>
+        <div class="kv"><span>需要</span><b>gcc-aarch64 / rustc</b></div>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-sdk-1.0.0-toolchains.tar.gz" target="_blank" rel="noopener">下载多语言 SDK</a>
+      </div>
+    </div>
+  </div>
+
   <div class="panel" id="p-src">
     <div class="panel-in">
       <div class="panel-body">
@@ -653,7 +674,7 @@ cd aster-os
         <div class="kv"><span data-i18n="p.size">包大小</span><b>715 KB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · 源码</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>GCC aarch64 / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.7/aster-os-0.9.7-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-os-1.0.0-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
       </div>
     </div>
   </div>
@@ -678,7 +699,7 @@ cd aster-os
       <a href="#about" data-i18n="nav.about">它是什么</a><a href="#shots" data-i18n="nav.shots">截图</a><a href="#stack" data-i18n="nav.stack">七层骨架</a><a href="#get" data-i18n="nav.get">获取</a><a href="mailto:programmingscience@foxmail.com">Email</a><a href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v0.9.7 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
+  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v1.0.0 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
 </footer>
 
 <div id="lightbox">
@@ -987,7 +1008,7 @@ cd aster-os
     'i1.t':'No borrowed foundation','i1.u':'NO BORROWED FOUNDATION','i1.d':'Take away Linux’s kernel, take away someone else’s drivers — what is left? The questions you must answer yourself: how to split page tables, how to return from an interrupt, how to preempt, how to send a packet. Aster answers them by hand instead of inheriting code it never read.',
     'i2.t':'Every layer explainable','i2.u':'EVERY LAYER EXPLAINABLE','i2.d':'There are no black boxes here. Why is a frame 0 ms? Because idle is zero-copy. Why is DHCP 1 ms? Because the state machine is in our hands. Why is 23x low-B high-C? Because it was checked bit by bit against the official format table. Explainable is what earns the word original.',
     'i3.t':'Infinity is a direction','i3.u':'INFINITY IS A DIRECTION','i3.d':'“Aster Infinite” is not a slogan; it is a route with no end: boot to window, window to network, network to apps, APK to EXE, then a real Raspberry Pi lighting up. Each iteration moves one square forward — but it always moves.',
-    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v0.9.7</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
+    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v1.0.0</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
     't1.t':'Light up, then prove','t1.d':'The bootloader lights the machine; three-stage AVP and EX3 signatures come online; Recovery, AFP flashing and Device Lock close the loop.',
     't2.t':'Owning the hardware','t2.d':'Page tables, EL0 isolation, SVC, GICv2 preemption, per-task address space, FP/NEON, W^X; virtio display, keyboard, mouse and disk all wired in.',
     't3.t':'It feels like a system','t3.d':'AsterFS, VFS and file descriptors, users and groups, rwx bits, setuid/setgid/sticky, passwd persisted and loaded at boot.',
@@ -1016,7 +1037,7 @@ cd aster-os
     'ct1.l':'STUDIO','ct1.t':'Wuding Studio','ct1.d':'Developer and maintainer of Aster. Original systems, low-level tools and interfaces.',
     'ct2.l':'EMAIL','ct2.d':'Project contact, bug reports, collaboration.','ct2.u':'Write →',
     'ct3.l':'SOURCE','ct3.d':'Commit history, architecture docs, roadmap — all public.','ct3.u':'Open repo →',
-    'foot.l1':'Aster · v0.9.7 · ARM64 · open source · built on no existing kernel.',
+    'foot.l1':'Aster · v1.0.0 · ARM64 · open source · built on no existing kernel.',
     'foot.l2':'Aster Infinite, starlight has no end. © 2026 Wuding Studio.'
   };
 

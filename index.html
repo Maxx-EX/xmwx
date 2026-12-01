@@ -587,16 +587,14 @@ nav .gh{display:none}
         <h4 data-i18n="p.phone.h">在安卓手机上点亮一台 ARM64 电脑</h4>
         <p data-i18n="p.phone.d">装 Termux，装 QEMU，把引导映像拖进去，一行命令开机。不用 root，不用编译，手机就能跑四个窗口的星芒，还能挂一块虚拟磁盘玩 AsterFS。</p>
         <div class="cmds"><pre><b>pkg install qemu-system-aarch64-headless</b>
-qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
-  -global virtio-mmio.force-legacy=false \
-  -device virtio-gpu-device -device virtio-keyboard-device \
-  -device virtio-mouse-device -kernel aster-boot.elf</pre></div>
+unzip aster-0.9.6-termux.zip &amp;&amp; cd aster-elf
+sh termux-run.sh      # VNC 端口 5901，用任意 VNC Viewer 连 127.0.0.1:5901</pre></div>
       </div>
       <div class="panel-meta">
-        <div class="kv"><span data-i18n="p.size">包大小</span><b>314 KB</b></div>
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.11 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · ELF</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>Termux / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.6/aster-0.9.6-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
       </div>
     </div>
   </div>
@@ -654,7 +652,7 @@ cd aster-os
         <div class="kv"><span data-i18n="p.size">包大小</span><b>715 KB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · 源码</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>GCC aarch64 / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-os.zip" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.6/aster-os-0.9.6-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
       </div>
     </div>
   </div>

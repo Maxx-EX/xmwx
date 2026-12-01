@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster 星芒 · 完整文字版</title>
+</head>
+<body>
+<h1>Aster 星芒 v0.9.6</h1>
+<p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。引导器、校验、内核、文件系统、图形栈、网络栈、浏览器、用户态终端都是自己写的。</p>
+<hr>
+<h2>现在能做到</h2>
+<ul>
+<li>开机进桌面：1024x768、星空壁纸、真毛玻璃窗口、鼠标光晕</li>
+<li>终端是用户态进程：dock 点「终端」拉起 aterm，内核只搬帧，内核日志只走串口</li>
+<li>GPU 走 virtio-pci（0x1050），真实虚拟机里也能上屏</li>
+<li>ELF 加载、动态链接 ld-aster.so、4 个库槽、fork/execve/wait</li>
+<li>自写 TCP/IP 与 HTTP，浏览器能排版标题/段落/列表/链接</li>
+<li>自写 APK 通路：DEX 解析 + 解释器 + Activity 生命周期</li>
+<li>AsterFS 文件系统、包管理 310 包 / 11 类、AUP 补丁 A/B 槽</li>
+<li>TLS 基础件：RSA 2048 验签、AES-128-CBC、SHA-256、证书链验证</li>
+</ul>
+<h2>下载（最新 0.9.6）</h2>
+<ul>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.6/aster-0.9.6-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（1.08 MB，含 run.sh 一条命令起机）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.6/aster-0.9.6-termux.zip">手机 · Termux 包 ZIP（1.11 MB，含 termux-run.sh）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.6/aster-os-0.9.6-src.tar.gz">完整源码 TAR.GZ（5.4 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os">GitHub 仓库</a></li>
+</ul>
+<h2>怎么跑</h2>
+<p>解包后执行 run.sh（有图形界面直接开窗；云主机自动走 VNC 5901）。手机 Termux 先 pkg install qemu-system-aarch64-headless，再 sh termux-run.sh。</p>
+<hr>
+<h2>一路做过什么</h2>
+<ul>
+<li><b>STEP 01 · BOOT & VERIFY</b><br>点亮与证明<br>自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</li>
+<li><b>STEP 02 · KERNEL</b><br>把硬件管起来<br>三级页表、EL0 隔离、SVC、GICv2 抢占调度、每任务地址空间、FP/NEON、W^X；virtio 显卡、键盘、鼠标、磁盘全部接上。</li>
+<li><b>STEP 03 · FILES & USERS</b><br>像一个系统了<br>AsterFS 落地，VFS 与文件描述符，用户表与组，读写执行位、setuid/setgid/sticky，passwd 落盘、开机加载。</li>
+<li><b>STEP 04 · UI</b><br>四个窗口，一把键盘<br>virtio-gpu 真跑通、四窗口 Z 序、三键闭环、软键盘、双缓冲；离屏合成把三窗从 18 ms 压到 2 ms，脏矩形把静止帧压到 0 ms。</li>
+<li><b>STEP 05 · NETWORK</b><br>真的连上了<br>手写 BOOTP 拿到 10.0.2.15、网关与 DNS，1–2 ms；A 记录查询 4 ms；公网页面直接渲染进浏览器窗口，36 行、可滚动、链接可点。</li>
+<li><b>STEP 06 · APPS & PACKAGES</b><br>能装东西，能跑程序<br>DEFLATE、DEX 解析与解释器、Activity 生命周期、自研 Canvas；80 个包 10 类索引，pkg install 能从网络把包体真的拉下来。</li>
+<li><b>STEP 07 · USERLAND</b><br>真命令，真的跑在 EL0<br>AsterLibc 编出的 ls / cat / echo 落到盘里：readdir 按 32 字节解析目录项、open+read 循环读文件、参数经 x0/x1 从内核带进 EL0；shell 优先交给它们，跑不起来才回退内核实现。</li>
+<li><b>STEP 08 · DYNLINK</b><br>共享库与重定位<br>库区建 VMA，.so 按 PT_LOAD 逐页映射（代码 RO+X、数据 RW+XN）；解析 .dynamic 的 DT_RELA/DT_RELASZ 打 R_AARCH64_RELATIVE，再补 GLOB_DAT / JUMP_SLOT。两条实测路径：ldso → LD-SO-OK 1d07，…</li>
+<li><b>STEP 09 · CROSS-LIB</b><br>两个库同时驻留<br>库区拆成两个槽（0x4442_5000 / 0x4443_0000，间隔 0xB000）。.so 仍按固定地址链接，装进槽 1 时整库平移 0xB000，RELATIVE 的写入目标与 addend 一起平移。libdemo 的 demo_sq 通过 JUMP_SLOT 跨库调用 libm 的 mu…</li>
+<li><b>STEP 10 · FIVE-SLOTS</b><br>四个库槽与 dlclose<br>库区拆成 4 个槽（间隔 0xB000），同一任务最多同时驻留 4 个 .so。新增 syscall 1062 dlclose：遍历该槽 L3 清页表项、页还回页帧池、VMA 收回，槽立刻可被下一个库复用。dyn3 实测装满四槽 → 第 5 个被拒 → 卸掉槽 1 → 再装回槽 1：DLCLOSE-…</li>
+<li><b>STEP 11 · GPU</b><br>virtio-gpu 原子帧<br>ramfb 由 QEMU 每帧采样 guest 内存，内核画一半就被取样，画面闪；virtio-gpu 只在 TRANSFER_TO_HOST_2D → RESOURCE_FLUSH 时更新，一帧原子。1024×768、B8G8R8X8、双缓冲 @0x4800_0000，virtio-tablet …</li>
+<li><b>STEP 12 · INPUT</b><br>VNC 里的鼠标与键盘<br>QEMU 的 virtio-tablet 名字是 "QEMU Virtio Tablet"，被截成 16 字节且不含 "Mouse"，旧逻辑把它当键盘，真键盘又被当成第二个键盘 —— 两个都不工作。改成先看 EV_ABS／EV_REL 能力位、再用名字兜底，并补上 EV_ABS 绝对值（0..327…</li>
+<li><b>STEP 13 · EL0LINK</b><br>链接器搬进用户态<br>内核只留三件物理事：把 .so 原文摊到 0x44452000（1063）、按槽铺页并把 PT_LOAD 拷进去（1064，代码页暂时 RW+X）、链接完把代码页收回 RO+X（1068）。ELF 解析、delta 平移、RELATIVE／GLOB_DAT／JUMP_SLOT 补丁、导出登记，全在 …</li>
+<li><b>STEP 31 · USERLAND TERMINAL</b><br>桌面那扇终端窗，搬出内核了<br>到这一步终端才算真的"是应用"：桌面自带的终端窗默认关掉（WINS[0].open=false），dock 左下那格「终端」不再切窗，而是直接拉起用户态进程 aterm.asp——EL0 里开窗、自己维护 20×76 的行缓冲、自己画字，内核只把那一帧搬上屏，拉起前后用 APPTERM_OPEN 让…</li>
+<li><b>STEP 30 · GLASS & USERLAND TERM</b><br>把玻璃做真，让终端先搬出内核<br>毛玻璃以前是"假糊"：窗口每 6 像素采壁纸上 5 个点平均，透出来的是抖的。这轮换成真底：WALL_BLUR 把壁纸按 4×4 块平均压成 256×192 的模糊缓存（一次构建、常驻 196 KiB），frosted_rect 直接在这块底上做双线性采样，窗口体 alpha 从 232 降到 20…</li>
+<li><b>STEP 29 · VIRTIO-GPU OVER PCI</b><br>虚拟机里黑屏，根因是显卡压根没被枚举<br>现象很直接：别人的虚拟机里只有串口，没有画面。查下来不是渲染坏，是找不到显卡——内核过去只认 virtio-mmio（QEMU virt 的 -device virtio-gpu-device），而真实虚拟机给的是 PCI 形态的 virtio-gpu-pci（device id 0x1050），枚…</li>
+<li><b>STEP 28 · CERTIFICATES</b><br>证书不再是一团字节：能读、能验、能拒<br>https 的关键不在加密，在"对面到底是谁"。这轮把证书这条路打通：kernel/src/der.rs 读 DER（短/长长度、SEQUENCE 迭代、INTEGER 去前导零、BIT STRING 去未用位、UTCTime → Unix 秒），kernel/src/x509.rs 取 tbsCe…</li>
+<li><b>STEP 27 · TLS FOUNDATION</b><br>https 之前，先把密码学的底子焊上<br>要开 https 站点，先得有三样东西：能算大整数模幂、能验 RSA 签名、能解 AES 记录。这一轮全落下来了，而且能一条命令自检——tls。RSA：新写 kernel/src/bigint.rs，64 个 u32 limb 就是 2048 位，模幂走 sig^65537 mod n（16 次平方…</li>
+<li><b>STEP 26 · PATCH OVER NET</b><br>补丁不必再跟着镜像走<br>到这一步补丁链条才闭环：update fetch <host:port/path> 直接从 HTTP 取 .aup——下载完先按 AUP1 逐项验（魔数 AUP1、版本/目标构建、头里的 body_size 与真实长度一致、包体 CRC32、EX3 前 12 字节），全过才写 /upd-net.au…</li>
+<li><b>STEP 25 · BLOCK RECOVERY</b><br>块层超时不再把串口刷成墙<br>真机上出现过一串停不下来的 [BLK] 请求超时 lba=0：virtio-blk 用"自旋 5M 次"判超时，慢机器上一次误判之后，旧描述符链还留在环里，avail/used 序号就错位了，之后每个请求都超时——日志一屏接一屏，文件系统等于废掉。改法三条：超时判据换成 1200 ms 真时间（慢机…</li>
+<li><b>STEP 24 · NETWORK PKG</b><br>从网上下包，先验字节再落盘<br>网络这一层原来只能"看得见、装不进"：pkg install 拿到字节就直接写盘。现在补成完整闭环——fetch_url 取回包体后按 ASEPKG1 规范逐项对：魔数 ASEPKG1\0、96 字节头、头里的 body_len 与真实长度一致、包体 CRC32、包名与索引条目一致；五项全过才写 A…</li>
+<li><b>STEP 23 · ICONS</b><br>一套图标：导航、标题栏、dock 说同一种语言<br>界面上的图标以前只有 4 个（终端 / 芯片 / WiFi / 地球），28px 最近邻贴，设置页 11 项导航用的是 4px 小圆点。这轮把它做成一套：新增 tools/genicons.py 单独生成 icons.rs——原来图标挂在字模生成器里，改一个图标会把整份字体重渲染一遍，容易连带跳字形…</li>
+<li><b>STEP 22 · INPUT & PATCH</b><br>真键盘真鼠标，补丁能验能装<br>输入这一层从头对齐 virtio 1.0：现代 MMIO 设备必须收下 VIRTIO_F_VERSION_1(bit 32) 队列才会被当真，以前只协商 features=0，键盘事件全丢。修完补全键码：方向键 / Delete / Home / End / PgUp / PgDn / 左右 Ctr…</li>
+<li><b>STEP 21 · PKG CHAIN</b><br>包自洽体检、只读查询，打包工具链独立成仓库<br>包管理器先长出自检能力：pkg check 一次给出三项结论——6 组互斥提供者（glibc-devel↔musl-dev、zlib-dev↔zlib-ng-dev、sqlite-dev↔sqlite3-dev↔libsqlite3-dev、libjpeg-dev↔libjpeg-turbo-dev…</li>
+<li><b>STEP 20 · FORMATS & UI</b><br>先把"认得什么"说清楚，再把界面做好看<br>格式清单变成唯一事实来源：21 种 / 5 组——磁盘（ADSK 头、AFS1、raw IMG、ISO9660）、可执行（ELF64 静态/动态、XCE1、DEX、APK）、应用与包（ASPA / AUP1 / ASEPKG1）、图形（BMP / PNG / HTML 子集）、文本与压缩（UTF-8…</li>
+<li><b>STEP 19 · PKG & APS</b><br>包管理能点就能装，应用窗里也有终端了<br>包索引 305 个 / 11 类（lang build vcs net edit sys db media sec lib android，覆盖 glibc/musl/openssl/gtk3/gtk4/qt5/vulkan/mesa/cairo 这一整套开发库名）。敲 pkg 一句就出全量：概览 …</li>
+<li><b>STEP 18 · APP SDK</b><br>用 C 写程序，打包，系统直接能跑<br>一条完整链路落地：C 源码 → aarch64 静态 ELF → tools/mkapp.py 裹成 .asp 应用包（32 字节头 ASPA | ver1 | off32 | len32 | title16）→ mkafs 装进镜像 → 开机后 shell 里 apps 列包、launch 名字 …</li>
+<li><b>STEP 17 · APP FRAME</b><br>用户程序自己开窗、自己画、自己收事件<br>独立一层 kernel/src/appwin.rs：1070 开窗、1071 拿 64 页帧缓冲（0x44480000，320×200）、1072 present、1073 轮询事件（键盘 / 点击 / 关闭，坐标是内容区相对值）、1074 关窗。内核按物理页缓存读用户帧（EL0 写、EL1 搬），…</li>
+<li><b>STEP 16 · WIDGETS</b><br>一套控件库，五态按钮到模态对话框<br>kernel/src/widgets.rs：主题 token 集中一处（换肤只改这里），按钮 Idle/Hover/Down/Focus/Disabled 五态，输入框聚焦描边 + 闪烁光标，列表选中条 + 行悬停 + 内嵌细滚动条，独立滚动条点哪跳哪，对话框是带阴影的模态卡片。落地页是设置第 8 …</li>
+<li><b>STEP 15 · ASH</b><br>用户态 shell 起来了<br>tty 抽象落地：谁接管键盘由内核记成“前台任务”，read(fd=0) 只把字符交给它（串口 FIFO 兜底）。ash 用 AsterLibc 编，自己解析命令行、回显、退格，外命令走 fork+execve+wait；execve 的 a1 参数串现在真的进用户空间（DATA+0x1F000），…</li>
+<li><b>STEP 14 · WIRELESS</b><br>下一格：无线<br>SDHCI 控制器探测、SDIO CMD5、后端判定与扫描接口已经立起来；QEMU 上没有 802.11 硬件，它如实报“没有控制器、0 个 AP”。</li>
+</ul>
+<hr>
+<h2>其它页面</h2>
+<ul>
+<li><a href="/lite.html">极简版</a></li>
+<li><a href="/">完整官网（需要现代浏览器）</a></li>
+</ul>
+<p>无定工作室 · 星光无止境</p>
+</body>
+</html>

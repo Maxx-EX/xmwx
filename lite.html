@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster 星芒 · 极简版</title>
+</head>
+<body>
+<h1>Aster 星芒</h1>
+<p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。</p>
+<hr>
+<h2>它现在能做什么</h2>
+<ul>
+<li>开机进桌面：星空壁纸、毛玻璃窗口、四个窗口、dock 图标</li>
+<li>用户态终端 aterm：dock 点「终端」直接拉起，内核只搬帧</li>
+<li>跑 APK（自制 DEX 解析 + 解释器），能上网、能装包、能开应用窗</li>
+<li>GPU 走 virtio-pci，真实虚拟机里也能上屏 1024x768</li>
+</ul>
+<h2>版本</h2>
+<p>v0.9.6 · ARM64 · 开源 · 不基于任何现有内核。</p>
+<h2>下载</h2>
+<ul>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v0.9.6/aster-0.9.6-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，1.08 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-termux.zip">手机 · Termux 版</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os">源码仓库</a></li>
+</ul>
+<h2>怎么跑</h2>
+<ul>
+<li>解包后执行 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M，带上 virtio-gpu-pci 与 virtio-keyboard/mouse</li>
+<li>完整参数见包内 README.txt</li>
+</ul>
+<hr>
+<h2>网页版</h2>
+<p><a href="/">完整官网（带截图与动效，需要现代浏览器）</a></p>
+<p><a href="https://github.com/Maxx-EX/xmwx">本站源码</a>｜无定工作室 · 星光无止境</p>
+</body>
+</html>

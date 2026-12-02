@@ -17,7 +17,7 @@
 <li>GPU 走 virtio-pci，真实虚拟机里也能上屏 1024x768</li>
 </ul>
 <h2>星语 Xing</h2>
-<p>系统自带的语言：<code>.xn</code> 源码直接编成 AArch64 原生 <code>.asp</code>，v0.2 有数组、for、break、复合赋值、短路。系统里有专用工作台 xide（六色高亮 + 实时检查）。</p>
+<p>系统自带的语言：<code>.xn</code> 源码直接编成 AArch64 原生 <code>.asp</code>，v0.2 有数组、for、break、复合赋值、短路。系统里有专用工作台 xide（五语言模式，Ctrl+L 切换，六色高亮 + 实时检查）。</p>
 <p>装星语：<code>sh tools/get-xing.sh</code>（只要 python3）。系统内：<code>pkg pull http://xmwx.cc.cd/pkgs/toolchain/xing-0.2.0.tar.gz</code></p>
 <h2>依赖</h2>
 <p>只跑：<code>apt install qemu-system-arm</code>。要编译：<code>apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm python3 python3-pil git curl zip unzip</code>。手机：<code>pkg install qemu-system-aarch64-headless</code>。</p>

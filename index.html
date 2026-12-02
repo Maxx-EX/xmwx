@@ -581,8 +581,8 @@ nav .gh{display:none}
     <div class="panel-in">
       <div class="panel-body">
         <h4>星语 Xing · 为 Aster 写的语言</h4>
-        <p>源码 <code>.xn</code> → AArch64 汇编 → 与 C 共用 CRT 和链接脚本，产物就是原生 <code>.asp</code>，不是外挂解释器。v0.2 支持 <code>let a[10]</code> 数组、<code>for</code>、<code>break/continue</code>、<code>+=</code> 复合赋值、<code>&amp;&amp; ||</code> 短路、<code>else if</code>、递归。</p>
-        <p>桌面底部 dock 右端「Xn 星语」或左侧栏第 5 项点一下就开；工作台 <code>xide</code>：<b>五种语言各一套模式</b>（XING / C / C++ / RUST / ASM，<code>Ctrl+L</code> 切换），六色高亮、行号、当前行、实时配平检查，<code>Ctrl+S</code> 存各自文件。</p>
+        <p>源码 <code>.xn</code> → AArch64 汇编 → 与 C 共用 CRT 和链接脚本，产物就是原生 <code>.asp</code>，不是外挂解释器。v0.3 写法：数组、for/while/do-while/loop、break/continue、复合赋值、位运算 <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code>、三元、短路、递归。</p>
+        <p>dock 右端「Xn 星语」或侧栏第 5 项点开；文件管理器双击 <code>.xn</code> 直接进工作台并载入该文件。工作台：<b>五种语言各一套模式</b>（XING / C / C++ / RUST / ASM，<code>Ctrl+L</code> 切换），六色高亮、行号、当前行、实时配平检查，<code>Ctrl+S</code> 存各自文件。</p>
         <div class="cmds"><pre>sh tools/get-xing.sh          # 下载 → sha256 → 解包 → 软链 xingc
 <b>xingc hello.xn -o hello.asp</b>
 # 系统内：pkg pull http://xmwx.cc.cd/pkgs/toolchain/xing-0.2.0.tar.gz</pre></div>

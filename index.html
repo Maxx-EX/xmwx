@@ -424,7 +424,7 @@ nav .gh{display:none}
       <a href="#get" data-i18n="nav.get">获取</a>
     </div>
     <div class="nav-right">
-      <span class="ver">v1.0.0 · ARM64</span>
+      <span class="ver">v1.0.1 · ARM64</span>
       <div class="lang">
         <button id="zh" class="on">中</button>
         <button id="en">EN</button>
@@ -532,7 +532,7 @@ nav .gh{display:none}
 
 <section id="now">
   <div class="eyebrow rv"><i></i><span data-i18n="now.eyebrow">WHERE WE ARE</span></div>
-  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v1.0.0</b></h2>
+  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v1.0.1</b></h2>
   <p class="lede rv" data-i18n="now.p">下面是这条路上已经落地的节点，全部有代码、有测试、有截图。</p>
   <div class="tl">
     <div class="tl-item rv"><b>STEP 01 · BOOT &amp; VERIFY</b><h5 data-i18n="t1.t">点亮与证明</h5><p data-i18n="t1.d">自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</p></div>
@@ -573,6 +573,56 @@ nav .gh{display:none}
   </div>
 </section>
 
+<section id="langs">
+  <div class="eyebrow rv"><i></i><span>LANGUAGES &amp; CHAINS</span></div>
+  <h2 class="rv">不止 C：<b>五种语言，五条链</b></h2>
+  <p class="lede rv">C / C++ / Rust / 汇编用 <code>aster-pkg</code> 的 <code>build.sh</code> 统一出 <code>.asp</code>；星语有自己的 <code>xingc</code>，还能在系统里直接写。</p>
+  <div class="panel on">
+    <div class="panel-in">
+      <div class="panel-body">
+        <h4>星语 Xing · 为 Aster 写的语言</h4>
+        <p>源码 <code>.xn</code> → AArch64 汇编 → 与 C 共用 CRT 和链接脚本，产物就是原生 <code>.asp</code>，不是外挂解释器。v0.2 支持 <code>let a[10]</code> 数组、<code>for</code>、<code>break/continue</code>、<code>+=</code> 复合赋值、<code>&amp;&amp; ||</code> 短路、<code>else if</code>、递归。</p>
+        <p>系统自带专用工作台 <code>launch xide</code>：六色高亮、行号、当前行、实时配平检查，<code>Ctrl+S</code> 存 <code>/xing.xn</code>。</p>
+        <div class="cmds"><pre>sh tools/get-xing.sh          # 下载 → sha256 → 解包 → 软链 xingc
+<b>xingc hello.xn -o hello.asp</b>
+# 系统内：pkg pull http://xmwx.cc.cd/pkgs/toolchain/xing-0.2.0.tar.gz</pre></div>
+      </div>
+      <div class="panel-meta">
+        <div class="kv"><span>工具链</span><b>14.5 KB</b></div>
+        <div class="kv"><span>自带</span><b>sysroot · 独立编译</b></div>
+        <div class="kv"><span>校验</span><b>sha256 · EX3</b></div>
+        <a class="btn btn-p" href="/pkgs/toolchain/xing-0.2.0.tar.gz">下载星语工具链</a>
+      </div>
+    </div>
+  </div>
+  <figure class="shot rv"><img loading="lazy" decoding="async" width="1024" height="768" src="xide.webp" alt="星语工作台"><figcaption><b>星语工作台 xide</b><i>624×382 · 六色高亮 · 实时检查</i></figcaption></figure>
+</section>
+
+<section id="deps">
+  <div class="eyebrow rv"><i></i><span>DEPENDENCIES</span></div>
+  <h2 class="rv">依赖，<b>一条 apt 就够</b></h2>
+  <p class="lede rv">只跑系统：一个 QEMU。要编译：GCC 交叉链 + Rust + Python。下面都是实测装过的包。</p>
+  <div class="panel on">
+    <div class="panel-in">
+      <div class="panel-body">
+        <h4>Linux / WSL</h4>
+        <div class="cmds"><pre>sudo apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu \
+  binutils-aarch64-linux-gnu qemu-system-arm dosfstools mtools \
+  openssl python3 python3-pil git curl zip unzip</pre></div>
+        <h4 style="margin-top:18px">只用星语（最轻）</h4>
+        <div class="cmds"><pre>sudo apt install python3        # xingc 是纯 Python，不碰 C 工具链
+sh tools/get-xing.sh</pre></div>
+      </div>
+      <div class="panel-meta">
+        <div class="kv"><span>跑系统</span><b>QEMU 6.2+</b></div>
+        <div class="kv"><span>编译内核</span><b>Rust + aarch64 GCC</b></div>
+        <div class="kv"><span>手机</span><b>pkg install qemu-system-aarch64-headless</b></div>
+        <div class="kv"><span>macOS</span><b>brew install qemu</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="get">
   <div class="eyebrow rv"><i></i><span data-i18n="get.eyebrow">GET IT</span></div>
   <h2 class="rv" data-i18n-html="get.h2">选你的端，<b>拿走它开机</b></h2>
@@ -590,14 +640,14 @@ nav .gh{display:none}
         <h4 data-i18n="p.phone.h">在安卓手机上点亮一台 ARM64 电脑</h4>
         <p data-i18n="p.phone.d">装 Termux，装 QEMU，把引导映像拖进去，一行命令开机。不用 root，不用编译，手机就能跑四个窗口的星芒，还能挂一块虚拟磁盘玩 AsterFS。</p>
         <div class="cmds"><pre><b>pkg install qemu-system-aarch64-headless</b>
-unzip aster-1.0.0-termux.zip &amp;&amp; cd aster-elf
+unzip aster-1.0.1-termux.zip &amp;&amp; cd aster-elf
 sh termux-run.sh      # VNC 端口 5901，用任意 VNC Viewer 连 127.0.0.1:5901</pre></div>
       </div>
       <div class="panel-meta">
-        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.11 MB</b></div>
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.19 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · ELF</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>Termux / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-1.0.0-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-1.0.1-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
       </div>
     </div>
   </div>
@@ -607,7 +657,7 @@ sh termux-run.sh      # VNC 端口 5901，用任意 VNC Viewer 连 127.0.0.1:590
       <div class="panel-body">
         <h4 data-i18n="p.pc.h">在电脑或云主机上跑完整会话</h4>
         <p data-i18n="p.pc.d">引导器 + 内核映像 + 说明。Linux / macOS / Windows 上的 QEMU 都一样，带上 virtio 显卡、键盘、鼠标和网卡，就能看到真实的多窗口桌面和公网页面。</p>
-        <div class="cmds"><pre>tar xzf aster-1.0.0-elf.tar.gz && cd aster-elf
+        <div class="cmds"><pre>tar xzf aster-1.0.1-elf.tar.gz && cd aster-elf
 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
   -global virtio-mmio.force-legacy=false \
   -device virtio-gpu-pci -device virtio-keyboard-device \
@@ -616,10 +666,10 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
   -device virtio-blk-device,drive=d0</pre></div>
       </div>
       <div class="panel-meta">
-        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.08 MB</b></div>
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.16 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · ELF + IMG</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>QEMU 6.2+</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-1.0.0-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-1.0.1-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
       </div>
     </div>
   </div>
@@ -646,7 +696,7 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
     <div class="panel-in">
       <div class="panel-body">
         <h4>写应用：四种语言，一条命令</h4>
-        <p>C / C++ / Rust / 汇编 都能写 Aster 应用。契约只有两条：入口符号 <code>main</code>、AArch64 指令集；链接材料统一（<code>aster_user.ld</code> + <code>start.o</code> + <code>libasterlibc.a</code>），产物自动打成 <code>.asp</code> 塞进 AFS，<code>launch</code> 就能跑。</p>
+        <p>C / C++ / Rust / 汇编 / 星语 都能写 Aster 应用；星语源码 <code>.xn</code> 由 <code>xingc</code> 直接出 <code>.asp</code>。契约只有两条：入口符号 <code>main</code>、AArch64 指令集；链接材料统一（<code>aster_user.ld</code> + <code>start.o</code> + <code>libasterlibc.a</code>），产物自动打成 <code>.asp</code> 塞进 AFS，<code>launch</code> 就能跑。</p>
         <div class="cmds"><pre>git clone https://github.com/Maxx-EX/aster-pkg.git
 cd aster-pkg/toolchains
 <b>ASTER=../../aster-os ./build.sh rust main.rs demo</b>
@@ -655,8 +705,8 @@ cd aster-pkg/toolchains
       <div class="panel-meta">
         <div class="kv"><span>包大小</span><b>30 KB</b></div>
         <div class="kv"><span>格式</span><b>TAR.GZ · SDK</b></div>
-        <div class="kv"><span>需要</span><b>gcc-aarch64 / rustc</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-sdk-1.0.0-toolchains.tar.gz" target="_blank" rel="noopener">下载多语言 SDK</a>
+        <div class="kv"><span>需要</span><b>gcc-aarch64 / rustc / python3</b></div>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-sdk-1.0.1-toolchains.tar.gz" target="_blank" rel="noopener">下载多语言 SDK</a>
       </div>
     </div>
   </div>
@@ -674,7 +724,7 @@ cd aster-os
         <div class="kv"><span data-i18n="p.size">包大小</span><b>715 KB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · 源码</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>GCC aarch64 / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-os-1.0.0-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-os-1.0.1-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
       </div>
     </div>
   </div>
@@ -699,7 +749,7 @@ cd aster-os
       <a href="#about" data-i18n="nav.about">它是什么</a><a href="#shots" data-i18n="nav.shots">截图</a><a href="#stack" data-i18n="nav.stack">七层骨架</a><a href="#get" data-i18n="nav.get">获取</a><a href="mailto:programmingscience@foxmail.com">Email</a><a href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v1.0.0 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
+  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v1.0.1 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
 </footer>
 
 <div id="lightbox">
@@ -1008,7 +1058,7 @@ cd aster-os
     'i1.t':'No borrowed foundation','i1.u':'NO BORROWED FOUNDATION','i1.d':'Take away Linux’s kernel, take away someone else’s drivers — what is left? The questions you must answer yourself: how to split page tables, how to return from an interrupt, how to preempt, how to send a packet. Aster answers them by hand instead of inheriting code it never read.',
     'i2.t':'Every layer explainable','i2.u':'EVERY LAYER EXPLAINABLE','i2.d':'There are no black boxes here. Why is a frame 0 ms? Because idle is zero-copy. Why is DHCP 1 ms? Because the state machine is in our hands. Why is 23x low-B high-C? Because it was checked bit by bit against the official format table. Explainable is what earns the word original.',
     'i3.t':'Infinity is a direction','i3.u':'INFINITY IS A DIRECTION','i3.d':'“Aster Infinite” is not a slogan; it is a route with no end: boot to window, window to network, network to apps, APK to EXE, then a real Raspberry Pi lighting up. Each iteration moves one square forward — but it always moves.',
-    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v1.0.0</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
+    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v1.0.1</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
     't1.t':'Light up, then prove','t1.d':'The bootloader lights the machine; three-stage AVP and EX3 signatures come online; Recovery, AFP flashing and Device Lock close the loop.',
     't2.t':'Owning the hardware','t2.d':'Page tables, EL0 isolation, SVC, GICv2 preemption, per-task address space, FP/NEON, W^X; virtio display, keyboard, mouse and disk all wired in.',
     't3.t':'It feels like a system','t3.d':'AsterFS, VFS and file descriptors, users and groups, rwx bits, setuid/setgid/sticky, passwd persisted and loaded at boot.',
@@ -1037,7 +1087,7 @@ cd aster-os
     'ct1.l':'STUDIO','ct1.t':'Wuding Studio','ct1.d':'Developer and maintainer of Aster. Original systems, low-level tools and interfaces.',
     'ct2.l':'EMAIL','ct2.d':'Project contact, bug reports, collaboration.','ct2.u':'Write →',
     'ct3.l':'SOURCE','ct3.d':'Commit history, architecture docs, roadmap — all public.','ct3.u':'Open repo →',
-    'foot.l1':'Aster · v1.0.0 · ARM64 · open source · built on no existing kernel.',
+    'foot.l1':'Aster · v1.0.1 · ARM64 · open source · built on no existing kernel.',
     'foot.l2':'Aster Infinite, starlight has no end. © 2026 Wuding Studio.'
   };
 

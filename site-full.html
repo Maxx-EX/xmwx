@@ -6,7 +6,7 @@
 <title>Aster 星芒 · 完整文字版</title>
 </head>
 <body>
-<h1>Aster 星芒 v1.0.0</h1>
+<h1>Aster 星芒 v1.0.1</h1>
 <p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。引导器、校验、内核、文件系统、图形栈、网络栈、浏览器、用户态终端都是自己写的。</p>
 <hr>
 <h2>现在能做到</h2>
@@ -17,15 +17,17 @@
 <li>ELF 加载、动态链接 ld-aster.so、4 个库槽、fork/execve/wait</li>
 <li>自写 TCP/IP 与 HTTP，浏览器能排版标题/段落/列表/链接</li>
 <li>自写 APK 通路：DEX 解析 + 解释器 + Activity 生命周期</li>
+<li>星语 Xing v0.2：数组、for、break/continue、复合赋值、&amp;&amp; || 短路、else if、递归；专用工作台 xide（六色高亮 + 行号 + 实时配平检查 + Ctrl+S）</li>
 <li>AsterFS 文件系统、包管理 310 包 / 11 类、AUP 补丁 A/B 槽</li>
 <li>TLS 基础件：RSA 2048 验签、AES-128-CBC、SHA-256、证书链验证</li>
 </ul>
 <h2>下载（最新 1.0.0）</h2>
 <ul>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-1.0.0-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（1.08 MB，含 run.sh 一条命令起机）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-1.0.0-termux.zip">手机 · Termux 包 ZIP（1.11 MB，含 termux-run.sh）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-os-1.0.0-src.tar.gz">完整源码 TAR.GZ（5.4 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.0/aster-sdk-1.0.0-toolchains.tar.gz">多语言 SDK TAR.GZ（30 KB，C / C++ / Rust / 汇编 统一 build.sh）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-1.0.1-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（1.08 MB，含 run.sh 一条命令起机）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-1.0.1-termux.zip">手机 · Termux 包 ZIP（1.11 MB，含 termux-run.sh）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-os-1.0.1-src.tar.gz">完整源码 TAR.GZ（5.4 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-sdk-1.0.1-toolchains.tar.gz">多语言 SDK TAR.GZ（32 KB，C / C++ / Rust / 汇编 统一 build.sh）</a></li>
+<li><a href="http://xmwx.cc.cd/pkgs/toolchain/xing-0.2.0.tar.gz">星语工具链 TAR.GZ（14.5 KB，自带 sysroot，脱离仓库可编译）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os">GitHub 仓库</a></li>
 </ul>
 <h2>下载包里到底有什么</h2>
@@ -34,6 +36,13 @@
 <li><b>aster-data.img</b>：8 MiB 数据盘，AsterFS 就在里面（文件、用户表、.asp 应用包、包索引）。</li>
 <li><b>run.sh / termux-run.sh</b>：一条命令起机；有图形环境开窗口，没有就开 VNC 5901。</li>
 <li><b>README.txt / SDK.md / FORMATS.md / PATCH.md</b>：命令表、自己写应用的 SDK、格式规范、补丁格式。</li>
+</ul>
+<h2>依赖怎么装</h2>
+<ul>
+<li><b>只跑系统</b>：<code>apt install qemu-system-arm</code>（macOS 用 <code>brew install qemu</code>；手机 <code>pkg install qemu-system-aarch64-headless</code>）。</li>
+<li><b>编译内核/应用</b>：<code>apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm dosfstools mtools openssl python3 python3-pil git curl zip unzip</code>；Rust 用 rustup（<code>rustup target add aarch64-unknown-none</code>）。</li>
+<li><b>只写星语</b>：只要 <code>python3</code>，再跑 <code>sh tools/get-xing.sh</code>（下载 → sha256 校验 → 解包 → 软链 <code>xingc</code>）。</li>
+<li><b>系统里装</b>：<code>pkg pull &lt;url&gt;</code> 直接落盘；官方包仓库 <code>http://xmwx.cc.cd/pkgs/index.txt</code>。</li>
 </ul>
 <h2>三种跑法</h2>
 <ul>

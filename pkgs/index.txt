@@ -1,0 +1,7 @@
+包仓库索引（pkg get / pkg install 用；工具链用 pkg pull 或 curl）
+
+hello.asp            9192 B   ASPA  示例应用（C 模板）
+xhello.asp           9272 B   ASPA  星语示例（fib + 5050）
+xide.asp            18416 B   ASPA  星语工作台（语法高亮编辑器）
+toolchain/xing-0.2.0.tar.gz        8919 B  sha256 ad4255d4f2095cdfc3ec0516e258114d21946987f481a913bbcecc29015ca541
+toolchain/aster-pkg-1.0.0.tar.gz  19531 B  sha256 c43b27d8f6f2fb68713a65acbb40cc1ba7a61f33f46d6e14651547b3a6b06d90

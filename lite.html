@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aster 星芒 v1.0.5 · 极简版</title>
+<title>Aster 星芒 v1.0.6 · 极简版</title>
 </head>
 <body>
-<h1>Aster 星芒 v1.0.5</h1>
+<h1>Aster 星芒 v1.0.6</h1>
 <p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。</p>
 <hr>
 <h2>它现在能做什么</h2>
@@ -21,34 +21,43 @@
 <li>GPU 走 virtio-pci，真实虚拟机里也能上屏 1024x768</li>
 <li>310 个软件包索引、11 个分类，支持 C / C++ / Rust / 汇编 SDK</li>
 <li>树莓派 3B/4B 双分区 SD 镜像，CLI/Tkinter 刷写并回读校验</li>
-<li>v1.0.5 新增完整 SDK、独立星语工具链包，Termux 包内置星语源码、sysroot、xide/xhello 预编译应用与 TERMUX.md</li>
+<li>v1.0.6 扩展 766 个星语词法符号，新增跨平台解释器、统一 CLI、Tkinter 编写器、XUI 布局控件，以及 Linux/Windows/Termux/全平台星语包</li>
 </ul>
 <h2>星语 Xing</h2>
-<p>系统自带的语言：<code>.xn</code> 源码直接编成 AArch64 原生 <code>.asp</code>，支持数组、for、break、复合赋值、短路、else if、递归；专用工作台 xide 支持六色高亮、行号、实时检查与 Ctrl+S。</p>
-<p>v1.0.5 独立星语包：<a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.5/aster-xing-1.0.5.tar.gz">aster-xing-1.0.5.tar.gz</a>；完整 SDK 内也包含 <code>xing/</code>、XUI 与示例。旧版系统内安装仍可使用 <code>sh tools/get-xing.sh</code>（只要 python3）。</p>
+<p>系统自带的语言：<code>.xn</code> 源码可由 <code>xingc</code> 编成 AArch64 原生 <code>.asp</code>，也可用 <code>xing run</code> 直接解释执行；支持数组、for、break、复合赋值、短路、else if、递归、字符串、文件和平台内置函数。专用工作台 xide 支持六色高亮、行号、实时检查与 Ctrl+S。</p>
+<p>v1.0.6 独立星语包：<a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6.tar.gz">aster-xing-1.0.6.tar.gz</a>；完整 SDK 内也包含 <code>xing/</code>、XUI 与示例。Linux/macOS 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-linux.tar.gz">Linux 包</a>，Windows 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-windows.zip">Windows 包</a>，Termux 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-termux.zip">Termux 包</a>，也可下载 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-all-platforms.zip">全平台合集</a>。</p>
 <h2>依赖</h2>
-<p>只跑：<code>apt install qemu-system-arm</code>。要编译：<code>apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm python3 python3-pil git curl zip unzip</code>。手机：<code>pkg install qemu-system-aarch64-headless</code>。</p>
+<p>只跑：<code>apt install qemu-system-arm</code>。要编译：<code>apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm python3 python3-pil git curl zip unzip</code>。手机：<code>pkg install qemu-system-aarch64-headless</code>。星语主机工具链只需要 Python 3；Windows 包通过 <code>xing.bat</code> 启动。</p>
 <h2>版本</h2>
-<p>v1.0.5 · ARM64 · 开源 · 不基于任何现有内核。</p>
-<p>v1.0.5 已发布，包含完整 SDK、独立星语工具链、Termux 星语适配、QEMU 启动脚本与 TCG 多线程优化；10 个上传文件已通过 sha256 校验，下载链接已切换到 v1.0.5。</p>
+<p>v1.0.6 · ARM64 · 开源 · 不基于任何现有内核。</p>
+<p>v1.0.6 已发布，17 个上传文件包含 15 个发行资产与 2 份 SHA-256 清单；49 项 QEMU 回归、星语离线回归、全量构建、SHA 校验和压缩包完整性均通过。下载链接已切换到 v1.0.6。</p>
 <h2>下载</h2>
 <ul>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.5/aster-1.0.5-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，2.0 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.5/aster-1.0.5-termux.zip">手机 · Termux + 星语版（ZIP，2.1 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.5/aster-os-1.0.5-sdcard.img.xz">树莓派 SD 镜像（IMG.XZ，2.2 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.5/aster-sdk-1.0.5-toolchains.tar.gz">完整 SDK（TAR.GZ，131 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.5/aster-xing-1.0.5.tar.gz">独立星语工具链（TAR.GZ，39 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.5/aster-os-1.0.5-src.tar.gz">完整源码（TAR.GZ，18 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，2.1 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-termux.zip">手机 · Termux + 星语版（ZIP，2.1 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-sdcard.img.xz">树莓派 SD 镜像（IMG.XZ，2.2 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6.iso">ISO 归档（14 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-sdk-1.0.6-toolchains.tar.gz">完整 SDK（TAR.GZ，180 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6.tar.gz">独立星语工具链（TAR.GZ，80 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-linux.tar.gz">Linux/macOS 星语包（TAR.GZ，79 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-windows.zip">Windows 星语包（ZIP，92 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-termux.zip">Termux 星语包（ZIP，93 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing-1.0.6-all-platforms.zip">全平台星语合集（ZIP，90 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-src.tar.gz">完整源码（TAR.GZ，18 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6.sha256">主资产 SHA-256 清单</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-packages.sha256">分发包 SHA-256 清单</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os">源码仓库</a></li>
 </ul>
 <h2>怎么跑</h2>
 <ul>
 <li>电脑/云主机解包后执行 <code>sh run.sh</code>；无图形环境时自动使用 VNC 5901</li>
 <li>Termux 解包后执行 <code>sh termux-run.sh</code>，用 VNC Viewer 连接 127.0.0.1:5901；星语说明见包内 <code>TERMUX.md</code></li>
+<li>Linux/macOS 星语包执行 <code>./xing version</code> 或 <code>./xing run examples/hello.xn</code>；Windows 双击 <code>xing.bat</code>，图形编写器运行 <code>xing-editor.bat</code></li>
 </ul>
 <hr>
 <h2>网页版</h2>
-<p><a href="site-full.html">完整文字版（STEP 01–39 全纪录）</a></p>
+<p><a href="site-full.html">完整文字版（STEP 01–40 全纪录）</a></p>
 <p><a href="/">完整官网（带截图与动效，需要现代浏览器）</a></p>
 <p><a href="https://github.com/Maxx-EX/xmwx">本站源码</a>｜无定工作室 · 星光无止境</p>
 </body>

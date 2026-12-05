@@ -629,7 +629,7 @@ sh tools/get-xing.sh</pre></div>
       <div class="panel-meta">
         <div class="kv"><span>跑系统</span><b>QEMU 6.2+</b></div>
         <div class="kv"><span>编译内核</span><b>Rust + aarch64 GCC</b></div>
-        <div class="kv"><span>手机</span><b>pkg install qemu-system-aarch64-headless</b></div>
+        <div class="kv"><span>手机</span><b>已有 QEMU full/headless 可复用</b></div>
         <div class="kv"><span>macOS</span><b>brew install qemu</b></div>
       </div>
     </div>
@@ -652,10 +652,11 @@ sh tools/get-xing.sh</pre></div>
     <div class="panel-in">
       <div class="panel-body">
         <h4 data-i18n="p.phone.h">在安卓手机上点亮一台 ARM64 电脑</h4>
-        <p data-i18n="p.phone.d">装 Termux，装 QEMU，把引导映像拖进去，一行命令开机。不用 root，不用编译，手机就能跑多窗口星芒，还能挂虚拟磁盘玩 AsterFS。</p>
-        <div class="cmds"><pre><b>pkg install -y python curl unzip qemu-system-aarch64-headless</b>
+        <p data-i18n="p.phone.d">装 Termux；已有 QEMU full/headless 可直接复用，安装器会跳过冲突依赖。把引导映像拖进去，一行命令开机。不用 root，不用编译，手机就能跑多窗口星芒，还能挂虚拟磁盘玩 AsterFS。</p>
+        <div class="cmds"><pre><b>pkg install -y python curl unzip</b>
 curl -fL -o termux-install.sh https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-termux-installer-1.0.6.sh
 sh termux-install.sh all
+# 安装器检测到已有 qemu-system-aarch64 / headless 会跳过，避免互斥冲突
 # 手动 ZIP：unzip aster-1.0.6-termux.zip &amp;&amp; cd aster-elf &amp;&amp; sh termux-run.sh
 # 安装后：aster-os 启动 VNC；xing run examples/hello.xn 运行星语</pre></div>
       </div>
@@ -1122,7 +1123,7 @@ cd aster-os
     'get.eyebrow':'GET IT','get.h2':'Pick your device, <b>boot it yourself</b>','get.p':'Termux on a phone, QEMU on a computer, or the full source. All open. v1.0.6 is released and the download buttons now point to the v1.0.6 Release; Xingyu now has 766 lexicon tokens, a cross-platform interpreter, a graphical editor, expanded XUI layouts, Linux/Windows/Termux packages and Termux-specific deb/pkg installers. All artifacts passed sha256 verification.',
     'tab.phone':'Phone · Termux','tab.pc':'PC · Cloud QEMU','tab.pi':'Raspberry Pi · SD card','tab.sdk':'SDK · Multi-language','tab.src':'Source · Full project',
     'p.pi.h':'One SD card, a Raspberry Pi image','p.pi.d':'A 1024 MiB dual-partition image: a 64 MiB FAT32 boot partition with firmware, kernel8.img, config.txt and the flasher, plus a 959 MiB AsterFS data partition. The CLI and Tkinter GUI share writing and read-back verification. Host-side image generation and flashing are verified; real Pi boot remains hardware validation.','p.pi.req':'Pi 3/4 · 64-bit','p.dl.pi':'Raspberry Pi SD image',
-    'p.phone.h':'Light up an ARM64 computer on an Android phone','p.phone.d':'Use the Termux installer or local deb packages. The installer runs pkg for Python, QEMU and build tools, installs to the Termux prefix and creates aster-os, xing and aster-xing commands. The ZIP fallback includes Xingyu sources, xingrun.py, the Tkinter editor sources, sysroot, xide.asp, xhello.asp and TERMUX.md. VNC connects to 127.0.0.1:5901.',
+    'p.phone.h':'Light up an ARM64 computer on an Android phone','p.phone.d':'Use the Termux installer or local deb packages. The installer detects an existing qemu-system-aarch64 or headless package and skips the conflicting QEMU variant; it installs Python and build tools, deploys to the Termux prefix and creates aster-os, xing and aster-xing commands. The ZIP fallback includes Xingyu sources, xingrun.py, the Tkinter editor sources, sysroot, xide.asp, xhello.asp and TERMUX.md. VNC connects to 127.0.0.1:5901.',
     'p.pc.h':'A full session on a computer or cloud host','p.pc.d':'Bootloader, kernel, AsterFS data disk and startup scripts are included. QEMU on Linux / macOS / Windows can run the session with virtio-gpu, keyboard, tablet and network support. The Linux and Windows Xingyu host packages provide the interpreter, compiler, editor and XUI tools.',
     'p.sdk.h':'Write apps: five languages, one SDK','p.sdk.d':'The complete SDK bundles aster-pkg, AsterLibc, Xingyu, XUI, docs, tools and examples. v1.0.6 adds 766 lexicon tokens, xing run, the unified xing CLI and a Tkinter editor; XUI supports hbox, vbox, grid and tabs. C / C++ / Rust / assembly / Xingyu templates were all built into .asp packages.',
     'p.src.h':'Take the whole pipeline','p.src.d':'Bootloader, kernel (Rust + C), toolchain scripts, docs and tests. Cross-compiling only needs aarch64 GCC and QEMU; make image produces the image.',

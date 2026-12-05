@@ -25,15 +25,18 @@
 <li>AsterFS 文件系统、包管理 310 包 / 11 类、AUP 补丁 A/B 槽、ASP/AUP/ASE 格式</li>
 <li>C / C++ / Rust / 汇编统一 SDK，星语 <code>.xn</code> 可直接编成 <code>.asp</code></li>
 <li>树莓派 3B/4B 1024 MiB MBR 双分区 SD 镜像，CLI/Tkinter 刷写、压缩流解压与回读校验</li>
-<li>v1.0.6 完整 SDK 收录 aster-pkg、AsterLibc、星语、XUI、文档、工具与示例；独立星语包可单独分发，Linux/Windows/Termux/全平台包齐备，Termux 包内置星语源码、解释器、编写器源码、sysroot、xide/xhello 预编译应用与 TERMUX.md</li>
+<li>v1.0.6 完整 SDK 收录 aster-pkg、AsterLibc、星语、XUI、文档、工具与示例；独立星语包可单独分发，Linux/Windows/Termux/全平台包齐备，Termux 提供 ZIP、aarch64 deb 与 pkg 一键安装器；Termux 包内置星语源码、解释器、编写器源码、sysroot、xide/xhello 预编译应用与 TERMUX.md</li>
 <li>TLS 基础件：RSA 2048 验签、AES-128-CBC、SHA-256、证书链验证</li>
 </ul>
 <h2>下载（最新 Release 为 v1.0.6）</h2>
-<p>v1.0.6 已发布，包含完整 SDK、766 词法目录、跨平台星语解释器/编写器、XUI 布局扩展、Linux/Windows/Termux 星语包、Termux 星语适配、QEMU 启动脚本与 TCG 多线程优化；17 个上传文件包含 15 个发行资产与 2 份 SHA-256 清单，均已通过校验。以下下载链接指向 v1.0.6 Release。</p>
+<p>v1.0.6 已发布，包含完整 SDK、766 词法目录、跨平台星语解释器/编写器、XUI 布局扩展、Linux/Windows/Termux 星语包、Termux 星语适配、Termux pkg/deb 安装器、QEMU 启动脚本与 TCG 多线程优化；20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单，均已通过校验。以下下载链接指向 v1.0.6 Release。</p>
 <ul>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（2.1 MB，含 run.sh 一条命令起机）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-linux.tar.gz">Linux 内核包 TAR.GZ（2.1 MB，与 ELF 包同内容的显式命名）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-termux.zip">手机 · Termux + 星语包 ZIP（2.1 MB，含 termux-run.sh、xing/、xingrun.py、xing_editor.py、xide.asp、xhello.asp）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-termux_1.0.6_aarch64.deb">手机 · Termux Aster OS DEB（1.2 MB，Termux 前缀安装并提供 aster-os）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing_1.0.6_aarch64.deb">手机 · Termux 星语 DEB（66 KB，提供 xing / aster-xing）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-termux-installer-1.0.6.sh">手机 · Termux pkg 一键安装器（4.3 KB，支持 all/os/xing）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-sdcard.img.xz">树莓派 SD 镜像 IMG.XZ（2.2 MB，MBR 双分区）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6.iso">ISO 归档（14 MB）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
@@ -67,7 +70,7 @@
 <h2>三种跑法</h2>
 <ul>
 <li><b>① 最省事</b>：<code>tar xzf aster-1.0.6-elf.tar.gz &amp;&amp; cd aster-elf &amp;&amp; sh run.sh</code>。桌面版直接弹 QEMU 窗口；云主机/SSH 上没有 DISPLAY，脚本自动改开 VNC，客户端连 <code>127.0.0.1:5901</code>。</li>
-<li><b>② 安卓手机</b>：Termux 里 <code>pkg install qemu-system-aarch64-headless</code>，解 zip 后 <code>sh termux-run.sh</code>，再用任意 VNC Viewer 连 <code>127.0.0.1:5901</code>；串口日志落在 <code>/sdcard/aster.log</code>。</li>
+<li><b>② 安卓手机</b>：推荐下载 <code>aster-termux-installer-1.0.6.sh</code> 后执行 <code>sh termux-install.sh all</code>，或用 <code>pkg install ./aster-os-termux_1.0.6_aarch64.deb</code>；手动 ZIP 则先 <code>pkg install qemu-system-aarch64-headless</code>，再执行 <code>sh termux-run.sh</code>，VNC 连 <code>127.0.0.1:5901</code>，串口日志落在 <code>/sdcard/aster.log</code>。</li>
 <li><b>③ 自己拼命令行</b>：<code>qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M -global virtio-mmio.force-legacy=false -kernel aster-boot.elf -drive if=none,file=aster-data.img,format=raw,id=d0,file.locking=off,cache=writethrough -device virtio-blk-device,drive=d0 -device virtio-gpu-pci -device virtio-keyboard-device -device virtio-tablet-device</code>（要窗口把 <code>-display none</code> 换成 gtk，要远程换成 <code>-vnc 127.0.0.1:1</code>）。</li>
 </ul>
 <h2>进系统之后怎么用</h2>
@@ -101,7 +104,7 @@
 <hr>
 <h2>一路做过什么</h2>
 <ul>
-<li><b>STEP 40 · XING TOOLCHAIN（v1.0.6 已发布）</b><br>v1.0.6 已发布，17 个上传文件包含 15 个发行资产与 2 份 SHA-256 清单。星语词法目录扩展到 766 个唯一符号，新增 <code>xingrun.py</code> 解释器、<code>xing.py</code> 统一入口和 Tkinter 编写器；XUI 增加 hbox/vbox/grid/tabs/slider/progress/checkbox/switch/table/icon/image 等控件与布局词法。Linux/macOS/Termux shell、Windows .bat、Linux/Windows/Termux/全平台星语包和 <code>docs/PLATFORM.md</code> 同步补齐。<code>python3 tools/test-xing.py</code>、<code>make test-xing</code>、<code>make test</code>（49 PASS / 0 FAIL）与全量 <code>mkdist.sh</code> 均通过，SHA-256 和压缩包完整性通过。Tkinter 编写器仅完成编译检查，新 XUI 交互状态机仍在接入；QEMU raspi3b 数据路径不能替代真机 SDHCI/SDIO、BCM43438 与 WPA2 验证。</li>
+<li><b>STEP 40 · XING TOOLCHAIN（v1.0.6 已发布）</b><br>v1.0.6 已发布，20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单。星语词法目录扩展到 766 个唯一符号，新增 <code>xingrun.py</code> 解释器、<code>xing.py</code> 统一入口和 Tkinter 编写器；XUI 增加 hbox/vbox/grid/tabs/slider/progress/checkbox/switch/table/icon/image 等控件与布局词法。Linux/macOS/Termux shell、Windows .bat、Linux/Windows/Termux/全平台星语包和 <code>docs/PLATFORM.md</code> 同步补齐；Termux 专用 pkg/deb 安装器也已加入。<code>python3 tools/test-xing.py</code>、<code>make test-xing</code>、<code>make test</code>（49 PASS / 0 FAIL）与全量 <code>mkdist.sh</code> 均通过，SHA-256 和压缩包完整性通过。Tkinter 编写器仅完成编译检查，新 XUI 交互状态机仍在接入；QEMU raspi3b 数据路径不能替代真机 SDHCI/SDIO、BCM43438 与 WPA2 验证。</li>
 <li><b>STEP 39 · SDK &amp; TERMUX XING（v1.0.5 已发布）</b><br>v1.0.5 已发布，10 个上传文件包含 8 个发行资产与 2 份 SHA-256 清单。完整 SDK 收录 <code>aster-pkg/</code>、<code>aster-libc/</code>、<code>xing/</code>、文档、工具和示例，C/C++/Rust/汇编/星语模板均实际构建出 <code>.asp</code>；独立 <code>aster-xing-1.0.5.tar.gz</code> 可单独分发星语编译器、XUI、sysroot 与示例。Termux 包新增 <code>TERMUX.md</code>、<code>termux-run.sh</code>、<code>xing/</code> 源码与 sysroot、<code>xhello.asp</code>、<code>xide.asp</code> 和 XUI 资源，VNC 连接 <code>127.0.0.1:5901</code>，串口日志写入 <code>/sdcard/aster.log</code>。ELF/Termux 启动脚本支持 KVM/TCG 探测，Makefile 交互目标支持 TCG 多线程参数；默认镜像加入 <code>xhello.asp</code>，构建依赖补全 ISO、压缩、分区、QEMU 与交叉编译工具。QEMU <code>raspi3b</code> 已验证 SDHCI CMD17、MBR 与 AsterFS 数据路径，但真实树莓派 SDHCI/SDIO、BCM43438 与 WPA2 仍未上机。<code>make test</code> 49 PASS / 0 FAIL，全量 <code>mkdist.sh</code> 退出码 0，哈希与压缩包完整性通过。</li>
 <li><b>STEP 38 · DESKTOP FIXES（v1.0.4 已发布）</b><br>v1.0.4 已发布，版本常量与打包脚本默认值已同步，9 个发行资产通过 sha256 校验并上传 Release。桌面 WiFi、包大小与 aedit 交互收尾。网络窗扩到 792×526，修复密码键盘事件未失效网络层导致画面不刷新的问题；QEMU 中完成选热点、输入密码、连接成功和软键盘关闭验收，但 <code>wifi demo</code> 明确只是界面状态演示。<code>tools/mkpkg.py</code> 改为 <code>256 + crc32(name) % 384</code> 占位体，310 个 <code>.ase</code> 从固定 144 字节变为 352–735 字节；设置包页新增大小列、短分类、表头与对齐命中区。aedit 扩窗并修复鼠标点击后无法切换代码行继续输入的问题，QEMU 验收第 3 行输入 hello、第 6 行输入 world，退出后 shell 仍存活。<code>make test</code> 49 PASS。</li>
 <li><b>STEP 37 · TASK MANAGER</b><br>桌面任务管理器与内存占用<br>侧栏新增「任务」入口，直接打开设置第 8 页；物理内存、内存页、任务数、CPU 采样、进程表和 AFS 页脚全部来自内核实时数据。<code>sched::list()</code>、<code>mmu::resident_pages()</code> 与任务命名 API 共同支撑面板，<code>taskmgr</code> / <code>monitor</code> / <code>mnt</code> 命令也可打开。49 项回归测试与图形冒烟通过。</li>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aster 星芒 v1.0.4 候选 · 完整文字版</title>
+<title>Aster 星芒 v1.0.4 · 完整文字版</title>
 </head>
 <body>
-<h1>Aster 星芒 v1.0.4 候选</h1>
+<h1>Aster 星芒 v1.0.4</h1>
 <p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。引导器、校验、内核、文件系统、图形栈、网络栈、浏览器、用户态终端、桌面任务管理器都是自己写的。</p>
 <hr>
 <h2>现在能做到</h2>
@@ -27,16 +27,16 @@
 <li>树莓派 3B/4B 1024 MiB MBR 双分区 SD 镜像，CLI/Tkinter 刷写、压缩流解压与回读校验</li>
 <li>TLS 基础件：RSA 2048 验签、AES-128-CBC、SHA-256、证书链验证</li>
 </ul>
-<h2>下载（最新 Release 为 v1.0.3；v1.0.4 为本地候选）</h2>
-<p>v1.0.4 本地候选已包含 STEP 38 桌面修复，源码版本常量与打包默认值已同步到 1.0.4，本地 dist 资产通过 sha256 校验；GitHub 推送与 Release 仍待凭据恢复，以下下载链接仍指向已发布的 v1.0.3 资产。</p>
+<h2>下载（最新 Release 为 v1.0.4）</h2>
+<p>v1.0.4 已发布，包含 STEP 38 桌面修复；源码版本常量与打包默认值已同步到 1.0.4，9 个发行资产已上传并通过 sha256 校验。以下下载链接指向 v1.0.4 Release。</p>
 <ul>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（1.8 MB，含 run.sh 一条命令起机）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-termux.zip">手机 · Termux 包 ZIP（1.8 MB，含 termux-run.sh）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-sdcard.img.xz">树莓派 SD 镜像 IMG.XZ（2.1 MB，MBR 双分区）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3.iso">ISO 归档（13 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-src.tar.gz">完整源码 TAR.GZ（18 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-sdk-1.0.3-toolchains.tar.gz">多语言 SDK TAR.GZ（27 KB，C / C++ / Rust / 汇编 统一 build.sh）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-1.0.4-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（2.0 MB，含 run.sh 一条命令起机）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-1.0.4-termux.zip">手机 · Termux 包 ZIP（2.0 MB，含 termux-run.sh）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4-sdcard.img.xz">树莓派 SD 镜像 IMG.XZ（2.2 MB，MBR 双分区）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4.iso">ISO 归档（14 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4-src.tar.gz">完整源码 TAR.GZ（18 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-sdk-1.0.4-toolchains.tar.gz">多语言 SDK TAR.GZ（27 KB，C / C++ / Rust / 汇编 统一 build.sh）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os">GitHub 仓库</a></li>
 </ul>
 <h2>下载包里到底有什么</h2>
@@ -55,7 +55,7 @@
 </ul>
 <h2>三种跑法</h2>
 <ul>
-<li><b>① 最省事</b>：<code>tar xzf aster-1.0.3-elf.tar.gz &amp;&amp; cd aster-elf &amp;&amp; sh run.sh</code>。桌面版直接弹 QEMU 窗口；云主机/SSH 上没有 DISPLAY，脚本自动改开 VNC，客户端连 <code>127.0.0.1:5901</code>。</li>
+<li><b>① 最省事</b>：<code>tar xzf aster-1.0.4-elf.tar.gz &amp;&amp; cd aster-elf &amp;&amp; sh run.sh</code>。桌面版直接弹 QEMU 窗口；云主机/SSH 上没有 DISPLAY，脚本自动改开 VNC，客户端连 <code>127.0.0.1:5901</code>。</li>
 <li><b>② 安卓手机</b>：Termux 里 <code>pkg install qemu-system-aarch64-headless</code>，解 zip 后 <code>sh termux-run.sh</code>，再用任意 VNC Viewer 连 <code>127.0.0.1:5901</code>；串口日志落在 <code>/sdcard/aster.log</code>。</li>
 <li><b>③ 自己拼命令行</b>：<code>qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M -global virtio-mmio.force-legacy=false -kernel aster-boot.elf -drive if=none,file=aster-data.img,format=raw,id=d0,file.locking=off,cache=writethrough -device virtio-blk-device,drive=d0 -device virtio-gpu-pci -device virtio-keyboard-device -device virtio-tablet-device</code>（要窗口把 <code>-display none</code> 换成 gtk，要远程换成 <code>-vnc 127.0.0.1:1</code>）。</li>
 </ul>
@@ -89,7 +89,7 @@
 <hr>
 <h2>一路做过什么</h2>
 <ul>
-<li><b>STEP 38 · DESKTOP FIXES（v1.0.4 本地候选，未推送/未发布）</b><br>v1.0.4 本地候选已同步版本常量与打包脚本默认值，本地 dist 资产通过 sha256 校验；GitHub 推送与 Release 仍待凭据恢复。桌面 WiFi、包大小与 aedit 交互收尾。网络窗扩到 792×526，修复密码键盘事件未失效网络层导致画面不刷新的问题；QEMU 中完成选热点、输入密码、连接成功和软键盘关闭验收，但 <code>wifi demo</code> 明确只是界面状态演示。<code>tools/mkpkg.py</code> 改为 <code>256 + crc32(name) % 384</code> 占位体，310 个 <code>.ase</code> 从固定 144 字节变为 352–735 字节；设置包页新增大小列、短分类、表头与对齐命中区。aedit 扩窗并修复鼠标点击后无法切换代码行继续输入的问题，QEMU 验收第 3 行输入 hello、第 6 行输入 world，退出后 shell 仍存活。<code>make test</code> 49 PASS。</li>
+<li><b>STEP 38 · DESKTOP FIXES（v1.0.4 已发布）</b><br>v1.0.4 已发布，版本常量与打包脚本默认值已同步，9 个发行资产通过 sha256 校验并上传 Release。桌面 WiFi、包大小与 aedit 交互收尾。网络窗扩到 792×526，修复密码键盘事件未失效网络层导致画面不刷新的问题；QEMU 中完成选热点、输入密码、连接成功和软键盘关闭验收，但 <code>wifi demo</code> 明确只是界面状态演示。<code>tools/mkpkg.py</code> 改为 <code>256 + crc32(name) % 384</code> 占位体，310 个 <code>.ase</code> 从固定 144 字节变为 352–735 字节；设置包页新增大小列、短分类、表头与对齐命中区。aedit 扩窗并修复鼠标点击后无法切换代码行继续输入的问题，QEMU 验收第 3 行输入 hello、第 6 行输入 world，退出后 shell 仍存活。<code>make test</code> 49 PASS。</li>
 <li><b>STEP 37 · TASK MANAGER</b><br>桌面任务管理器与内存占用<br>侧栏新增「任务」入口，直接打开设置第 8 页；物理内存、内存页、任务数、CPU 采样、进程表和 AFS 页脚全部来自内核实时数据。<code>sched::list()</code>、<code>mmu::resident_pages()</code> 与任务命名 API 共同支撑面板，<code>taskmgr</code> / <code>monitor</code> / <code>mnt</code> 命令也可打开。49 项回归测试与图形冒烟通过。</li>
 <li><b>STEP 36 · PI FLASHER & DEV MODE</b><br>双分区 SD、图形/命令行刷入、版本号开发者模式<br>1024 MiB MBR 双分区镜像、Tkinter/CLI 刷写与回读校验；关于页连点版本号 7 次激活开发者模式。</li>
 <li><b>STEP 01 · BOOT & VERIFY</b><br>点亮与证明<br>自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</li>

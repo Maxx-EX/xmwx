@@ -424,7 +424,7 @@ nav .gh{display:none}
       <a href="#get" data-i18n="nav.get">获取</a>
     </div>
     <div class="nav-right">
-      <span class="ver">v1.0.4 候选 · ARM64</span>
+      <span class="ver">v1.0.4 · ARM64</span>
       <div class="lang">
         <button id="zh" class="on">中</button>
         <button id="en">EN</button>
@@ -465,7 +465,7 @@ nav .gh{display:none}
 
   <button class="music-chip" id="musicChip" aria-label="播放背景音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="music.play">播放背景音乐</span></button>
   <div class="stats rv">
-    <div class="stat"><b data-count="1.04" data-dec="2">1.0.4</b><span data-i18n="stat.ver.l">VERSION</span><em data-i18n="stat.ver.d">49 项测试全绿 · 本地候选</em></div>
+    <div class="stat"><b data-count="1.04" data-dec="2">1.0.4</b><span data-i18n="stat.ver.l">VERSION</span><em data-i18n="stat.ver.d">49 项测试全绿 · 已发布</em></div>
     <div class="stat"><b data-count="310">310</b><span data-i18n="stat.pkg.l">PACKAGES</span><em data-i18n="stat.pkg.d">11 类软件索引</em></div>
     <div class="stat"><b data-count="35000" data-suffix="+">35000+</b><span data-i18n="stat.line.l">LINES WRITTEN</span><em data-i18n="stat.line.d">全部原创，可逐行追踪</em></div>
     <div class="stat"><b data-count="0" data-suffix=" ms">0 ms</b><span data-i18n="stat.frame.l">IDLE FRAME</span><em data-i18n="stat.frame.d">静止画面零拷贝</em></div>
@@ -537,7 +537,7 @@ nav .gh{display:none}
 
 <section id="now">
   <div class="eyebrow rv"><i></i><span data-i18n="now.eyebrow">WHERE WE ARE</span></div>
-  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v1.0.4 本地候选</b></h2>
+  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v1.0.4</b></h2>
   <p class="lede rv" data-i18n="now.p">下面是这条路上已经落地的节点，全部有代码、有测试、有截图。</p>
   <div class="tl">
     <div class="tl-item rv"><b>STEP 01 · BOOT &amp; VERIFY</b><h5 data-i18n="t1.t">点亮与证明</h5><p data-i18n="t1.d">自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</p></div>
@@ -555,7 +555,7 @@ nav .gh{display:none}
     <div class="tl-item rv"><b>STEP 13 · EL0LINK</b><h5 data-i18n="t15.t">链接器搬进用户态</h5><p data-i18n="t15.d">内核只留三件物理事：把 .so 原文摊到 0x44452000（1063）、按槽铺页并把 PT_LOAD 拷进去（1064，代码页暂时 RW+X）、链接完把代码页收回 RO+X（1068）。ELF 解析、delta 平移、RELATIVE／GLOB_DAT／JUMP_SLOT 补丁、导出登记，全在 EL0 的 ld-aster.so 里跑；跨库符号走 1066 问内核。dyn4 实测：libm 进槽 1、libdemo 进槽 2，libdemo 里 demo_sq→mul2 的 JUMP_SLOT 由 EL0 找到 0x44430000 补上，返回 6；EL0LINK-OK reloc=0/2 sq=6 magic=556677 free=2。</p><img src="dyn4.webp" alt="EL0 链接器 dyn4" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"></div>
     <div class="tl-item rv"><b>STEP 36 · PI FLASHER &amp; DEV MODE</b><h5 data-i18n="t36.t">双分区 SD、图形/命令行刷入、版本号开发者模式</h5><p data-i18n="t36.d">这轮把“能下载”推进到“能烧卡、能进调试页、能拿全量发行物”。树莓派镜像改成 <b>1024 MiB MBR 双分区</b>：p1 是 64 MiB FAT32 <code>ASTERBOOT</code>，放 <code>kernel8.img</code>、<code>config.txt</code>、固件和刷写工具；p2 是 959 MiB AsterFS，p2 LBA0 直接是 AFS 超级块。<code>tools/flash_pi.py</code> 同时提供 <b>Tkinter 图形页面</b>与 <b>CLI</b>：设备枚举、镜像选择、压缩流解压、后台写入、进度条、二次确认和回读校验都走同一套写入层。<br>设置页隐藏手势也补齐了：关于页连续点击 <b>系统版本</b> 7 次激活开发者模式，未激活时「监视」导航隐藏且 <code>set_page(8)</code> 拒绝跳转；激活后写入 <code>devmode.cfg</code>，下次启动自动恢复。<br>动画与呈现同步优化：开机动画按 60fps 封顶，窗口缩放动效从 70ms 节流切到 16ms 帧调度；virtio-gpu 2D 继续走原子 transfer/flush，ramfb 路径保留矩形拷贝与离屏层合成。发行侧新增 <b>1.0.2 ISO、PC ELF、Termux、树莓派 SD xz、virt raw img、源码包</b>，历史 v0.9.6 / v0.9.7 / v1.0.0 / v1.0.1 也封装成离线 ISO。</p></div>
     <div class="tl-item rv"><b>STEP 37 · TASK MANAGER</b><h5 data-i18n="t37.t">桌面任务管理器与内存占用</h5><p data-i18n="t37.d">这轮把“系统到底占了多少内存、谁在跑”从串口开发者页搬到桌面：侧栏新增第 6 个「任务」入口，点击直接打开设置窗第 8 页，不依赖开发者模式。面板顶部是物理内存、内存页、任务数和 CPU 采样四张卡；下方进程表显示 PID、名称、状态、CPU、内存、切换次数与优先级，页脚保留 AFS 文件数、应用包数和内核版本。<br>数据不是写死的：<code>sched::list()</code> 暴露任务名、父任务、状态、优先级、切换次数、CPU tick 和线程信息；<code>mmu::resident_pages()</code> 遍历 L3/L3w 页表统计常驻 4 KiB 页；<code>task.rs</code> 在 <code>run_named()</code>、ELF 启动和 <code>exec_current_args()</code> 时写入规整后的任务名。CPU 百分比按 250 ms 采样窗口和 2 ms 调度 tick 换算，线程共享主进程内存，避免重复计数。<br>串口 shell 的 <code>taskmgr</code>、<code>monitor</code>、<code>mnt</code> 也会直接打开同一面板。空闲桌面没有 EL0 用户任务时进程表为空是当前调度模型下的正常现象：内核 shell 与桌面本身不属于 <code>sched</code> 的用户任务列表。<code>make test</code> 49 PASS、<code>make test-gfx</code> 通过，QEMU 点击侧栏入口截图验收如下。</p><img src="assets/shots/taskmgr.webp" alt="桌面侧栏任务入口打开任务管理器" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"></div>
-    <div class="tl-item rv"><b>STEP 38 · DESKTOP FIXES · v1.0.4 本地候选</b><h5 data-i18n="t38.t">桌面 WiFi、包大小与 aedit 交互收尾</h5><p data-i18n-html="t38.d">v1.0.4 本地候选在 v1.0.3 tag 之后收口三项桌面体验，源码版本常量与打包脚本默认值已同步到 1.0.4；本地 dist 资产已通过 sha256 校验，但 GitHub 推送与 Release 仍待凭据恢复。三项桌面体验：① 网络窗扩到 792×526，侧栏可扫描热点、选择热点、用软键盘输入密码、显隐密码并看到连接状态；修复键盘事件只触发整屏重绘、却没有失效网络窗层的问题，连接成功后自动关闭软键盘。QEMU virt 没有 802.11 硬件，<code>wifi demo</code> 是明确标注的界面演示，不能等同于真机联网。② <code>tools/mkpkg.py</code> 不再把所有占位包固定成 144 字节，占位体改为 <code>256 + crc32(name) % 384</code>，310 个 <code>.ase</code> 最终为 352–735 字节；设置包页新增大小列、短分类和表头，列坐标与点击命中同步对齐。③ <code>aedit</code> 扩到 640×420、24 行、72 列，鼠标点击按 UTF-8 显示宽度映射字节偏移，点击其他代码行后可继续输入；事件批量排空并合并重绘，减少偶发卡死。QEMU 已完成 WiFi 密码/连接、包页布局和编辑器跨行输入验收，<code>make test</code> 49 PASS。</p><img src="assets/shots/wifi-desktop.webp" alt="桌面 WiFi 连接演示" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"><img src="assets/shots/pkg-size.webp" alt="设置包页大小列" style="width:100%;border-radius:12px;margin-top:10px" loading="lazy" decoding="async"><img src="assets/shots/aedit-click.webp" alt="aedit 点击切行输入" style="width:100%;border-radius:12px;margin-top:10px" loading="lazy" decoding="async"></div>
+    <div class="tl-item rv"><b>STEP 38 · DESKTOP FIXES · v1.0.4 已发布</b><h5 data-i18n="t38.t">桌面 WiFi、包大小与 aedit 交互收尾</h5><p data-i18n-html="t38.d">v1.0.4 已发布，在 v1.0.3 tag 之后收口三项桌面体验，源码版本常量与打包脚本默认值已同步到 1.0.4；9 个发行资产已上传 GitHub Release 并通过 sha256 校验。三项桌面体验：① 网络窗扩到 792×526，侧栏可扫描热点、选择热点、用软键盘输入密码、显隐密码并看到连接状态；修复键盘事件只触发整屏重绘、却没有失效网络窗层的问题，连接成功后自动关闭软键盘。QEMU virt 没有 802.11 硬件，<code>wifi demo</code> 是明确标注的界面演示，不能等同于真机联网。② <code>tools/mkpkg.py</code> 不再把所有占位包固定成 144 字节，占位体改为 <code>256 + crc32(name) % 384</code>，310 个 <code>.ase</code> 最终为 352–735 字节；设置包页新增大小列、短分类和表头，列坐标与点击命中同步对齐。③ <code>aedit</code> 扩到 640×420、24 行、72 列，鼠标点击按 UTF-8 显示宽度映射字节偏移，点击其他代码行后可继续输入；事件批量排空并合并重绘，减少偶发卡死。QEMU 已完成 WiFi 密码/连接、包页布局和编辑器跨行输入验收，<code>make test</code> 49 PASS。</p><img src="assets/shots/wifi-desktop.webp" alt="桌面 WiFi 连接演示" style="width:100%;border-radius:12px;margin-top:14px" loading="lazy" decoding="async"><img src="assets/shots/pkg-size.webp" alt="设置包页大小列" style="width:100%;border-radius:12px;margin-top:10px" loading="lazy" decoding="async"><img src="assets/shots/aedit-click.webp" alt="aedit 点击切行输入" style="width:100%;border-radius:12px;margin-top:10px" loading="lazy" decoding="async"></div>
     <div class="tl-item rv"><b>STEP 35 · REAL CERT CHAIN</b><h5>公网 HTTPS 不再只认内嵌测试 CA</h5><p>本地 ECDHE 通了，公网却卡在证书上：以前只存叶证书、只验一张内嵌测试根。这轮把 <code>Certificate</code> 整条链缓存下来（最多 4 张、每张 4 KiB），逐级 <code>verify_by</code> 到根，最后一张必须和内嵌的 <b>GlobalSign Root CA - R3</b>（<code>globalsign_r3.der</code>，1106 字节）逐字节相等——钉根，不要求自签名，被交叉签名的根也能过。<br>顺带修了三处真问题：① 记录层上限从 4 KiB 提到 8 KiB，百度链一条记录就有 4767 字节；② SAN 支持 <code>*.baidu.com</code> 单层通配；③ 不再声明 <code>session_ticket</code>，CCS 前收到明文 NewSessionTicket 直接跳过，避免把明文当密文解。<br>QEMU 里不带 <code>--insecure</code> 实测 <code>tls get https://www.baidu.com/</code>：<b>2379 B / 201 ms / HTTP/1.0 200 OK</b>。ECDSA 链（example.com 的 P-384）仍明确不支持。</p></div>
     <div class="tl-item rv"><b>STEP 34 · MULTI-LANG SDK</b><h5>SDK 不再只认 C：C++ / Rust / 汇编都出一条命令</h5><p>应用层以前只有一份 C 模板，等于把「系统能写应用」这件事锁在一种语言上。这轮把构建契约抽象出来：所有语言只要满足两条——<b>入口符号 <code>main</code></b>、<b>AArch64 指令集</b>——就能接进同一条链接链（<code>aster_user.ld</code> 固定地址 + <code>start.o</code> + <code>libasterlibc.a</code>）。<br>于是 aster-pkg 里多了一个统一入口 <code>toolchains/build.sh</code>：<code>./build.sh c|cpp|rust|asm 源文件 名字</code>，编完自动 <code>pkgtool asp</code> 打应用包。四种语言各跑一遍，产物分别 9192 / 9208 / 9272 / 9440 字节，全部塞进镜像。C++ 用 <code>extern &quot;C&quot; main</code> 保住符号并关掉异常与 RTTI（不带 libstdc++，容器与 iostream 不可用）；Rust 走 <code>aarch64-unknown-none + panic=abort + no_std</code>，syscall 直接 <code>svc #0</code>；汇编完全手写，x8 传调用号。<br>Go 明确不支持并写进文档：它要自己的运行时调度与堆管理，裸机 EL0 没有移植，硬塞进来就是「能编不能跑」——与其发个假模板，不如说清边界。</p></div>
     <div class="tl-item rv"><b>STEP 33 · POINTER FIX</b><h5>跟着鼠标跑的鬼影，根因在 virtio 的 offset</h5><p>上一轮把光标改成「只推旧∪新矩形」，结果屏幕上冒出一个怪东西：一块几十像素的小方块跟着鼠标跑，里面是顶栏的 Aster 字样。<br>查下来是 <code>TRANSFER_TO_HOST_2D</code> 的用法错了：只填 <code>x/y/w/h</code> 而 <code>offset=0</code> 时，QEMU 把资源<b>左上角</b>那块搬过来，光标矩形里自然就是顶栏文字；再把这份「底图」存回 PATCH，就成了永久中毒——每帧都在画那块旧画面。修法两条：① 源偏移算进 <code>offset = (y*W + x)*4</code>，矩形坐标归零，flush 仍用真实位置；② 桌面整屏重画后不再把旧 PATCH 贴回去，改 <code>cursor::forget()</code> 重新采样底图。<br>顺带把开机动画残影一起清了：进桌面前重建壁纸缓存、抹净后台缓冲，重画时壁纸整块贴回（不再只补脏区）。实测连续注入移动，桌面干净、落点正确。</p></div>
@@ -637,7 +637,7 @@ sh tools/get-xing.sh</pre></div>
 <section id="get">
   <div class="eyebrow rv"><i></i><span data-i18n="get.eyebrow">GET IT</span></div>
   <h2 class="rv" data-i18n-html="get.h2">选你的端，<b>拿走它开机</b></h2>
-  <p class="lede rv" data-i18n="get.p">手机上用 Termux、电脑上跑 QEMU、或者直接拿完整源码。全部开源。当前下载按钮仍指向已发布的 v1.0.3；v1.0.4 本地候选尚未上传 GitHub Release。</p>
+  <p class="lede rv" data-i18n="get.p">手机上用 Termux、电脑上跑 QEMU、或者直接拿完整源码。全部开源。v1.0.4 已发布，下载按钮已切换到 v1.0.4 Release；发行资产均通过 sha256 校验。</p>
   <div class="tabs rv">
     <button class="tab on" data-tab="phone"><u class="ti"><svg viewBox="0 0 24 24"><path d="M7 1h10a2 2 0 012 2v18a2 2 0 01-2 2H7a2 2 0 01-2-2V3a2 2 0 012-2zm5 17.2a1 1 0 100 2 1 1 0 000-2zM7 3v16h10V3z"/></svg></u><span class="tt"><b data-i18n="tab.phone">手机 · Termux</b><i>ANDROID · ARM64</i></span></button>
     <button class="tab" data-tab="pc"><u class="ti"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 011 1v12a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v10h16V6z"/></svg></u><span class="tt"><b data-i18n="tab.pc">电脑 · 云端 QEMU</b><i>LINUX / MAC / WIN</i></span></button>
@@ -652,14 +652,14 @@ sh tools/get-xing.sh</pre></div>
         <h4 data-i18n="p.phone.h">在安卓手机上点亮一台 ARM64 电脑</h4>
         <p data-i18n="p.phone.d">装 Termux，装 QEMU，把引导映像拖进去，一行命令开机。不用 root，不用编译，手机就能跑多窗口星芒，还能挂虚拟磁盘玩 AsterFS。</p>
         <div class="cmds"><pre><b>pkg install qemu-system-aarch64-headless</b>
-unzip aster-1.0.3-termux.zip &amp;&amp; cd aster-elf
+unzip aster-1.0.4-termux.zip &amp;&amp; cd aster-elf
 sh termux-run.sh      # VNC 端口 5901，用 VNC Viewer 连 127.0.0.1:5901</pre></div>
       </div>
       <div class="panel-meta">
-        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.8 MB</b></div>
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>2.0 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP · ELF + IMG</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>Termux / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-1.0.4-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
       </div>
     </div>
   </div>
@@ -669,7 +669,7 @@ sh termux-run.sh      # VNC 端口 5901，用 VNC Viewer 连 127.0.0.1:5901</pre
       <div class="panel-body">
         <h4 data-i18n="p.pc.h">在电脑或云主机上跑完整会话</h4>
         <p data-i18n="p.pc.d">引导器、内核、AsterFS 数据盘和启动脚本都在包里。Linux / macOS / Windows 的 QEMU 都能跑，带 virtio-gpu、键盘、鼠标和网卡，直接看到多窗口桌面与公网页面。</p>
-        <div class="cmds"><pre>tar xzf aster-1.0.3-elf.tar.gz &amp;&amp; cd aster-elf
+        <div class="cmds"><pre>tar xzf aster-1.0.4-elf.tar.gz &amp;&amp; cd aster-elf
 sh run.sh
 # 或手动：
 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
@@ -679,12 +679,12 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
   -device virtio-blk-device,drive=d0</pre></div>
       </div>
       <div class="panel-meta">
-        <div class="kv"><span data-i18n="p.size">包大小</span><b>1.8 MB</b></div>
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>2.0 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · ELF + IMG</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>QEMU 6.2+</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">下载 ISO 归档</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-virt.img" target="_blank" rel="noopener" data-i18n="p.dl.virt">PC 虚拟磁盘 IMG</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-1.0.4-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">下载 ISO 归档</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4-virt.img" target="_blank" rel="noopener" data-i18n="p.dl.virt">PC 虚拟磁盘 IMG</a>
       </div>
     </div>
   </div>
@@ -695,16 +695,16 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
         <h4 data-i18n="p.pi.h">拿一张 SD 卡，点亮树莓派</h4>
         <p data-i18n="p.pi.d">1024 MiB 双分区镜像：64 MiB FAT32 启动分区放固件、kernel8.img、config.txt 和刷写工具；959 MiB AsterFS 数据分区。CLI 与 Tkinter 图形页面共用同一套写入和回读校验。</p>
         <div class="cmds"><pre>python3 flash_pi.py --list
-sudo python3 flash_pi.py --image aster-os-1.0.3-sdcard.img.xz \
+sudo python3 flash_pi.py --image aster-os-1.0.4-sdcard.img.xz \
   --device /dev/sdX --yes --verify
 python3 flash_pi.py --gui</pre></div>
       </div>
       <div class="panel-meta">
-        <div class="kv"><span data-i18n="p.size">包大小</span><b>2.1 MB XZ</b></div>
+        <div class="kv"><span data-i18n="p.size">包大小</span><b>2.2 MB XZ</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>IMG · MBR · FAT32 + AFS</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b data-i18n="p.pi.req">Pi 3/4 · 64 位</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-sdcard.img.xz" target="_blank" rel="noopener" data-i18n="p.dl.pi">树莓派 SD 镜像</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">ISO 归档</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4-sdcard.img.xz" target="_blank" rel="noopener" data-i18n="p.dl.pi">树莓派 SD 镜像</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">ISO 归档</a>
         <a class="btn" href="https://raw.githubusercontent.com/Maxx-EX/aster-os/main/tools/flash_pi.py" target="_blank" rel="noopener" data-i18n="p.dl.flasher">刷写工具源码</a>
       </div>
     </div>
@@ -724,7 +724,7 @@ cd aster-pkg/toolchains
         <div class="kv"><span data-i18n="p.size">包大小</span><b>27 KB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · SDK</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>gcc-aarch64 / rustc / python3</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-sdk-1.0.3-toolchains.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.sdk">下载多语言 SDK</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-sdk-1.0.4-toolchains.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.sdk">下载多语言 SDK</a>
       </div>
     </div>
   </div>
@@ -743,7 +743,7 @@ cd aster-os
         <div class="kv"><span data-i18n="p.size">包大小</span><b>18 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · 源码</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>GCC aarch64 / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.4/aster-os-1.0.4-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
       </div>
     </div>
   </div>
@@ -768,7 +768,7 @@ cd aster-os
       <a href="#about" data-i18n="nav.about">它是什么</a><a href="#shots" data-i18n="nav.shots">截图</a><a href="#stack" data-i18n="nav.stack">七层骨架</a><a href="#get" data-i18n="nav.get">获取</a><a href="mailto:programmingscience@foxmail.com">Email</a><a href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v1.0.4 候选 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
+  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v1.0.4 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
 </footer>
 
 <div id="lightbox">
@@ -1039,7 +1039,7 @@ cd aster-os
     'hero.scroll':'Scroll down to see how it grew',
     'hero.support':'Supported by','hero.supportName':'Wuding Studio','hero.support2':'','hero.support3':'built from zero to boot',
     'music.play':'Play background music',
-    'stat.ver.l':'VERSION','stat.ver.d':'49 tests green · local candidate',
+    'stat.ver.l':'VERSION','stat.ver.d':'49 tests green · released',
     'stat.pkg.l':'PACKAGES','stat.pkg.d':'11 categories, indexed',
     'stat.line.l':'LINES WRITTEN','stat.line.d':'All original, traceable',
     'stat.frame.l':'IDLE FRAME','stat.frame.d':'Zero-copy when still',
@@ -1082,7 +1082,7 @@ cd aster-os
     'i1.t':'No borrowed foundation','i1.u':'NO BORROWED FOUNDATION','i1.d':'Take away Linux’s kernel, take away someone else’s drivers — what is left? The questions you must answer yourself: how to split page tables, how to return from an interrupt, how to preempt, how to send a packet. Aster answers them by hand instead of inheriting code it never read.',
     'i2.t':'Every layer explainable','i2.u':'EVERY LAYER EXPLAINABLE','i2.d':'There are no black boxes here. Why is a frame 0 ms? Because idle is zero-copy. Why is DHCP 1 ms? Because the state machine is in our hands. Why is 23x low-B high-C? Because it was checked bit by bit against the official format table. Explainable is what earns the word original.',
     'i3.t':'Infinity is a direction','i3.u':'INFINITY IS A DIRECTION','i3.d':'“Aster Infinite” is not a slogan; it is a route with no end: boot to window, window to network, network to apps, APK to EXE, then a real Raspberry Pi lighting up. Each iteration moves one square forward — but it always moves.',
-    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v1.0.4 local candidate</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
+    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v1.0.4</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
     't1.t':'Light up, then prove','t1.d':'The bootloader lights the machine; three-stage AVP and EX3 signatures come online; Recovery, AFP flashing and Device Lock close the loop.',
     't2.t':'Owning the hardware','t2.d':'Page tables, EL0 isolation, SVC, GICv2 preemption, per-task address space, FP/NEON, W^X; virtio display, keyboard, mouse and disk all wired in.',
     't3.t':'It feels like a system','t3.d':'AsterFS, VFS and file descriptors, users and groups, rwx bits, setuid/setgid/sticky, passwd persisted and loaded at boot.',
@@ -1098,11 +1098,11 @@ cd aster-os
     't36.t':'Dual-partition SD, GUI/CLI flasher and developer-mode gesture','t36.d':'The release moves from downloadable images to burnable cards, a debug page and complete distribution assets. The Raspberry Pi image is a 1024 MiB MBR dual-partition disk: a 64 MiB FAT32 ASTERBOOT partition holds kernel8.img, config.txt, firmware and the flasher, while the 959 MiB AsterFS partition starts with an AFS superblock at LBA 0. tools/flash_pi.py provides a Tkinter GUI and CLI with device enumeration, image selection, compressed-stream extraction, background writing, progress, confirmation and read-back verification. The hidden settings gesture is complete too: tap the system version row seven times on the About page to enable developer mode; the Monitor nav item stays disabled and set_page(8) rejects navigation until activation. Activation writes devmode.cfg and restores it on the next boot. Animation and presentation were tuned with a 60 fps boot animation cap and 16 ms window-animation redraw scheduling; virtio-gpu keeps atomic transfer/flush while ramfb retains rectangular copies and offscreen compositing. The 1.0.2 release adds ISO, PC ELF, Termux, Raspberry Pi SD xz, virt raw image and source packages; v0.9.6, v0.9.7, v1.0.0 and v1.0.1 are also packaged as offline ISOs.',
     't37.t':'Desktop task manager and memory usage','t37.d':'This move brings “how much memory and what is running” from a serial developer page to the desktop: the sixth sidebar entry, Tasks, opens Settings page 8 directly without developer mode. The top row shows physical memory, resident pages, task count and CPU sampling; the process table shows PID, name, state, CPU, memory, switches and priority, while the footer keeps AFS files, app packages and kernel version. The data is real: sched::list() exposes names, parent, state, priority, switches, CPU ticks and thread info; mmu::resident_pages() walks L3/L3w tables for resident 4 KiB pages; task.rs records normalized names during run_named(), ELF launch and exec_current_args(). CPU percentage uses a 250 ms sample window and 2 ms scheduler ticks, while threads share the main process memory to avoid double counting. The serial commands taskmgr, monitor and mnt open the same panel. An empty process table on an idle desktop is expected under the current scheduler model: the kernel shell and desktop are not EL0 tasks in sched. make test passes 49 tests, make test-gfx passes, and the QEMU sidebar click was screenshotted below.',
     't38.t':'Desktop Wi-Fi, package sizes and aedit interaction fixes',
-    't38.d':'The v1.0.4 local candidate consolidates three desktop fixes after the v1.0.3 tag; source constants and packaging defaults now report 1.0.4, and local dist artifacts passed sha256 verification. GitHub push and Release remain blocked by credentials. The fixes: First, the network window grew to 792×526 and the sidebar can scan networks, select an access point, enter a password with the soft keyboard, toggle masking and show connection state. A keyboard event previously triggered a full repaint without invalidating the network window layer; that is fixed, and the keyboard closes after connection. QEMU virt has no 802.11 hardware, so <code>wifi demo</code> is an explicitly labeled interface demo, not real Wi-Fi connectivity. Second, <code>tools/mkpkg.py</code> no longer makes every placeholder package exactly 144 bytes: the placeholder body is <code>256 + crc32(name) % 384</code>, so the 310 <code>.ase</code> files are 352–735 bytes. The settings package page gained a size column, short categories, a header and aligned hit areas. Third, <code>aedit</code> grew to 640×420 with 24 rows and 72 columns; mouse clicks map to byte offsets using UTF-8 display width, so clicking another line lets typing continue. Events are drained in batches and painted once to reduce stalls. QEMU verified Wi-Fi password/connection, package layout and cross-line editor input; <code>make test</code> reports 49 PASS.',
+    't38.d':'Aster OS 1.0.4 is released. It consolidates three desktop fixes after the v1.0.3 tag; source constants and packaging defaults report 1.0.4, and the nine release artifacts were uploaded after sha256 verification. The fixes: First, the network window grew to 792×526 and the sidebar can scan networks, select an access point, enter a password with the soft keyboard, toggle masking and show connection state. A keyboard event previously triggered a full repaint without invalidating the network window layer; that is fixed, and the keyboard closes after connection. QEMU virt has no 802.11 hardware, so <code>wifi demo</code> is an explicitly labeled interface demo, not real Wi-Fi connectivity. Second, <code>tools/mkpkg.py</code> no longer makes every placeholder package exactly 144 bytes: the placeholder body is <code>256 + crc32(name) % 384</code>, so the 310 <code>.ase</code> files are 352–735 bytes. The settings package page gained a size column, short categories, a header and aligned hit areas. Third, <code>aedit</code> grew to 640×420 with 24 rows and 72 columns; mouse clicks map to byte offsets using UTF-8 display width, so clicking another line lets typing continue. Events are drained in batches and painted once to reduce stalls. QEMU verified Wi-Fi password/connection, package layout and cross-line editor input; <code>make test</code> reports 49 PASS.',
     't13.t':'virtio-gpu atomic frames','t13.d':'ramfb lets QEMU sample guest memory every frame, so a half-drawn frame reaches the screen and flickers; virtio-gpu only updates on TRANSFER_TO_HOST_2D → RESOURCE_FLUSH, so a frame is atomic. 1024x768 B8G8R8X8, double buffered at 0x4800_0000, virtio-tablet for absolute pointer and virtio-keyboard for keys. The phone script run-termux.sh gui boots exactly this over VNC.',
     't11.t':'Two libraries resident at once','t11.d':'The library area is split into two slots (0x4442_5000 / 0x4443_0000, stride 0xB000). The .so is still linked at a fixed address; loaded into slot 1 the whole image shifts by 0xB000 and RELATIVE targets and addends shift with it. libdemo demo_sq calls libm mul2 through a cross-library JUMP_SLOT — DYNLINK2-OK 6 magic=11223344 cross=556677. Two re-entrancy bugs fixed (CURRENT not pointing at the new slot → first write EFAULT; slot occupancy judged by page-table address while a new space reuses the same frames), so dyn → dyn2 → ldso → ls run back to back.',
     't8.t':'The square after: translation','t8.d':'PE header parsing, a minimal x86 subset, mapping into the XCE native format. The part of the roadmap not started yet.',
-    'get.eyebrow':'GET IT','get.h2':'Pick your device, <b>boot it yourself</b>','get.p':'Termux on a phone, QEMU on a computer, or the full source. All open. Download buttons still point to the published v1.0.3 release; the v1.0.4 local candidate has not been uploaded to GitHub Release yet.',
+    'get.eyebrow':'GET IT','get.h2':'Pick your device, <b>boot it yourself</b>','get.p':'Termux on a phone, QEMU on a computer, or the full source. All open. v1.0.4 is released and the download buttons now point to the v1.0.4 Release; all artifacts passed sha256 verification.',
     'tab.phone':'Phone · Termux','tab.pc':'PC · Cloud QEMU','tab.pi':'Raspberry Pi · SD card','tab.sdk':'SDK · Multi-language','tab.src':'Source · Full project',
     'p.pi.h':'One SD card, a Raspberry Pi image','p.pi.d':'A 1024 MiB dual-partition image: a 64 MiB FAT32 boot partition with firmware, kernel8.img, config.txt and the flasher, plus a 959 MiB AsterFS data partition. The CLI and Tkinter GUI share writing and read-back verification. Host-side image generation and flashing are verified; real Pi boot remains hardware validation.','p.pi.req':'Pi 3/4 · 64-bit','p.dl.pi':'Raspberry Pi SD image',
     'p.phone.h':'Light up an ARM64 computer on an Android phone','p.phone.d':'Install Termux, install QEMU, drop the boot image in, one command to boot. No root, no compiling — a multi-window Aster desktop with the task manager on a phone, and you can attach a virtual disk for AsterFS.',
@@ -1116,7 +1116,7 @@ cd aster-os
     'ct1.l':'STUDIO','ct1.t':'Wuding Studio','ct1.d':'Developer and maintainer of Aster. Original systems, low-level tools and interfaces.',
     'ct2.l':'EMAIL','ct2.d':'Project contact, bug reports, collaboration.','ct2.u':'Write →',
     'ct3.l':'SOURCE','ct3.d':'Commit history, architecture docs, roadmap — all public.','ct3.u':'Open repo →',
-    'foot.l1':'Aster · v1.0.4 candidate · ARM64 · open source · built on no existing kernel.',
+    'foot.l1':'Aster · v1.0.4 · ARM64 · open source · built on no existing kernel.',
     'foot.l2':'Aster Infinite, starlight has no end. © 2026 Wuding Studio.',
     'foot.src':'Site source'
   };

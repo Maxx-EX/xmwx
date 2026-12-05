@@ -3,31 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aster 星芒 · 完整文字版</title>
+<title>Aster 星芒 v1.0.3 · 完整文字版</title>
 </head>
 <body>
-<h1>Aster 星芒 v1.0.1</h1>
-<p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。引导器、校验、内核、文件系统、图形栈、网络栈、浏览器、用户态终端都是自己写的。</p>
+<h1>Aster 星芒 v1.0.3</h1>
+<p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。引导器、校验、内核、文件系统、图形栈、网络栈、浏览器、用户态终端、桌面任务管理器都是自己写的。</p>
 <hr>
 <h2>现在能做到</h2>
 <ul>
-<li>开机进桌面：1024x768、星空壁纸、真毛玻璃窗口、鼠标光晕</li>
+<li>开机进桌面：1024x768、星空壁纸、真毛玻璃窗口、鼠标光晕、六格侧栏</li>
+<li>侧栏「任务」直接打开任务管理器：物理内存、内存页、任务数、CPU 采样、进程表与 AFS 占用；串口可用 <code>taskmgr</code> / <code>monitor</code> / <code>mnt</code></li>
 <li>终端是用户态进程：dock 点「终端」拉起 aterm，内核只搬帧，内核日志只走串口</li>
 <li>GPU 走 virtio-pci（0x1050），真实虚拟机里也能上屏</li>
 <li>ELF 加载、动态链接 ld-aster.so、4 个库槽、fork/execve/wait</li>
 <li>自写 TCP/IP 与 HTTP，浏览器能排版标题/段落/列表/链接</li>
 <li>自写 APK 通路：DEX 解析 + 解释器 + Activity 生命周期</li>
 <li>星语 Xing v0.2：数组、for、break/continue、复合赋值、&amp;&amp; || 短路、else if、递归；专用工作台 xide（六色高亮 + 行号 + 实时配平检查 + Ctrl+S）</li>
-<li>AsterFS 文件系统、包管理 310 包 / 11 类、AUP 补丁 A/B 槽</li>
+<li>AsterFS 文件系统、包管理 310 包 / 11 类、AUP 补丁 A/B 槽、ASP/AUP/ASE 格式</li>
+<li>C / C++ / Rust / 汇编统一 SDK，星语 <code>.xn</code> 可直接编成 <code>.asp</code></li>
+<li>树莓派 3B/4B 1024 MiB MBR 双分区 SD 镜像，CLI/Tkinter 刷写、压缩流解压与回读校验</li>
 <li>TLS 基础件：RSA 2048 验签、AES-128-CBC、SHA-256、证书链验证</li>
 </ul>
-<h2>下载（最新 1.0.0）</h2>
+<h2>下载（最新 v1.0.3）</h2>
 <ul>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-1.0.1-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（1.08 MB，含 run.sh 一条命令起机）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-1.0.1-termux.zip">手机 · Termux 包 ZIP（1.11 MB，含 termux-run.sh）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-os-1.0.1-src.tar.gz">完整源码 TAR.GZ（5.4 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-sdk-1.0.1-toolchains.tar.gz">多语言 SDK TAR.GZ（32 KB，C / C++ / Rust / 汇编 统一 build.sh）</a></li>
-<li><a href="http://xmwx.cc.cd/pkgs/toolchain/xing-0.2.0.tar.gz">星语工具链 TAR.GZ（14.5 KB，自带 sysroot，脱离仓库可编译）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（1.8 MB，含 run.sh 一条命令起机）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-termux.zip">手机 · Termux 包 ZIP（1.8 MB，含 termux-run.sh）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-sdcard.img.xz">树莓派 SD 镜像 IMG.XZ（2.1 MB，MBR 双分区）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3.iso">ISO 归档（13 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-src.tar.gz">完整源码 TAR.GZ（18 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-sdk-1.0.3-toolchains.tar.gz">多语言 SDK TAR.GZ（27 KB，C / C++ / Rust / 汇编 统一 build.sh）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os">GitHub 仓库</a></li>
 </ul>
 <h2>下载包里到底有什么</h2>
@@ -46,15 +51,16 @@
 </ul>
 <h2>三种跑法</h2>
 <ul>
-<li><b>① 最省事</b>：<code>tar xzf aster-1.0.0-elf.tar.gz &amp;&amp; cd aster-elf &amp;&amp; sh run.sh</code>。桌面版直接弹 QEMU 窗口；云主机/SSH 上没有 DISPLAY，脚本自动改开 VNC，客户端连 <code>127.0.0.1:5901</code>。</li>
+<li><b>① 最省事</b>：<code>tar xzf aster-1.0.3-elf.tar.gz &amp;&amp; cd aster-elf &amp;&amp; sh run.sh</code>。桌面版直接弹 QEMU 窗口；云主机/SSH 上没有 DISPLAY，脚本自动改开 VNC，客户端连 <code>127.0.0.1:5901</code>。</li>
 <li><b>② 安卓手机</b>：Termux 里 <code>pkg install qemu-system-aarch64-headless</code>，解 zip 后 <code>sh termux-run.sh</code>，再用任意 VNC Viewer 连 <code>127.0.0.1:5901</code>；串口日志落在 <code>/sdcard/aster.log</code>。</li>
 <li><b>③ 自己拼命令行</b>：<code>qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M -global virtio-mmio.force-legacy=false -kernel aster-boot.elf -drive if=none,file=aster-data.img,format=raw,id=d0,file.locking=off,cache=writethrough -device virtio-blk-device,drive=d0 -device virtio-gpu-pci -device virtio-keyboard-device -device virtio-tablet-device</code>（要窗口把 <code>-display none</code> 换成 gtk，要远程换成 <code>-vnc 127.0.0.1:1</code>）。</li>
 </ul>
 <h2>进系统之后怎么用</h2>
 <ul>
 <li><b>终端</b>：点 dock 左下「终端」拉起用户态 aterm（640×390，20 行 × 76 列），命令有 help / ls / cat / echo / clear / exit。</li>
+<li><b>任务管理器</b>：点桌面侧栏第 6 个「任务」图标，或在终端执行 <code>taskmgr</code>；可看物理内存、内存页、任务数、CPU 采样、进程表和 AFS 占用。</li>
 <li><b>应用</b>：<code>apps</code> 列 AFS 里的 .asp 包；<code>launch hello</code> 是落点小窗、<code>launch afiles</code> 是文件管理器、<code>launch appdemo</code> 是迷你画板。</li>
-<li><b>包管理</b>：<code>pkg</code> 看 305 包 / 11 类总览，<code>pkg list 3</code> 翻页、<code>pkg list lib</code> 分类、<code>pkg search gtk</code> 搜、<code>pkg info git</code> 看详情、<code>pkg install zlib-dev</code> 真落盘；设置第 10 页「包」也能点着装。</li>
+<li><b>包管理</b>：<code>pkg</code> 看 310 包 / 11 类总览，<code>pkg list 3</code> 翻页、<code>pkg list lib</code> 分类、<code>pkg search gtk</code> 搜、<code>pkg info git</code> 看详情、<code>pkg install zlib-dev</code> 真落盘；设置「包」页也能点着装。</li>
 <li><b>格式</b>：<code>formats</code> 一条命令看 21 种 / 5 组支持的格式。</li>
 <li><b>网络</b>：<code>ping</code> / <code>pkg</code> 走自写 TCP/IP；浏览器地址栏输入 <code>http://10.0.2.2:端口/页面</code> 可看宿主页面，本页 <code>http://xmwx.cc.cd/site-full.html</code> 也能直接读（纯文字版就是给 Aster 浏览器准备的）。</li>
 </ul>
@@ -71,7 +77,7 @@
 <ul>
 <li><b>只有串口没画面</b>：显卡要给 PCI 形态 <code>-device virtio-gpu-pci</code>；只给 virtio-mmio 的话记得带 <code>-global virtio-mmio.force-legacy=false</code>。串口应看到 <code>[GPU-PCI] 找到 virtio-gpu pci</code> → <code>[GPU] 走 virtio-pci 通道</code>。</li>
 <li><b>鼠标不动</b>：把 <code>-device virtio-tablet-device</code> 换成 <code>-device virtio-mouse-device</code>（相对指针）再试；串口里 <code>[IN] ... 鼠标已就绪</code> 说明设备认到了。</li>
-<li><b>鼠标看着偏/卡</b>：1.0.0 已按真实分辨率映射并做了 50 fps 上屏限频；仍觉偏就进系统敲 <code>in</code>，看光标坐标是否跟注入点一致。</li>
+<li><b>鼠标看着偏/卡</b>：当前版本已按真实分辨率映射并做了上屏限频；仍觉偏就进系统敲 <code>in</code>，看光标坐标是否跟注入点一致。</li>
 <li><b>VNC 连不上</b>：run.sh 只监听本机 <code>127.0.0.1:5901</code>；远程要把 <code>-vnc 127.0.0.1:1</code> 改成 <code>-vnc 0.0.0.0:1</code>。</li>
 </ul>
 <h2>怎么跑（一句话）</h2>
@@ -79,6 +85,8 @@
 <hr>
 <h2>一路做过什么</h2>
 <ul>
+<li><b>STEP 37 · TASK MANAGER</b><br>桌面任务管理器与内存占用<br>侧栏新增「任务」入口，直接打开设置第 8 页；物理内存、内存页、任务数、CPU 采样、进程表和 AFS 页脚全部来自内核实时数据。<code>sched::list()</code>、<code>mmu::resident_pages()</code> 与任务命名 API 共同支撑面板，<code>taskmgr</code> / <code>monitor</code> / <code>mnt</code> 命令也可打开。49 项回归测试与图形冒烟通过。</li>
+<li><b>STEP 36 · PI FLASHER & DEV MODE</b><br>双分区 SD、图形/命令行刷入、版本号开发者模式<br>1024 MiB MBR 双分区镜像、Tkinter/CLI 刷写与回读校验；关于页连点版本号 7 次激活开发者模式。</li>
 <li><b>STEP 01 · BOOT & VERIFY</b><br>点亮与证明<br>自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</li>
 <li><b>STEP 02 · KERNEL</b><br>把硬件管起来<br>三级页表、EL0 隔离、SVC、GICv2 抢占调度、每任务地址空间、FP/NEON、W^X；virtio 显卡、键盘、鼠标、磁盘全部接上。</li>
 <li><b>STEP 03 · FILES & USERS</b><br>像一个系统了<br>AsterFS 落地，VFS 与文件描述符，用户表与组，读写执行位、setuid/setgid/sticky，passwd 落盘、开机加载。</li>

@@ -3,40 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aster 星芒 · 极简版</title>
+<title>Aster 星芒 v1.0.3 · 极简版</title>
 </head>
 <body>
-<h1>Aster 星芒</h1>
+<h1>Aster 星芒 v1.0.3</h1>
 <p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。</p>
 <hr>
 <h2>它现在能做什么</h2>
 <ul>
-<li>开机进桌面：星空壁纸、毛玻璃窗口、四个窗口、dock 图标</li>
+<li>开机进桌面：星空壁纸、毛玻璃窗口、多窗口、dock 图标、六格侧栏</li>
+<li>侧栏「任务」直接打开任务管理器：物理内存、内存页、任务数、CPU 采样、进程表</li>
 <li>用户态终端 aterm：dock 点「终端」直接拉起，内核只搬帧</li>
 <li>跑 APK（自制 DEX 解析 + 解释器），能上网、能装包、能开应用窗</li>
 <li>GPU 走 virtio-pci，真实虚拟机里也能上屏 1024x768</li>
+<li>310 个软件包索引、11 个分类，支持 C / C++ / Rust / 汇编 SDK</li>
+<li>树莓派 3B/4B 双分区 SD 镜像，CLI/Tkinter 刷写并回读校验</li>
 </ul>
 <h2>星语 Xing</h2>
-<p>系统自带的语言：<code>.xn</code> 源码直接编成 AArch64 原生 <code>.asp</code>，v0.2 有数组、for、break、复合赋值、短路。系统里有专用工作台 xide（五语言模式，Ctrl+L 切换，六色高亮 + 实时检查）。</p>
+<p>系统自带的语言：<code>.xn</code> 源码直接编成 AArch64 原生 <code>.asp</code>，支持数组、for、break、复合赋值、短路、else if、递归；专用工作台 xide 支持六色高亮、行号、实时检查与 Ctrl+S。</p>
 <p>装星语：<code>sh tools/get-xing.sh</code>（只要 python3）。系统内：<code>pkg pull http://xmwx.cc.cd/pkgs/toolchain/xing-0.2.0.tar.gz</code></p>
 <h2>依赖</h2>
 <p>只跑：<code>apt install qemu-system-arm</code>。要编译：<code>apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm python3 python3-pil git curl zip unzip</code>。手机：<code>pkg install qemu-system-aarch64-headless</code>。</p>
 <h2>版本</h2>
-<p>v1.0.1 · ARM64 · 开源 · 不基于任何现有内核。</p>
+<p>v1.0.3 · ARM64 · 开源 · 不基于任何现有内核。</p>
 <h2>下载</h2>
 <ul>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.1/aster-1.0.1-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，1.08 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/xmwx/releases/download/v0.9/aster-termux.zip">手机 · Termux 版</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，1.8 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-termux.zip">手机 · Termux 版（ZIP，1.8 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-sdcard.img.xz">树莓派 SD 镜像（IMG.XZ，2.1 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-os-1.0.3-src.tar.gz">完整源码（TAR.GZ，18 MB）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os">源码仓库</a></li>
 </ul>
 <h2>怎么跑</h2>
 <ul>
-<li>解包后执行 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M，带上 virtio-gpu-pci 与 virtio-keyboard/mouse</li>
+<li>解包后执行 run.sh；云主机无图形环境时自动使用 VNC 5901</li>
 <li>完整参数见包内 README.txt</li>
 </ul>
 <hr>
 <h2>网页版</h2>
-<p><a href="site-full.html">完整文字版（31 步全纪录）</a></p>
+<p><a href="site-full.html">完整文字版（STEP 01–37 全纪录）</a></p>
 <p><a href="/">完整官网（带截图与动效，需要现代浏览器）</a></p>
 <p><a href="https://github.com/Maxx-EX/xmwx">本站源码</a>｜无定工作室 · 星光无止境</p>
 </body>

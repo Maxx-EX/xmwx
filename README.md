@@ -11,8 +11,8 @@
 - 单文件 `index.html`（内联 CSS / JS，无构建步骤）
 - 中英双语，右上角切换，记住偏好（`?lang=en` 可直接进英文）
 - 动态星空 + 流星 + 极光背景（Canvas，尊重 `prefers-reduced-motion`）
-- 真实截图墙（9 张，点击放大、左右切换）
-- 端选择下载：手机 Termux / 电脑云端 / 完整源码（指向本仓库 Release v0.9）
+- 真实截图墙（10 张，点击放大、左右切换）
+- 端选择下载：手机 Termux / 电脑云端 / 树莓派 SD / ISO / SDK / 完整源码（指向 `Maxx-EX/aster-os` Release v1.0.3）
 - 固定背景音乐，循环播放，无暂停控件（入场点击后开始）
 - 电脑 / 平板 / 手机三档响应式
 
@@ -43,7 +43,12 @@ GitHub Pages（`main` 分支根目录）。自定义域名写在 `CNAME`，DNS �
 - 移动端不加光标光晕；`prefers-reduced-motion` 下关闭流星。
 - 音乐改为"自动尝试 + 被拦则浮出播放按钮"：不提供暂停键，但用户可主动点开。
 
-## 上线状态（2026-11-28）
+## 上线状态（2026-12-05）
+
+- 主站同步到 Aster OS **v1.0.3**：新增 STEP 37 桌面任务管理器、`assets/shots/taskmgr.webp`、六格侧栏说明与 v1.0.3 下载链接。
+- `lite.html` 与 `site-full.html` 同步更新到 v1.0.3；`sitemap.xml` 加入极简版与完整文字版。
+
+## 历史上线状态（2026-11-28）
 
 - 域名：`xmwx.cc.cd`（本站）→ GitHub Pages，**HTTPS 证书已签发并强制 https**（有效期至 2027-02-26）。
 - 已加：`assets/og.jpg` 分享卡（1200×630）、`robots.txt`、`sitemap.xml`、`404.html`、顶部滚动进度条。

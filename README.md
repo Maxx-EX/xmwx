@@ -48,6 +48,7 @@ GitHub Pages（`main` 分支根目录）。自定义域名写在 `CNAME`，DNS �
 - 主站同步到 Aster OS **v1.0.3**：新增 STEP 37 桌面任务管理器、`assets/shots/taskmgr.webp`、六格侧栏说明与 v1.0.3 下载链接。
 - `lite.html` 与 `site-full.html` 同步更新到 v1.0.3；`sitemap.xml` 加入极简版与完整文字版。
 - 同步 v1.0.3 tag 之后的 main 桌面修复（STEP 38，未另打 Release）：桌面 WiFi 密码/连接演示、包大小列、aedit 跨行输入；新增 `wifi-desktop.webp`、`wifi-password.webp`、`pkg-size.webp`、`aedit-click.webp`。文案明确 QEMU `wifi demo` 仅为界面演示，不代表真机 WiFi 已通。
+- 源码版本常量与打包默认值升到 **v1.0.4 本地候选**：`make test` 49 PASS，`make dist VER=1.0.4` 产出 9 个资产并通过 sha256 校验；官网下载按钮暂留 v1.0.3，待 GitHub 凭据恢复后推送、打 tag、上传 Release 并切换下载链接。
 
 ## 历史上线状态（2026-11-28）
 

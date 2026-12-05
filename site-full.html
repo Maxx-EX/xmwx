@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aster 星芒 v1.0.3 · 完整文字版</title>
+<title>Aster 星芒 v1.0.4 候选 · 完整文字版</title>
 </head>
 <body>
-<h1>Aster 星芒 v1.0.3</h1>
+<h1>Aster 星芒 v1.0.4 候选</h1>
 <p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。引导器、校验、内核、文件系统、图形栈、网络栈、浏览器、用户态终端、桌面任务管理器都是自己写的。</p>
 <hr>
 <h2>现在能做到</h2>
@@ -27,8 +27,8 @@
 <li>树莓派 3B/4B 1024 MiB MBR 双分区 SD 镜像，CLI/Tkinter 刷写、压缩流解压与回读校验</li>
 <li>TLS 基础件：RSA 2048 验签、AES-128-CBC、SHA-256、证书链验证</li>
 </ul>
-<h2>下载（最新 Release 为 v1.0.3）</h2>
-<p>v1.0.3 tag 之后的 main 已包含 STEP 38 桌面修复，但尚未另打 Release；以下下载链接仍指向已发布的 v1.0.3 资产。</p>
+<h2>下载（最新 Release 为 v1.0.3；v1.0.4 为本地候选）</h2>
+<p>v1.0.4 本地候选已包含 STEP 38 桌面修复，源码版本常量与打包默认值已同步到 1.0.4，本地 dist 资产通过 sha256 校验；GitHub 推送与 Release 仍待凭据恢复，以下下载链接仍指向已发布的 v1.0.3 资产。</p>
 <ul>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（1.8 MB，含 run.sh 一条命令起机）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.3/aster-1.0.3-termux.zip">手机 · Termux 包 ZIP（1.8 MB，含 termux-run.sh）</a></li>
@@ -89,7 +89,7 @@
 <hr>
 <h2>一路做过什么</h2>
 <ul>
-<li><b>STEP 38 · DESKTOP FIXES（main，v1.0.3 标签后，未另打 Release）</b><br>桌面 WiFi、包大小与 aedit 交互收尾。网络窗扩到 792×526，修复密码键盘事件未失效网络层导致画面不刷新的问题；QEMU 中完成选热点、输入密码、连接成功和软键盘关闭验收，但 <code>wifi demo</code> 明确只是界面状态演示。<code>tools/mkpkg.py</code> 改为 <code>256 + crc32(name) % 384</code> 占位体，310 个 <code>.ase</code> 从固定 144 字节变为 352–735 字节；设置包页新增大小列、短分类、表头与对齐命中区。aedit 扩窗并修复鼠标点击后无法切换代码行继续输入的问题，QEMU 验收第 3 行输入 hello、第 6 行输入 world，退出后 shell 仍存活。<code>make test</code> 49 PASS。</li>
+<li><b>STEP 38 · DESKTOP FIXES（v1.0.4 本地候选，未推送/未发布）</b><br>v1.0.4 本地候选已同步版本常量与打包脚本默认值，本地 dist 资产通过 sha256 校验；GitHub 推送与 Release 仍待凭据恢复。桌面 WiFi、包大小与 aedit 交互收尾。网络窗扩到 792×526，修复密码键盘事件未失效网络层导致画面不刷新的问题；QEMU 中完成选热点、输入密码、连接成功和软键盘关闭验收，但 <code>wifi demo</code> 明确只是界面状态演示。<code>tools/mkpkg.py</code> 改为 <code>256 + crc32(name) % 384</code> 占位体，310 个 <code>.ase</code> 从固定 144 字节变为 352–735 字节；设置包页新增大小列、短分类、表头与对齐命中区。aedit 扩窗并修复鼠标点击后无法切换代码行继续输入的问题，QEMU 验收第 3 行输入 hello、第 6 行输入 world，退出后 shell 仍存活。<code>make test</code> 49 PASS。</li>
 <li><b>STEP 37 · TASK MANAGER</b><br>桌面任务管理器与内存占用<br>侧栏新增「任务」入口，直接打开设置第 8 页；物理内存、内存页、任务数、CPU 采样、进程表和 AFS 页脚全部来自内核实时数据。<code>sched::list()</code>、<code>mmu::resident_pages()</code> 与任务命名 API 共同支撑面板，<code>taskmgr</code> / <code>monitor</code> / <code>mnt</code> 命令也可打开。49 项回归测试与图形冒烟通过。</li>
 <li><b>STEP 36 · PI FLASHER & DEV MODE</b><br>双分区 SD、图形/命令行刷入、版本号开发者模式<br>1024 MiB MBR 双分区镜像、Tkinter/CLI 刷写与回读校验；关于页连点版本号 7 次激活开发者模式。</li>
 <li><b>STEP 01 · BOOT & VERIFY</b><br>点亮与证明<br>自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</li>

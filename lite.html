@@ -35,9 +35,9 @@
 <ul>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，2.1 MB）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-termux.zip">手机 · Termux + 星语版（ZIP，2.1 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-termux_1.0.6_aarch64.deb">手机 · Termux Aster OS DEB（1.2 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing_1.0.6_aarch64.deb">手机 · Termux 星语 DEB（67 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-termux-installer-1.0.6.sh">手机 · Termux pkg 一键安装器（5.5 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-termux_1.0.6_aarch64.deb">手机 · Termux Aster OS DEB（1.2 MB，提供 aster / aster-os）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing_1.0.6_aarch64.deb">手机 · Termux 星语 DEB（68 KB，提供 xing / aster-xing）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-termux-installer-1.0.6.sh">手机 · Termux pkg 一键安装器（10 KB，必需依赖失败会报错）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-sdcard.img.xz">树莓派 SD 镜像（IMG.XZ，2.2 MB）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6.iso">ISO 归档（14 MB）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
@@ -55,7 +55,7 @@
 <h2>怎么跑</h2>
 <ul>
 <li>电脑/云主机解包后执行 <code>sh run.sh</code>；无图形环境时自动使用 VNC 5901</li>
-<li>Termux 推荐执行 <code>sh termux-install.sh all</code> 或 <code>pkg install ./aster-os-termux_1.0.6_aarch64.deb</code>；安装器/deb 会识别已有 QEMU full/headless，避免互斥冲突。手动 ZIP 则执行 <code>sh termux-run.sh</code>，VNC 连接 127.0.0.1:5901，说明见 <code>TERMUX.md</code></li>
+<li>Termux 推荐执行 <code>sh termux-install.sh all</code> 或 <code>pkg install ./aster-os-termux_1.0.6_aarch64.deb</code>；安装器/deb 会识别已有 QEMU full/headless，避免互斥冲突。本地 deb 不要用 <code>dpkg -i --force-depends</code>，改用 <code>pkg install ./xxx.deb</code> 或 <code>apt install ./xxx.deb</code>。安装后执行 <code>aster</code> 或 <code>aster-os</code> 启动 VNC；手动 ZIP 则执行 <code>sh termux-run.sh</code>，说明见 <code>TERMUX.md</code></li>
 <li>Linux/macOS 星语包执行 <code>./xing version</code> 或 <code>./xing run examples/hello.xn</code>；Windows 双击 <code>xing.bat</code>，图形编写器运行 <code>xing-editor.bat</code></li>
 </ul>
 <hr>

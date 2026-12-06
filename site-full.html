@@ -34,9 +34,9 @@
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-elf.tar.gz">电脑 / 云主机 · 内核包 TAR.GZ（2.1 MB，含 run.sh 一条命令起机）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-linux.tar.gz">Linux 内核包 TAR.GZ（2.1 MB，与 ELF 包同内容的显式命名）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-1.0.6-termux.zip">手机 · Termux + 星语包 ZIP（2.1 MB，含 termux-run.sh、xing/、xingrun.py、xing_editor.py、xide.asp、xhello.asp）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-termux_1.0.6_aarch64.deb">手机 · Termux Aster OS DEB（1.2 MB，Termux 前缀安装并提供 aster-os）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing_1.0.6_aarch64.deb">手机 · Termux 星语 DEB（67 KB，提供 xing / aster-xing）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-termux-installer-1.0.6.sh">手机 · Termux pkg 一键安装器（5.5 KB，支持 all/os/xing）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-termux_1.0.6_aarch64.deb">手机 · Termux Aster OS DEB（1.2 MB，Termux 前缀安装并提供 aster / aster-os）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-xing_1.0.6_aarch64.deb">手机 · Termux 星语 DEB（68 KB，提供 xing / aster-xing）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-termux-installer-1.0.6.sh">手机 · Termux pkg 一键安装器（10 KB，支持 all/os/xing，必需依赖失败会报错）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-sdcard.img.xz">树莓派 SD 镜像 IMG.XZ（2.2 MB，MBR 双分区）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6.iso">ISO 归档（14 MB）</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.6/aster-os-1.0.6-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
@@ -70,7 +70,7 @@
 <h2>三种跑法</h2>
 <ul>
 <li><b>① 最省事</b>：<code>tar xzf aster-1.0.6-elf.tar.gz &amp;&amp; cd aster-elf &amp;&amp; sh run.sh</code>。桌面版直接弹 QEMU 窗口；云主机/SSH 上没有 DISPLAY，脚本自动改开 VNC，客户端连 <code>127.0.0.1:5901</code>。</li>
-<li><b>② 安卓手机</b>：推荐下载 <code>aster-termux-installer-1.0.6.sh</code> 后执行 <code>sh termux-install.sh all</code>，或用 <code>pkg install ./aster-os-termux_1.0.6_aarch64.deb</code>；安装器与新版 deb 会识别已有 QEMU full/headless，已安装时跳过冲突依赖。手动 ZIP 则在缺少 QEMU 时执行 <code>pkg install qemu-system-aarch64-headless</code>，再执行 <code>sh termux-run.sh</code>，VNC 连 <code>127.0.0.1:5901</code>，串口日志落在 <code>/sdcard/aster.log</code>。</li>
+<li><b>② 安卓手机</b>：推荐下载 <code>aster-termux-installer-1.0.6.sh</code> 后执行 <code>sh termux-install.sh all</code>，或用 <code>pkg install ./aster-os-termux_1.0.6_aarch64.deb</code>；安装器与新版 deb 会识别已有 QEMU full/headless，已安装时跳过冲突依赖。<code>clang/binutils/python-tk</code> 是可选依赖，失败不会阻塞 CLI；本地 deb 必须交给 <code>pkg</code>/<code>apt</code> 解析依赖，不要用 <code>dpkg -i --force-depends</code> 强装。安装后执行 <code>aster</code> 或 <code>aster-os</code> 启动 VNC；手动 ZIP 则在缺少 QEMU 时执行 <code>pkg install qemu-system-aarch64-headless</code>，再执行 <code>sh termux-run.sh</code>，VNC 连 <code>127.0.0.1:5901</code>，串口日志落在 <code>/sdcard/aster.log</code>。若 Python 版本冲突，先执行 <code>pkg update &amp;&amp; pkg upgrade -y &amp;&amp; apt --fix-broken install -y</code>，再重跑安装器。</li>
 <li><b>③ 自己拼命令行</b>：<code>qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M -global virtio-mmio.force-legacy=false -kernel aster-boot.elf -drive if=none,file=aster-data.img,format=raw,id=d0,file.locking=off,cache=writethrough -device virtio-blk-device,drive=d0 -device virtio-gpu-pci -device virtio-keyboard-device -device virtio-tablet-device</code>（要窗口把 <code>-display none</code> 换成 gtk，要远程换成 <code>-vnc 127.0.0.1:1</code>）。</li>
 </ul>
 <h2>进系统之后怎么用</h2>

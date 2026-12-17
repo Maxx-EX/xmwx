@@ -424,7 +424,7 @@ nav .gh{display:none}
       <a href="#get" data-i18n="nav.get">获取</a>
     </div>
     <div class="nav-right">
-      <span class="ver">v1.0.8 · ARM64</span>
+      <span class="ver">v1.0.9 · ARM64</span>
       <div class="lang">
         <button id="zh" class="on">中</button>
         <button id="en">EN</button>
@@ -465,8 +465,8 @@ nav .gh{display:none}
 
   <button class="music-chip" id="musicChip" aria-label="播放背景音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="music.play">播放背景音乐</span></button>
   <div class="stats rv">
-    <div class="stat"><b data-count="1.08" data-dec="2">1.0.8</b><span data-i18n="stat.ver.l">VERSION</span><em data-i18n="stat.ver.d">51 项测试全绿 · 浏览器表格 / 单一版本源 / 可复现打包</em></div>
-    <div class="stat"><b data-count="310">310</b><span data-i18n="stat.pkg.l">PACKAGES</span><em data-i18n="stat.pkg.d">11 类软件索引</em></div>
+    <div class="stat"><b data-count="1.08" data-dec="2">1.0.9</b><span data-i18n="stat.ver.l">VERSION</span><em data-i18n="stat.ver.d">51 项测试全绿 · 浏览器表格 / 单一版本源 / 可复现打包</em></div>
+    <div class="stat"><b data-count="315">315</b><span data-i18n="stat.pkg.l">PACKAGES</span><em data-i18n="stat.pkg.d">12 类软件索引</em></div>
     <div class="stat"><b data-count="35000" data-suffix="+">35000+</b><span data-i18n="stat.line.l">LINES WRITTEN</span><em data-i18n="stat.line.d">全部原创，可逐行追踪</em></div>
     <div class="stat"><b data-count="0" data-suffix=" ms">0 ms</b><span data-i18n="stat.frame.l">IDLE FRAME</span><em data-i18n="stat.frame.d">静止画面零拷贝</em></div>
   </div>
@@ -537,7 +537,7 @@ nav .gh{display:none}
 
 <section id="now">
   <div class="eyebrow rv"><i></i><span data-i18n="now.eyebrow">WHERE WE ARE</span></div>
-  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v1.0.8</b></h2>
+  <h2 class="rv" data-i18n-html="now.h2">此刻的星芒：<b>v1.0.9</b></h2>
   <p class="lede rv" data-i18n="now.p">下面是这条路上已经落地的节点，全部有代码、有测试、有截图。</p>
   <div class="tl">
     <div class="tl-item rv"><b>STEP 01 · BOOT &amp; VERIFY</b><h5 data-i18n="t1.t">点亮与证明</h5><p data-i18n="t1.d">自研引导器把机器点亮，AVP 三级校验与 EX3 签名上线；底层 Recovery、AFP 串口刷写、设备锁闭环。</p></div>
@@ -560,6 +560,7 @@ nav .gh{display:none}
     <div class="tl-item rv"><b>STEP 40 · XING TOOLCHAIN · v1.0.6 已发布</b><h5 data-i18n="t40.t">766 词法、跨平台解释器/编写器与多平台星语包</h5><p data-i18n-html="t40.d">v1.0.6 已发布，20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单。星语词法目录扩展到 <code>766</code> 个唯一符号，覆盖 core、type、operator、builtin、stdlib、ui、platform、editor 八类；新增 <code>xingrun.py</code> 树遍历解释器、统一入口 <code>xing.py</code> 和 Tkinter 图形编写器 <code>xing_editor.py</code>。XUI 扩展 hbox/vbox/grid/tabs/slider/progress/checkbox/switch/table/icon/image 等控件与布局词法，<code>examples/layout.xui</code> 已生成 C 并交叉编译通过。发行侧补齐 Linux/macOS/Termux shell 启动器、Windows <code>.bat</code>、Linux/Windows/Termux/全平台星语包和 <code>docs/PLATFORM.md</code>。本轮还补齐 Termux 专用 pkg/deb：<code>aster-termux-installer-1.0.6.sh</code> 支持 all/os/xing 模式，两个 aarch64 deb 分别安装星语工具链和 Aster OS QEMU 运行包。<code>python3 tools/test-xing.py</code> 与 <code>make test-xing</code> 通过，<code>make test</code> 为 49 PASS / 0 FAIL，全量 <code>mkdist.sh</code> 退出码 0，SHA-256 与压缩包完整性通过。Tkinter 编写器仅完成编译检查，新 XUI 控件的交互状态机仍在接入中；QEMU 树莓派数据路径不能替代真机 SDHCI/SDIO、BCM43438 与 WPA2 验证。</p></div>
     <div class="tl-item rv"><b>STEP 41 · TERMUX HOTFIX · v1.0.6 热修</b><h5>依赖失败不再误报 Complete，aster 命令补齐</h5><p>针对真机 Termux 截图暴露的问题完成第二轮安装器热修：<code>python/clang/binutils</code> 不再混在同一个必需依赖安装里，Python/unzip/QEMU 等必需依赖失败会最终退出 1 并给出修复命令；<code>clang/binutils/python-tk</code> 作为可选依赖，失败只提示警告，不阻塞星语 CLI。本地 deb 改走 <code>pkg install</code> 或 <code>apt install</code> 解析依赖，不再引导 <code>dpkg -i --force-depends</code>；OS/Xing deb 与独立安装器都会创建 <code>aster</code>、<code>aster-os</code>、<code>xing</code>、<code>aster-xing</code> 命令，启动脚本也修复了符号链接目录解析。QEMU full/headless 任一可用都会被识别，Python 仓库版本冲突时可按 <code>pkg update &amp;&amp; pkg upgrade -y &amp;&amp; apt --fix-broken install -y</code> 修复后重跑。本轮同时把手机 UI 与自研生态要求写入 <code>docs/PHONE_UI_REQUIREMENTS.md</code> 和 <code>docs/ECOSYSTEM_REQUIREMENTS.md</code>。云主机已完成 shell 语法、fake pkg/dpkg、deb 控制字段、ZIP 完整性与 SHA 校验；真实 Android/Termux 的 pkg 依赖解析、VNC、软键盘和 Tkinter 弹窗仍需手机验收。</p></div>
     <div class="tl-item rv"><b>STEP 42 · FULL UPDATE · v1.0.7 已发布</b><h5 data-i18n="t42.t">版本单一来源、内核 LTO、可复现打包与安装器体检</h5><p data-i18n-html="t42.d">v1.0.7 是一次全线更新与优化：仓库根 <code>VERSION</code> 成为唯一版本来源，内核经 <code>kernel/build.rs</code> 读入后供顶栏、设置、更新模块和 shell 共用，<code>mkrelease</code>/<code>mksdk</code>/<code>mktermuxdeb</code>/<code>mkdist</code>/<code>mkiso</code> 默认也从这里取版本，不再各写一份 1.0.x。内核打开跨模块 LTO，实测 <code>.ast</code> 由 1,344,784 字节降到 1,340,688 字节。发行包改为可复现打包：<code>tar --sort=name --mtime</code> 固定、uid/gid 归零、<code>gzip -9n</code>，ZIP 用 <code>-9 -X</code>；源码包排除 <code>kernel/target</code> 后由 18.7 MB 降到 6.6 MB。Termux 安装器新增 <code>sh termux-install.sh --check</code>，只读报告 pkg/apt/dpkg、python、curl、unzip、QEMU full/headless、可选 clang/binutils/python-tk、<code>dpkg --audit</code> 与本地 deb，失败时列出具体失败项。验证：<code>make test</code> 49 PASS / 0 FAIL、<code>test-xing</code> 766 词法通过、fake pkg/dpkg 回归通过、deb 控制字段与符号链接正确、ZIP 完整性与两份 SHA-256 清单全部校验通过；真机 Termux 与树莓派仍按原有边界保留。</p></div>
+    <div class="tl-item rv"><b>STEP 44 · REAL PACKAGES · v1.0.9 已发布</b><h5 data-i18n="t44.t">包索引里第一次有真包</h5><p data-i18n-html="t44.d">v1.0.9 不再让占位包假装是软件：新增 <code>apps</code> 分类，<code>echo</code> / <code>cat</code> / <code>ls</code> / <code>libcdemo</code> / <code>elfdemo</code> 五个包的包体直接写构建产物 ELF，<code>ASEPKG1</code> 96 字节头不变，只是包体开头是 <code>\x7fELF</code>；<code>pkg info</code> 分得清「96 字节头 + N 字节 ELF」与「索引占位，无二进制」，新增 <code>pkg run &lt;名&gt;</code> 剥头后交给 <code>task::run_elf_named()</code> → <code>mmu::load_elf()</code> 装进独立地址空间、切 EL0，跑完打印退出码回 shell；剩下 310 个包如实标注，<code>pkg run</code> 明确拒绝并指向 <code>pkg list apps</code>。分类加到 12 个，设置页 chips 一行 13 格。QEMU 实测 <code>pkg run libcdemo</code> 打出 <code>PRINTF-OK …</code> 退出码 0、<code>pkg run python3</code> 被拒；<code>make test</code> 54 PASS / 0 FAIL。</p></div>
     <div class="tl-item rv"><b>STEP 43 · HTML TABLE · v1.0.8 已发布</b><h5 data-i18n="t43.t">内置浏览器会排表格了</h5><p data-i18n-html="t43.d">v1.0.8 补上浏览器最后一块基础排版：<code>html.rs</code> 遇到 <code>&lt;table&gt;</code> 不再逐字折行，而是先攒格子（40 行 × 6 列 × 36 字），<code>&lt;/table&gt;</code> 时按每列最宽内容定列宽（上限 18 个半角位，总宽超 76 就循环削最宽的列、保底 3），一次性落成 kind 10 正文行与 kind 11 表头行；<code>web.rs</code> 给表头压一条细线、正文用中灰。列宽按「半角 1 / 汉字 2」计，正好对上位图字体的 8px / 16px 网格，六行分隔符落在同一像素列。命令侧 <code>web</code> 报「表格 : N 张 · M 行 × 最多 K 列」，新增 <code>web text</code> 把整页按 <code>[kind] 内容</code> 打到串口（每行 10 ms 节拍，避开 UART 16 字节 FIFO 丢字），无屏也能核对排版。内置起始页加了一张真规格表。<code>make test</code> 51 PASS / 0 FAIL，新增两条结构断言（表格统计 / 六行分隔符同列）；两份 SHA-256 清单、四个 ZIP、两个 deb 全部校验通过。</p></div>
     <div class="tl-item rv"><b>STEP 35 · REAL CERT CHAIN</b><h5>公网 HTTPS 不再只认内嵌测试 CA</h5><p>本地 ECDHE 通了，公网却卡在证书上：以前只存叶证书、只验一张内嵌测试根。这轮把 <code>Certificate</code> 整条链缓存下来（最多 4 张、每张 4 KiB），逐级 <code>verify_by</code> 到根，最后一张必须和内嵌的 <b>GlobalSign Root CA - R3</b>（<code>globalsign_r3.der</code>，1106 字节）逐字节相等——钉根，不要求自签名，被交叉签名的根也能过。<br>顺带修了三处真问题：① 记录层上限从 4 KiB 提到 8 KiB，百度链一条记录就有 4767 字节；② SAN 支持 <code>*.baidu.com</code> 单层通配；③ 不再声明 <code>session_ticket</code>，CCS 前收到明文 NewSessionTicket 直接跳过，避免把明文当密文解。<br>QEMU 里不带 <code>--insecure</code> 实测 <code>tls get https://www.baidu.com/</code>：<b>2379 B / 201 ms / HTTP/1.0 200 OK</b>。ECDSA 链（example.com 的 P-384）仍明确不支持。</p></div>
     <div class="tl-item rv"><b>STEP 34 · MULTI-LANG SDK</b><h5>SDK 不再只认 C：C++ / Rust / 汇编都出一条命令</h5><p>应用层以前只有一份 C 模板，等于把「系统能写应用」这件事锁在一种语言上。这轮把构建契约抽象出来：所有语言只要满足两条——<b>入口符号 <code>main</code></b>、<b>AArch64 指令集</b>——就能接进同一条链接链（<code>aster_user.ld</code> 固定地址 + <code>start.o</code> + <code>libasterlibc.a</code>）。<br>于是 aster-pkg 里多了一个统一入口 <code>toolchains/build.sh</code>：<code>./build.sh c|cpp|rust|asm 源文件 名字</code>，编完自动 <code>pkgtool asp</code> 打应用包。四种语言各跑一遍，产物分别 9192 / 9208 / 9272 / 9440 字节，全部塞进镜像。C++ 用 <code>extern &quot;C&quot; main</code> 保住符号并关掉异常与 RTTI（不带 libstdc++，容器与 iostream 不可用）；Rust 走 <code>aarch64-unknown-none + panic=abort + no_std</code>，syscall 直接 <code>svc #0</code>；汇编完全手写，x8 传调用号。<br>Go 明确不支持并写进文档：它要自己的运行时调度与堆管理，裸机 EL0 没有移植，硬塞进来就是「能编不能跑」——与其发个假模板，不如说清边界。</p></div>
@@ -642,7 +643,7 @@ sh tools/get-xing.sh</pre></div>
 <section id="get">
   <div class="eyebrow rv"><i></i><span data-i18n="get.eyebrow">GET IT</span></div>
   <h2 class="rv" data-i18n-html="get.h2">选你的端，<b>拿走它开机</b></h2>
-  <p class="lede rv" data-i18n="get.p">手机上用 Termux、电脑上跑 QEMU、或者直接拿完整源码。全部开源。v1.0.8 已发布：内置浏览器补齐表格排版（按内容算列宽、表头压细线、六行分隔符同列），并新增 <code>web text</code> 无屏转储；版本号统一由仓库根 <code>VERSION</code> 供给，内核启用 LTO，发行包改成可复现打包（排序 / 去时间戳 / uid-gid 归零）并换 <code>gzip -9n</code>、<code>zip -9 -X</code> 压体积；Termux 安装器新增 <code>--check</code> 只读体检。所有资产均已通过 sha256 校验。</p>
+  <p class="lede rv" data-i18n="get.p">手机上用 Termux、电脑上跑 QEMU、或者直接拿完整源码。全部开源。v1.0.9 已发布：内置浏览器补齐表格排版（按内容算列宽、表头压细线、六行分隔符同列），并新增 <code>web text</code> 无屏转储；版本号统一由仓库根 <code>VERSION</code> 供给，内核启用 LTO，发行包改成可复现打包（排序 / 去时间戳 / uid-gid 归零）并换 <code>gzip -9n</code>、<code>zip -9 -X</code> 压体积；Termux 安装器新增 <code>--check</code> 只读体检。所有资产均已通过 sha256 校验。</p>
   <div class="tabs rv">
     <button class="tab on" data-tab="phone"><u class="ti"><svg viewBox="0 0 24 24"><path d="M7 1h10a2 2 0 012 2v18a2 2 0 01-2 2H7a2 2 0 01-2-2V3a2 2 0 012-2zm5 17.2a1 1 0 100 2 1 1 0 000-2zM7 3v16h10V3z"/></svg></u><span class="tt"><b data-i18n="tab.phone">手机 · Termux</b><i>ANDROID · ARM64</i></span></button>
     <button class="tab" data-tab="pc"><u class="ti"><svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 011 1v12a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v10h16V6z"/></svg></u><span class="tt"><b data-i18n="tab.pc">电脑 · 云端 QEMU</b><i>LINUX / MAC / WIN</i></span></button>
@@ -657,7 +658,7 @@ sh tools/get-xing.sh</pre></div>
         <h4 data-i18n="p.phone.h">在安卓手机上点亮一台 ARM64 电脑</h4>
         <p data-i18n="p.phone.d">装 Termux；已有 QEMU full/headless 可直接复用，安装器会跳过冲突依赖。把引导映像拖进去，一行命令开机。不用 root，不用编译，手机就能跑多窗口星芒，还能挂虚拟磁盘玩 AsterFS。</p>
         <div class="cmds"><pre><b>pkg update &amp;&amp; pkg install -y python curl unzip</b>
-curl -fL -o termux-install.sh https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-termux-installer-1.0.8.sh
+curl -fL -o termux-install.sh https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-termux-installer-1.0.9.sh
 sh termux-install.sh all
 # 已有 qemu-system-aarch64 / headless 会跳过；clang/binutils/python-tk 失败不阻塞 CLI
 # 本地 deb 用 pkg install ./xxx.deb 或 apt install ./xxx.deb；不要 dpkg -i --force-depends
@@ -669,12 +670,12 @@ sh termux-install.sh all
         <div class="kv"><span data-i18n="p.size">包大小</span><b>2.1 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>ZIP / DEB / SH · Termux pkg</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>Termux / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-1.0.8-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-xing-1.0.8.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.xing">独立星语包</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-xing-1.0.8-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.termuxxing">Termux 星语包</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-xing_1.0.8_aarch64.deb" target="_blank" rel="noopener" data-i18n="p.dl.xingdeb">星语 DEB</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-termux_1.0.8_aarch64.deb" target="_blank" rel="noopener" data-i18n="p.dl.osdeb">Aster OS DEB</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-termux-installer-1.0.8.sh" target="_blank" rel="noopener" data-i18n="p.dl.installer">pkg 安装器</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-1.0.9-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.phone">下载 Termux 版</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-xing-1.0.9.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.xing">独立星语包</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-xing-1.0.9-termux.zip" target="_blank" rel="noopener" data-i18n="p.dl.termuxxing">Termux 星语包</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-xing_1.0.9_aarch64.deb" target="_blank" rel="noopener" data-i18n="p.dl.xingdeb">星语 DEB</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-termux_1.0.9_aarch64.deb" target="_blank" rel="noopener" data-i18n="p.dl.osdeb">Aster OS DEB</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-termux-installer-1.0.9.sh" target="_blank" rel="noopener" data-i18n="p.dl.installer">pkg 安装器</a>
       </div>
     </div>
   </div>
@@ -684,7 +685,7 @@ sh termux-install.sh all
       <div class="panel-body">
         <h4 data-i18n="p.pc.h">在电脑或云主机上跑完整会话</h4>
         <p data-i18n="p.pc.d">引导器、内核、AsterFS 数据盘和启动脚本都在包里。Linux / macOS / Windows 的 QEMU 都能跑，带 virtio-gpu、键盘、鼠标和网卡，直接看到多窗口桌面与公网页面。</p>
-        <div class="cmds"><pre>tar xzf aster-1.0.8-elf.tar.gz &amp;&amp; cd aster-elf
+        <div class="cmds"><pre>tar xzf aster-1.0.9-elf.tar.gz &amp;&amp; cd aster-elf
 sh run.sh
 # 或手动：
 qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
@@ -697,11 +698,11 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
         <div class="kv"><span data-i18n="p.size">包大小</span><b>2.0 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · ELF + IMG</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>QEMU 6.2+</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-1.0.8-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-1.0.8.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">下载 ISO 归档</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-1.0.8-virt.img" target="_blank" rel="noopener" data-i18n="p.dl.virt">PC 虚拟磁盘 IMG</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-1.0.8-linux-xing.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.linuxxing">Linux 星语包</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-1.0.8-windows-xing.zip" target="_blank" rel="noopener" data-i18n="p.dl.winxing">Windows 星语包</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-1.0.9-elf.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.pc">下载云端版</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-1.0.9.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">下载 ISO 归档</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-1.0.9-virt.img" target="_blank" rel="noopener" data-i18n="p.dl.virt">PC 虚拟磁盘 IMG</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-1.0.9-linux-xing.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.linuxxing">Linux 星语包</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-1.0.9-windows-xing.zip" target="_blank" rel="noopener" data-i18n="p.dl.winxing">Windows 星语包</a>
       </div>
     </div>
   </div>
@@ -712,7 +713,7 @@ qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512M \
         <h4 data-i18n="p.pi.h">拿一张 SD 卡，点亮树莓派</h4>
         <p data-i18n="p.pi.d">1024 MiB 双分区镜像：64 MiB FAT32 启动分区放固件、kernel8.img、config.txt 和刷写工具；959 MiB AsterFS 数据分区。CLI 与 Tkinter 图形页面共用同一套写入和回读校验。</p>
         <div class="cmds"><pre>python3 flash_pi.py --list
-sudo python3 flash_pi.py --image aster-os-1.0.8-sdcard.img.xz \
+sudo python3 flash_pi.py --image aster-os-1.0.9-sdcard.img.xz \
   --device /dev/sdX --yes --verify
 python3 flash_pi.py --gui</pre></div>
       </div>
@@ -720,8 +721,8 @@ python3 flash_pi.py --gui</pre></div>
         <div class="kv"><span data-i18n="p.size">包大小</span><b>2.2 MB XZ</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>IMG · MBR · FAT32 + AFS</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b data-i18n="p.pi.req">Pi 3/4 · 64 位</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-1.0.8-sdcard.img.xz" target="_blank" rel="noopener" data-i18n="p.dl.pi">树莓派 SD 镜像</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-1.0.8.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">ISO 归档</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-1.0.9-sdcard.img.xz" target="_blank" rel="noopener" data-i18n="p.dl.pi">树莓派 SD 镜像</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-1.0.9.iso" target="_blank" rel="noopener" data-i18n="p.dl.iso">ISO 归档</a>
         <a class="btn" href="https://raw.githubusercontent.com/Maxx-EX/aster-os/main/tools/flash_pi.py" target="_blank" rel="noopener" data-i18n="p.dl.flasher">刷写工具源码</a>
       </div>
     </div>
@@ -731,7 +732,7 @@ python3 flash_pi.py --gui</pre></div>
     <div class="panel-in">
       <div class="panel-body">
         <h4 data-i18n="p.sdk.h">写应用：四种语言，一条命令</h4>
-        <p data-i18n="p.sdk.d">C / C++ / Rust / 汇编 / 星语 都能写 Aster 应用；v1.0.8 起浏览器能读 <code>&lt;table&gt;</code>，SDK 包与内核共用仓库根 <code>VERSION</code>；星语词法 766 个符号，新增 <code>xing run</code> 解释器、统一 <code>xing</code> 入口和 Tkinter 编写器。<code>.xn</code> 可由 <code>xingc</code> 编成 <code>.asp</code>，XUI 支持 hbox / vbox / grid / tabs 等布局。契约只有两条：入口符号 <code>main</code>、AArch64 指令集；链接材料统一，产物自动打成 <code>.asp</code> 塞进 AFS。</p>
+        <p data-i18n="p.sdk.d">C / C++ / Rust / 汇编 / 星语 都能写 Aster 应用；v1.0.9 起浏览器能读 <code>&lt;table&gt;</code>，SDK 包与内核共用仓库根 <code>VERSION</code>；星语词法 766 个符号，新增 <code>xing run</code> 解释器、统一 <code>xing</code> 入口和 Tkinter 编写器。<code>.xn</code> 可由 <code>xingc</code> 编成 <code>.asp</code>，XUI 支持 hbox / vbox / grid / tabs 等布局。契约只有两条：入口符号 <code>main</code>、AArch64 指令集；链接材料统一，产物自动打成 <code>.asp</code> 塞进 AFS。</p>
         <div class="cmds"><pre>git clone https://github.com/Maxx-EX/aster-pkg.git
 cd aster-pkg/toolchains
 <b>ASTER=../../aster-os ./build.sh rust main.rs demo</b>
@@ -741,9 +742,9 @@ cd aster-pkg/toolchains
         <div class="kv"><span data-i18n="p.size">包大小</span><b>186 KB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · SDK + Xing</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>gcc-aarch64 / rustc / python3</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-sdk-1.0.8-toolchains.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.sdk">下载完整 SDK</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-xing-1.0.8.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.xing">独立星语包</a>
-        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-xing-1.0.8-all-platforms.zip" target="_blank" rel="noopener" data-i18n="p.dl.allxing">全平台星语包</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-sdk-1.0.9-toolchains.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.sdk">下载完整 SDK</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-xing-1.0.9.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.xing">独立星语包</a>
+        <a class="btn" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-xing-1.0.9-all-platforms.zip" target="_blank" rel="noopener" data-i18n="p.dl.allxing">全平台星语包</a>
       </div>
     </div>
   </div>
@@ -756,13 +757,13 @@ cd aster-pkg/toolchains
         <div class="cmds"><pre>git clone https://github.com/Maxx-EX/aster-os.git
 cd aster-os
 <b>make image</b>   # 产出 build/aster-boot.elf
-<b>make dist VER=1.0.8</b>  # 出 ISO / SD / virt IMG / ELF / Termux / SDK / 星语 / 源码</pre></div>
+<b>make dist VER=1.0.9</b>  # 出 ISO / SD / virt IMG / ELF / Termux / SDK / 星语 / 源码</pre></div>
       </div>
       <div class="panel-meta">
         <div class="kv"><span data-i18n="p.size">包大小</span><b>6.6 MB</b></div>
         <div class="kv"><span data-i18n="p.fmt">格式</span><b>TAR.GZ · 源码</b></div>
         <div class="kv"><span data-i18n="p.req">需要</span><b>GCC aarch64 / QEMU</b></div>
-        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.8/aster-os-1.0.8-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
+        <a class="btn btn-p" href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.9/aster-os-1.0.9-src.tar.gz" target="_blank" rel="noopener" data-i18n="p.dl.src">下载完整源码</a>
       </div>
     </div>
   </div>
@@ -787,7 +788,7 @@ cd aster-os
       <a href="#about" data-i18n="nav.about">它是什么</a><a href="#shots" data-i18n="nav.shots">截图</a><a href="#stack" data-i18n="nav.stack">七层骨架</a><a href="#get" data-i18n="nav.get">获取</a><a href="mailto:programmingscience@foxmail.com">Email</a><a href="https://github.com/Maxx-EX/aster-os" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v1.0.8 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
+  <p class="foot-note"><b data-i18n="foot.l1">Aster（星芒）· v1.0.9 · ARM64 · 开源 · 不基于任何现有内核。</b><span data-i18n="foot.l2">星芒无限，星光无止境。© 2026 无定工作室。</span> <a href="https://github.com/Maxx-EX/xmwx" target="_blank" rel="noopener" style="color:#6f7f93;border-bottom:1px solid #2a3442" data-i18n="foot.src">本站源码</a></p>
 </footer>
 
 <div id="lightbox">
@@ -1101,9 +1102,10 @@ cd aster-os
     'i1.t':'No borrowed foundation','i1.u':'NO BORROWED FOUNDATION','i1.d':'Take away Linux’s kernel, take away someone else’s drivers — what is left? The questions you must answer yourself: how to split page tables, how to return from an interrupt, how to preempt, how to send a packet. Aster answers them by hand instead of inheriting code it never read.',
     'i2.t':'Every layer explainable','i2.u':'EVERY LAYER EXPLAINABLE','i2.d':'There are no black boxes here. Why is a frame 0 ms? Because idle is zero-copy. Why is DHCP 1 ms? Because the state machine is in our hands. Why is 23x low-B high-C? Because it was checked bit by bit against the official format table. Explainable is what earns the word original.',
     'i3.t':'Infinity is a direction','i3.u':'INFINITY IS A DIRECTION','i3.d':'“Aster Infinite” is not a slogan; it is a route with no end: boot to window, window to network, network to apps, APK to EXE, then a real Raspberry Pi lighting up. Each iteration moves one square forward — but it always moves.',
+    't44.t':'Real packages in the index','t44.d':'v1.0.9 stops letting placeholder packages pretend to be software. A new apps category ships five packages whose payload really is a built ELF (echo / cat / ls / libcdemo / elfdemo): the ASEPKG1 header stays 96 bytes, only the payload starts with the ELF magic. pkg info tells a real payload from a placeholder, and the new pkg run command strips the header, hands the ELF to task::run_elf_named() and mmu::load_elf(), runs it in its own address space at EL0 and prints the exit code. The remaining 310 packages are labelled index placeholders and pkg run refuses them honestly. 12 categories, 13 chips in one row in settings, make test 54 PASS / 0 FAIL.',
     't43.t':'The built-in browser can lay out tables','t43.d':'v1.0.8 fills the last basic layout gap: html.rs stops folding table text character by character and instead buffers cells (40 rows x 6 columns x 36 chars), then on </table> computes each column width from its widest cell (capped at 18 half-widths, shrinking the widest column until the row fits 76), emitting kind 10 body rows and kind 11 header rows; web.rs draws a hairline under the header and uses mid grey for body text. Widths count half-width as 1 and CJK as 2, which matches the 8px/16px bitmap grid, so all six rows place their separators on the same pixel column. The web command now reports tables/rows/columns, and the new web text command dumps the parsed page as [kind] content over serial with a 10 ms beat per line to avoid the 16-byte UART FIFO dropping characters, so layout can be checked headless. The built-in start page gained a real spec table. make test 51 PASS / 0 FAIL with two new structural assertions, and both SHA-256 manifests, four ZIPs and both debs verify clean.',
     't42.t':'One version source, kernel LTO, reproducible packs, installer self-check','t42.d':'v1.0.7 is a full update: the repo-root VERSION file is now the only version source, read by kernel/build.rs and shared by the top bar, settings, update module and shell, while mkrelease/mksdk/mktermuxdeb/mkdist/mkiso default to it too. The kernel enables cross-module LTO and the .ast image drops from 1,344,784 to 1,340,688 bytes. Archives are reproducible (sorted, fixed mtime, uid/gid zeroed) with gzip -9n and zip -9 -X; excluding kernel/target cuts the source pack from 18.7 MB to 6.6 MB. The Termux installer adds a read-only --check report covering pkg/apt/dpkg, python, curl, unzip, QEMU full/headless, optional clang/binutils/python-tk, dpkg --audit and local debs, listing exactly what failed. Verified with make test 49 PASS / 0 FAIL, test-xing over 766 tokens, fake pkg/dpkg regressions, deb control fields and symlinks, ZIP integrity and both SHA-256 manifests; real Termux and Raspberry Pi boundaries are unchanged.',
-    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v1.0.8</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
+    'now.eyebrow':'WHERE WE ARE','now.h2':'Aster right now: <b>v1.0.9</b>','now.p':'Milestones already landed — every one with code, tests and screenshots.',
     't1.t':'Light up, then prove','t1.d':'The bootloader lights the machine; three-stage AVP and EX3 signatures come online; Recovery, AFP flashing and Device Lock close the loop.',
     't2.t':'Owning the hardware','t2.d':'Page tables, EL0 isolation, SVC, GICv2 preemption, per-task address space, FP/NEON, W^X; virtio display, keyboard, mouse and disk all wired in.',
     't3.t':'It feels like a system','t3.d':'AsterFS, VFS and file descriptors, users and groups, rwx bits, setuid/setgid/sticky, passwd persisted and loaded at boot.',
@@ -1127,12 +1129,12 @@ cd aster-os
     't13.t':'virtio-gpu atomic frames','t13.d':'ramfb lets QEMU sample guest memory every frame, so a half-drawn frame reaches the screen and flickers; virtio-gpu only updates on TRANSFER_TO_HOST_2D → RESOURCE_FLUSH, so a frame is atomic. 1024x768 B8G8R8X8, double buffered at 0x4800_0000, virtio-tablet for absolute pointer and virtio-keyboard for keys. The phone script run-termux.sh gui boots exactly this over VNC.',
     't11.t':'Two libraries resident at once','t11.d':'The library area is split into two slots (0x4442_5000 / 0x4443_0000, stride 0xB000). The .so is still linked at a fixed address; loaded into slot 1 the whole image shifts by 0xB000 and RELATIVE targets and addends shift with it. libdemo demo_sq calls libm mul2 through a cross-library JUMP_SLOT — DYNLINK2-OK 6 magic=11223344 cross=556677. Two re-entrancy bugs fixed (CURRENT not pointing at the new slot → first write EFAULT; slot occupancy judged by page-table address while a new space reuses the same frames), so dyn → dyn2 → ldso → ls run back to back.',
     't8.t':'The square after: translation','t8.d':'PE header parsing, a minimal x86 subset, mapping into the XCE native format. The part of the roadmap not started yet.',
-    'get.eyebrow':'GET IT','get.h2':'Pick your device, <b>boot it yourself</b>','get.p':'Termux on a phone, QEMU on a computer, or the full source. All open. v1.0.8 teaches the built-in browser to lay out tables (content-sized columns, hairline under the header, separators on the same pixel column) and adds a headless web text dump; v1.0.7 collapsed the version into a single VERSION file, turned on kernel LTO and made every archive reproducible. All artifacts passed sha256 verification.',
+    'get.eyebrow':'GET IT','get.h2':'Pick your device, <b>boot it yourself</b>','get.p':'Termux on a phone, QEMU on a computer, or the full source. All open. v1.0.9 teaches the built-in browser to lay out tables (content-sized columns, hairline under the header, separators on the same pixel column) and adds a headless web text dump; v1.0.7 collapsed the version into a single VERSION file, turned on kernel LTO and made every archive reproducible. All artifacts passed sha256 verification.',
     'tab.phone':'Phone · Termux','tab.pc':'PC · Cloud QEMU','tab.pi':'Raspberry Pi · SD card','tab.sdk':'SDK · Multi-language','tab.src':'Source · Full project',
     'p.pi.h':'One SD card, a Raspberry Pi image','p.pi.d':'A 1024 MiB dual-partition image: a 64 MiB FAT32 boot partition with firmware, kernel8.img, config.txt and the flasher, plus a 959 MiB AsterFS data partition. The CLI and Tkinter GUI share writing and read-back verification. Host-side image generation and flashing are verified; real Pi boot remains hardware validation.','p.pi.req':'Pi 3/4 · 64-bit','p.dl.pi':'Raspberry Pi SD image',
     'p.phone.h':'Light up an ARM64 computer on an Android phone','p.phone.d':'Use the Termux installer or local deb packages. The installer detects an existing qemu-system-aarch64 or headless package and skips the conflicting QEMU variant; it installs Python and build tools, deploys to the Termux prefix and creates aster-os, xing and aster-xing commands. The ZIP fallback includes Xingyu sources, xingrun.py, the Tkinter editor sources, sysroot, xide.asp, xhello.asp and TERMUX.md. VNC connects to 127.0.0.1:5901.',
     'p.pc.h':'A full session on a computer or cloud host','p.pc.d':'Bootloader, kernel, AsterFS data disk and startup scripts are included. QEMU on Linux / macOS / Windows can run the session with virtio-gpu, keyboard, tablet and network support. The Linux and Windows Xingyu host packages provide the interpreter, compiler, editor and XUI tools.',
-    'p.sdk.h':'Write apps: five languages, one SDK','p.sdk.d':'The complete SDK bundles aster-pkg, AsterLibc, Xingyu, XUI, docs, tools and examples. From v1.0.8 the browser renders tables and the SDK shares the repo-root VERSION file; Xingyu keeps 766 lexicon tokens, xing run, the unified xing CLI and a Tkinter editor, with XUI supporting hbox, vbox, grid and tabs. C / C++ / Rust / assembly / Xingyu templates were all built into .asp packages.',
+    'p.sdk.h':'Write apps: five languages, one SDK','p.sdk.d':'The complete SDK bundles aster-pkg, AsterLibc, Xingyu, XUI, docs, tools and examples. From v1.0.9 the browser renders tables and the SDK shares the repo-root VERSION file; Xingyu keeps 766 lexicon tokens, xing run, the unified xing CLI and a Tkinter editor, with XUI supporting hbox, vbox, grid and tabs. C / C++ / Rust / assembly / Xingyu templates were all built into .asp packages.',
     'p.src.h':'Take the whole pipeline','p.src.d':'Bootloader, kernel (Rust + C), toolchain scripts, docs and tests. Cross-compiling only needs aarch64 GCC and QEMU; make image produces the image.',
     'p.size':'Size','p.fmt':'Format','p.req':'Requires',
     'p.dl.phone':'Download Termux build','p.dl.pc':'Download cloud build','p.dl.sdk':'Download complete SDK','p.dl.xing':'Standalone Xingyu package','p.dl.termuxxing':'Termux Xingyu package','p.dl.xingdeb':'Xingyu DEB','p.dl.osdeb':'Aster OS DEB','p.dl.installer':'pkg installer','p.dl.linuxxing':'Linux Xingyu package','p.dl.winxing':'Windows Xingyu package','p.dl.allxing':'All-platform Xingyu package','p.dl.iso':'Download ISO archive','p.dl.virt':'PC virtual disk IMG','p.dl.flasher':'Flasher source','p.dl.src':'Download source',
@@ -1141,7 +1143,7 @@ cd aster-os
     'ct1.l':'STUDIO','ct1.t':'Wuding Studio','ct1.d':'Developer and maintainer of Aster. Original systems, low-level tools and interfaces.',
     'ct2.l':'EMAIL','ct2.d':'Project contact, bug reports, collaboration.','ct2.u':'Write →',
     'ct3.l':'SOURCE','ct3.d':'Commit history, architecture docs, roadmap — all public.','ct3.u':'Open repo →',
-    'foot.l1':'Aster · v1.0.8 · ARM64 · open source · built on no existing kernel.',
+    'foot.l1':'Aster · v1.0.9 · ARM64 · open source · built on no existing kernel.',
     'foot.l2':'Aster Infinite, starlight has no end. © 2026 Wuding Studio.',
     'foot.src':'Site source'
   };

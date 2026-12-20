@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aster 星芒 v1.0.10 · 极简版</title>
+<title>Aster 星芒 v1.0.11 · 极简版</title>
 </head>
 <body>
-<h1>Aster 星芒 v1.0.10</h1>
+<h1>Aster 星芒 v1.0.11</h1>
 <p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。</p>
 <hr>
 <h2>它现在能做什么</h2>
@@ -21,43 +21,43 @@
 <li>GPU 走 virtio-pci，真实虚拟机里也能上屏 1024x768</li>
 <li>315 个软件包索引、12 个分类，支持 C / C++ / Rust / 汇编 SDK</li>
 <li>树莓派 3B/4B 双分区 SD 镜像，CLI/Tkinter 刷写并回读校验</li>
-<li>v1.0.10：拆底层写死限制——ELF 装载器最多 8 个 <code>PT_LOAD</code>（同页多段复用物理页）、<code>load</code>/<code>elf</code> 读缓冲改用页帧池 40 KiB、引导器内核分段上限 32→128 段；新增 29 KiB 三段 ELF 反证用例，<code>make test</code> 54 项 + <code>make test-elf</code> 8 项全绿。</li>
+<li>v1.0.11：<b>安全修复</b>——SEC-001/SEC-002 实测成立（旧解锁码可由公开 EX3 复现），解锁与测试激活改用 RSA-2048 签名：内核只嵌公钥（指纹 <code>3E44BBB81D0F0593</code>），解锁看 <code>dl-unlock.sig</code>（绑本机 EX3），激活看 <code>dl-test.sig</code>（绑 6 位编号，换号即失效），旧 16 位码删除；SEC-005 给 fd 槽加任务归属（跨任务句柄 <code>EBADF</code>）；新增 <code>dl selftest</code> 与 <code>tools/aster-unlock.py</code>，57 项回归全绿。</li>
 <li>v1.0.9：包索引第一次有真包——<code>apps</code> 分类 5 个包体就是构建出来的 ELF（<code>echo</code> / <code>cat</code> / <code>ls</code> / <code>libcdemo</code> / <code>elfdemo</code>），新增 <code>pkg run &lt;名&gt;</code> 剥掉 96 字节头交给内核 ELF 装载器跑起来；其余 310 个没有二进制的包如实写「索引占位，无二进制」，<code>pkg run</code> 直接拒绝而不是假装能跑；<code>make test</code> 54 项全绿。</li>
 <li>v1.0.8：内置浏览器补齐 <code>&lt;table&gt;</code> 排版（按内容算列宽、表头压细线、六行分隔符同列），新增 <code>web text</code> 无屏转储；延续版本号收敛到仓库根 <code>VERSION</code>、内核 LTO、可复现打包与安装器 <code>--check</code>；延续 766 个星语词法符号，新增跨平台解释器、统一 CLI、Tkinter 编写器、XUI 布局控件，Linux/Windows/Termux/全平台星语包，以及 Termux 专用 deb 与 pkg 安装器</li>
 </ul>
 <h2>星语 Xing</h2>
 <p>系统自带的语言：<code>.xn</code> 源码可由 <code>xingc</code> 编成 AArch64 原生 <code>.asp</code>，也可用 <code>xing run</code> 直接解释执行；支持数组、for、break、复合赋值、短路、else if、递归、字符串、文件和平台内置函数。专用工作台 xide 支持六色高亮、行号、实时检查与 Ctrl+S。</p>
-<p>v1.0.10 独立星语包：<a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10.tar.gz">aster-xing-1.0.10.tar.gz</a>；完整 SDK 内也包含 <code>xing/</code>、XUI 与示例。Linux/macOS 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-linux.tar.gz">Linux 包</a>，Windows 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-windows.zip">Windows 包</a>，Termux 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-termux.zip">Termux ZIP</a>、<a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing_1.0.10_aarch64.deb">星语 DEB</a> 或 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-termux-installer-1.0.10.sh">pkg 安装器</a>，也可下载 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-all-platforms.zip">全平台合集</a>。</p>
+<p>v1.0.11 独立星语包：<a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11.tar.gz">aster-xing-1.0.11.tar.gz</a>；完整 SDK 内也包含 <code>xing/</code>、XUI 与示例。Linux/macOS 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-linux.tar.gz">Linux 包</a>，Windows 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-windows.zip">Windows 包</a>，Termux 用 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-termux.zip">Termux ZIP</a>、<a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing_1.0.11_aarch64.deb">星语 DEB</a> 或 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-termux-installer-1.0.11.sh">pkg 安装器</a>，也可下载 <a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-all-platforms.zip">全平台合集</a>。</p>
 <h2>依赖</h2>
 <p>只跑：<code>apt install qemu-system-arm</code>。要编译：<code>apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm python3 python3-pil git curl zip unzip</code>。手机：已有 <code>qemu-system-aarch64</code> 或 <code>qemu-system-aarch64-headless</code> 任一版本即可；未安装时执行 <code>pkg install qemu-system-aarch64-headless</code>。星语主机工具链只需要 Python 3；Windows 包通过 <code>xing.bat</code> 启动。</p>
 <h2>版本</h2>
-<p>v1.0.10 · ARM64 · 开源 · 不基于任何现有内核。</p>
-<p>v1.0.10 已发布，20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单；54 项 QEMU 回归、星语离线回归、全量构建、SHA 校验和压缩包完整性均通过。下载链接已切换到 v1.0.10。</p>
+<p>v1.0.11 · ARM64 · 开源 · 不基于任何现有内核。</p>
+<p>v1.0.11 已发布，20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单；57 项 QEMU 回归、星语离线回归、全量构建、SHA 校验和压缩包完整性均通过。下载链接已切换到 v1.0.11。</p>
 <h2>下载</h2>
 <ul>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-1.0.10-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，2.1 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-1.0.10-termux.zip">手机 · Termux + 星语版（ZIP，2.1 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-os-termux_1.0.10_aarch64.deb">手机 · Termux Aster OS DEB（1.2 MB，提供 aster / aster-os）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing_1.0.10_aarch64.deb">手机 · Termux 星语 DEB（69 KB，提供 xing / aster-xing）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-termux-installer-1.0.10.sh">手机 · Termux pkg 一键安装器（14 KB，支持 --check 体检）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-os-1.0.10-sdcard.img.xz">树莓派 SD 镜像（IMG.XZ，2.2 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-os-1.0.10.iso">ISO 归档（14 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-os-1.0.10-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-sdk-1.0.10-toolchains.tar.gz">完整 SDK（TAR.GZ，186 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10.tar.gz">独立星语工具链（TAR.GZ，84 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-linux.tar.gz">Linux/macOS 星语包（TAR.GZ，84 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-windows.zip">Windows 星语包（ZIP，98 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-termux.zip">Termux 星语包（ZIP，99 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-xing-1.0.10-all-platforms.zip">全平台星语合集（ZIP，95 KB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-os-1.0.10-src.tar.gz">完整源码（TAR.GZ，6.6 MB）</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-os-1.0.10.sha256">主资产 SHA-256 清单</a></li>
-<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.10/aster-1.0.10-packages.sha256">分发包 SHA-256 清单</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-1.0.11-elf.tar.gz">电脑 / 云主机 · 内核包（TAR.GZ，2.1 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-1.0.11-termux.zip">手机 · Termux + 星语版（ZIP，2.1 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-os-termux_1.0.11_aarch64.deb">手机 · Termux Aster OS DEB（1.2 MB，提供 aster / aster-os）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing_1.0.11_aarch64.deb">手机 · Termux 星语 DEB（69 KB，提供 xing / aster-xing）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-termux-installer-1.0.11.sh">手机 · Termux pkg 一键安装器（14 KB，支持 --check 体检）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-os-1.0.11-sdcard.img.xz">树莓派 SD 镜像（IMG.XZ，2.2 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-os-1.0.11.iso">ISO 归档（14 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-os-1.0.11-virt.img">PC 虚拟磁盘 IMG（8.0 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-sdk-1.0.11-toolchains.tar.gz">完整 SDK（TAR.GZ，186 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11.tar.gz">独立星语工具链（TAR.GZ，84 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-linux.tar.gz">Linux/macOS 星语包（TAR.GZ，84 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-windows.zip">Windows 星语包（ZIP，98 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-termux.zip">Termux 星语包（ZIP，99 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-xing-1.0.11-all-platforms.zip">全平台星语合集（ZIP，95 KB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-os-1.0.11-src.tar.gz">完整源码（TAR.GZ，6.6 MB）</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-os-1.0.11.sha256">主资产 SHA-256 清单</a></li>
+<li><a href="https://github.com/Maxx-EX/aster-os/releases/download/v1.0.11/aster-1.0.11-packages.sha256">分发包 SHA-256 清单</a></li>
 <li><a href="https://github.com/Maxx-EX/aster-os">源码仓库</a></li>
 </ul>
 <h2>怎么跑</h2>
 <ul>
 <li>电脑/云主机解包后执行 <code>sh run.sh</code>；无图形环境时自动使用 VNC 5901</li>
-<li>Termux 推荐先 <code>sh termux-install.sh --check</code> 体检，再执行 <code>sh termux-install.sh all</code> 或 <code>pkg install ./aster-os-termux_1.0.10_aarch64.deb</code>；安装器/deb 会识别已有 QEMU full/headless，避免互斥冲突。本地 deb 不要用 <code>dpkg -i --force-depends</code>，改用 <code>pkg install ./xxx.deb</code> 或 <code>apt install ./xxx.deb</code>。安装后执行 <code>aster</code> 或 <code>aster-os</code> 启动 VNC；手动 ZIP 则执行 <code>sh termux-run.sh</code>，说明见 <code>TERMUX.md</code></li>
+<li>Termux 推荐先 <code>sh termux-install.sh --check</code> 体检，再执行 <code>sh termux-install.sh all</code> 或 <code>pkg install ./aster-os-termux_1.0.11_aarch64.deb</code>；安装器/deb 会识别已有 QEMU full/headless，避免互斥冲突。本地 deb 不要用 <code>dpkg -i --force-depends</code>，改用 <code>pkg install ./xxx.deb</code> 或 <code>apt install ./xxx.deb</code>。安装后执行 <code>aster</code> 或 <code>aster-os</code> 启动 VNC；手动 ZIP 则执行 <code>sh termux-run.sh</code>，说明见 <code>TERMUX.md</code></li>
 <li>Linux/macOS 星语包执行 <code>./xing version</code> 或 <code>./xing run examples/hello.xn</code>；Windows 双击 <code>xing.bat</code>，图形编写器运行 <code>xing-editor.bat</code></li>
 </ul>
 <hr>

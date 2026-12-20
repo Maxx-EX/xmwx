@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aster 星芒 v1.0.13 · 极简版</title>
+<title>Aster 星芒 v1.0.14 · 极简版</title>
 </head>
 <body>
-<h1>Aster 星芒 v1.0.13</h1>
+<h1>Aster 星芒 v1.0.14</h1>
 <p>从裸板长出来的 ARM64 原创系统：没有 Linux、没有 Zircon、没有 BSD 的一行代码。</p>
 <hr>
 <h2>它现在能做什么</h2>
@@ -21,6 +21,7 @@
 <li>GPU 走 virtio-pci，真实虚拟机里也能上屏 1024x768</li>
 <li>315 个软件包索引、12 个分类，支持 C / C++ / Rust / 汇编 SDK</li>
 <li>树莓派 3B/4B 双分区 SD 镜像，CLI/Tkinter 刷写并回读校验</li>
+<li>v1.0.14：<b>浏览器直连公网</b>——信任根改由构建机系统证书库生成（115 张 / 121 KiB，<code>tools/genroots.py</code> → <code>kernel/src/roots.bin</code>），补齐 P-256 ECDSA 验签，重写 DNS 解析（question 段 / 多 answer / CNAME）；<code>web https://example.com/</code> 链验通过并直接渲染。引导器从 ISO / 数据盘彻底剥离，单独发 <code>aster-boot-1.0.14-arm64.tar.gz</code>，盘上按 <code>kernel.0..n</code> 分段载入 + 磁盘清单当信任根。修掉引导栈压内核、根包顶穿载入窗口两个黑屏坑（内核基址上移 2 MiB 到 <code>0x40400000</code>）。</li>
 <li>v1.0.13：<b>墨匣 MPK</b>——AsterFS 加单级间接块，单文件上限 40 KiB → 4.1 MiB；新增 <code>mpk.asp</code>（info / pages / verify / head），流式读不占内存，verify 覆盖头部 CRC、尾部、索引、逐页 CRC32 与全文件 SHA-256，样张与上游 mpkbuild 哈希一致；应用装载缓冲升到 256 KiB、shell 加 <code>csum</code>；浏览器加 <code>aster://</code> 本地快照与站内搜索。57 项回归 + 8 项 ELF 全绿，见 <code>docs/mpk-asp.md</code>。</li>
 <li>v1.0.13：<b>统一浅色</b>——统一浅色主题：桌面、窗口、终端、顶栏、dock、设置/网络/网页/星语窗口、触屏键盘、开机动画、关机屏与崩溃屏全部换成同一套浅色——纸白底 <code>0xF4F8FE</code>→<code>0xDDE8F6</code>、墨色字 <code>0x1B2432</code>、单一蓝强调 <code>0x2F6BED</code>，对比度按浅底重算；深色星野换成极淡点阵，光标光晕改冷色淡影，5 套壁纸改为浅色纸/薰衣草/薄荷/灰/沙。调色板集中在 <code>fb.rs</code> 与 <code>theme.rs</code>，57 项回归全绿，说明见 <code>docs/ui-light.md</code>。</li>
 <li>v1.0.13：<b>安全修复</b>——SEC-001/SEC-002 实测成立（旧解锁码可由公开 EX3 复现），解锁与测试激活改用 RSA-2048 签名：内核只嵌公钥（指纹 <code>EB935C2DC9CE889E</code>），解锁看 <code>dl-unlock.sig</code>（绑本机 EX3），激活看 <code>dl-test.sig</code>（绑 6 位编号，换号即失效），旧 16 位码删除；SEC-005 给 fd 槽加任务归属（跨任务句柄 <code>EBADF</code>）；新增 <code>dl selftest</code> 与 <code>tools/aster-unlock.py</code>，57 项回归全绿。</li>
@@ -33,7 +34,7 @@
 <h2>依赖</h2>
 <p>只跑：<code>apt install qemu-system-arm</code>。要编译：<code>apt install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu qemu-system-arm python3 python3-pil git curl zip unzip</code>。手机：已有 <code>qemu-system-aarch64</code> 或 <code>qemu-system-aarch64-headless</code> 任一版本即可；未安装时执行 <code>pkg install qemu-system-aarch64-headless</code>。星语主机工具链只需要 Python 3；Windows 包通过 <code>xing.bat</code> 启动。</p>
 <h2>版本</h2>
-<p>v1.0.13 · ARM64 · 开源 · 不基于任何现有内核。</p>
+<p>v1.0.14 · ARM64 · 开源 · 不基于任何现有内核。</p>
 <p>v1.0.13 已发布，20 个上传文件包含 18 个发行资产与 2 份 SHA-256 清单；57 项 QEMU 回归、星语离线回归、全量构建、SHA 校验和压缩包完整性均通过。下载链接已切换到 v1.0.13。</p>
 <h2>下载</h2>
 <ul>
